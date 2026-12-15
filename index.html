@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crazy Technology | Tienda</title>
+  <!-- Tailwind CSS para diseño responsivo y utilidades -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter y JetBrains Mono para códigos SKU -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome para iconografía tecnológica -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ct: {
+              black: '#080808',
+              dark: '#111111',
+              card: '#171717',
+              border: '#262626',
+              lime: '#84cc16',
+              limeBright: '#a3e635',
+              limeDark: '#4d7c0f',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col selection:bg-ct-lime selection:text-black">
+
+  <!-- =====================================================================
+       HEADER FIJO DE DOS FILAS (Módulo Tienda Virtual - 100% Público para Clientes)
+       ===================================================================== -->
+  <header id="store-header" class="sticky top-0 z-40 bg-ct-black/95 backdrop-blur-md border-b border-ct-border shadow-lg">
+    <!-- FILA 1: Logo, Buscador dinámico, Iniciar sesión, Carrito -->
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3 md:gap-6">
+      <!-- Botón Hamburguesa Móvil + Logo -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleMobileMenu()" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-lg bg-ct-card border border-ct-border text-zinc-200 hover:border-ct-lime hover:text-ct-lime transition">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+
+        <a href="#inicio" onclick="navigateTo('inicio'); return false;" title="Crazy Technology" class="flex items-center gap-2.5 group select-none">
+          <!-- Logo SVG personalizado con ortografía corregida: CRAZY TECHNOLOGY -->
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ct-lime to-ct-limeDark flex items-center justify-center text-black font-black text-xl shadow-md shadow-ct-lime/20 group-hover:scale-105 transition">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-base sm:text-lg font-extrabold tracking-tight text-white">CRAZY <span class="text-ct-lime">TECHNOLOGY</span></span>
+            <span class="block text-[10px] uppercase tracking-widest text-zinc-400">Hardware & Periféricos</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Buscador Dinámico con Resultados en Tiempo Real -->
+      <div class="relative flex-1 max-w-xl hidden sm:block">
+        <div class="relative">
+          <input
+            type="text"
+            id="header-search-input"
+            oninput="handleLiveSearch(this.value)"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();executeSearchPage();}"
+            placeholder="Buscar productos, marcas, componentes o SKU..."
+            class="w-full bg-ct-card border border-ct-border focus:border-ct-lime rounded-xl py-2 pl-3.5 pr-10 text-sm text-white placeholder-zinc-500 outline-none"
+          />
+          <button onclick="executeSearchPage()" aria-label="Buscar" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-ct-lime p-1">
+            <i class="fa-solid fa-magnifying-glass text-xs"></i>
+          </button>
+        </div>
+        <div id="live-search-dropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-ct-card border border-ct-border rounded-xl shadow-2xl overflow-hidden z-50">
+          <div id="live-search-results" class="max-h-72 overflow-y-auto divide-y divide-ct-border"></div>
+        </div>
+      </div>
+
+      <!-- Acciones: Iniciar Sesión + Carrito con Contador -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="openAuthModal()" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-ct-card border border-ct-border hover:border-ct-lime text-zinc-200 hover:text-ct-lime text-xs sm:text-sm font-medium transition">
+          <i class="fa-regular fa-user text-ct-lime"></i>
+          <span class="hidden md:inline">Iniciar sesión</span>
+        </button>
+
+        <button onclick="navigateTo('carrito')" class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ct-lime text-black hover:bg-ct-limeBright font-bold text-xs sm:text-sm transition shadow-md shadow-ct-lime/15">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="hidden md:inline">Carrito</span>
+          <span id="cart-badge-count" class="bg-black text-ct-lime text-xs font-mono font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Buscador Móvil (Visible solo en pantallas < sm) -->
+    <div class="sm:hidden px-4 pb-2.5">
+      <div class="relative">
+        <input
+          type="text"
+          oninput="handleLiveSearch(this.value, true)"
+          placeholder="Buscar por nombre, marca o SKU..."
+          class="w-full bg-ct-card border border-ct-border focus:border-ct-lime rounded-xl py-2 pl-3.5 pr-10 text-sm text-white placeholder-zinc-500 outline-none"
+        />
+        <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs"></i>
+      </div>
+      <div id="mobile-search-dropdown" class="hidden mt-1.5 bg-ct-card border border-ct-border rounded-xl shadow-xl overflow-hidden">
+        <div id="mobile-search-results" class="max-h-60 overflow-y-auto divide-y divide-ct-border"></div>
+      </div>
+    </div>
+
+    <!-- FILA 2: Navegación Principal + Mega Menú de 9 Grupos / 40 Categorías -->
+    <nav class="hidden lg:block bg-ct-dark border-t border-ct-border/80">
+      <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-11 text-sm">
+        <ul class="flex items-center gap-1">
+          <li>
+            <button onclick="navigateTo('inicio')" class="nav-link px-3.5 py-1.5 rounded-lg text-zinc-200 hover:text-ct-lime hover:bg-white/5 font-medium transition">
+              Inicio
+            </button>
+          </li>
+
+          <!-- Categorías con Mega-Menú Desplegable (9 grupos / 40 categorías) -->
+          <li class="relative group">
+            <button onclick="navigateTo('catalogo')" class="nav-link flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-zinc-200 hover:text-ct-lime hover:bg-white/5 font-medium transition">
+              <i class="fa-solid fa-table-cells-large text-ct-lime text-xs"></i>
+              <span>Categorías (40)</span>
+              <i class="fa-solid fa-chevron-down text-[10px] text-zinc-400 group-hover:rotate-180 transition-transform"></i>
+            </button>
+
+            <!-- Mega Dropdown -->
+            <div class="mega-menu absolute left-0 top-full pt-2 w-[920px] z-50">
+              <div class="bg-ct-card border border-ct-border rounded-2xl shadow-2xl p-5">
+                <div class="flex items-center justify-between pb-3 mb-3 border-b border-ct-border">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-ct-lime">Catálogo Organizado en 9 Grupos y 40 Categorías</span>
+                  <button onclick="filterByCategory('Todas')" class="text-xs text-zinc-300 hover:text-ct-lime underline">Ver catálogo completo →</button>
+                </div>
+                <div id="mega-menu-grid" class="grid grid-cols-3 gap-4 max-h-[65vh] overflow-y-auto pr-1">
+                  <!-- Renderizado dinámicamente desde JS -->
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <button onclick="navigateTo('servicio-tecnico')" class="nav-link px-3.5 py-1.5 rounded-lg text-zinc-200 hover:text-ct-lime hover:bg-white/5 font-medium transition">
+              Servicio técnico
+            </button>
+          </li>
+          <li>
+            <button onclick="navigateTo('nosotros')" class="nav-link px-3.5 py-1.5 rounded-lg text-zinc-200 hover:text-ct-lime hover:bg-white/5 font-medium transition">
+              Sobre nosotros
+            </button>
+          </li>
+          <li>
+            <button onclick="navigateTo('ofertas')" class="nav-link flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-ct-lime hover:bg-ct-lime/10 font-semibold transition">
+              <i class="fa-solid fa-bolt text-xs"></i>
+              <span>Ofertas destacadas</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="flex items-center gap-4 text-xs text-zinc-400">
+          <span><i class="fa-regular fa-clock text-ct-lime mr-1.5"></i>Lun - Sáb: 9:00 a. m. - 8:00 p. m.</span>
+          <a href="https://wa.me/51933088912" target="_blank" rel="noopener" class="text-zinc-200 hover:text-ct-lime font-medium transition">
+            <i class="fa-brands fa-whatsapp text-ct-lime mr-1"></i>933 088 912
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MENÚ HAMBURGUESA MÓVIL (Drawer lateral) -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleMobileMenu()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative w-80 max-w-[85vw] h-full bg-ct-dark border-r border-ct-border flex flex-col overflow-y-auto p-4">
+      <div class="flex items-center justify-between pb-4 border-b border-ct-border">
+        <span class="font-extrabold text-white">CRAZY <span class="text-ct-lime">TECHNOLOGY</span></span>
+        <button onclick="toggleMobileMenu()" class="p-2 rounded-lg bg-ct-card text-zinc-400 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="py-3 space-y-1 border-b border-ct-border text-sm">
+        <button onclick="navigateTo('inicio'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-ct-card text-zinc-200 font-medium">Inicio</button>
+        <button onclick="navigateTo('catalogo'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-ct-card text-zinc-200 font-medium">Catálogo completo</button>
+        <button onclick="navigateTo('ofertas'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-ct-card text-ct-lime font-semibold">Ofertas destacadas</button>
+        <button onclick="navigateTo('servicio-tecnico'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-ct-card text-zinc-200 font-medium">Servicio técnico</button>
+        <button onclick="navigateTo('nosotros'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-ct-card text-zinc-200 font-medium">Sobre nosotros</button>
+        <button onclick="navigateTo('libro-reclamaciones'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-ct-card text-zinc-200 font-medium">Libro de reclamaciones</button>
+      </div>
+
+      <div class="pt-3">
+        <p class="px-3 text-xs font-bold uppercase tracking-wider text-ct-lime mb-2">9 Grupos de Categorías</p>
+        <div id="mobile-categories-accordion" class="space-y-1.5 text-xs">
+          <!-- Renderizado desde JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MÓDULO TIENDA VIRTUAL (Vistas Públicas para Clientes)
+       ===================================================================== -->
+  <main id="store-views" class="flex-1">
+    <!-- VISTA 1: INICIO -->
+    <section id="view-inicio" class="view-section fade-in">
+      <!-- Banner Principal con imagen tecnológica y CTA -->
+      <div class="tech-grid-bg border-b border-ct-border">
+        <div class="max-w-7xl mx-auto px-4 py-14 sm:py-20 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ct-lime/10 border border-ct-lime/30 text-ct-lime text-xs font-semibold">
+              <i class="fa-solid fa-bolt"></i> Crazy Technology • 2026
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+              Potencia tu experiencia tecnológica
+            </h1>
+            <p class="text-sm sm:text-base text-zinc-400 max-w-2xl leading-relaxed">
+              Periféricos, computadoras, componentes de PC, laptops, almacenamiento, redes, impresión y soporte técnico especializado con atención directa por WhatsApp.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button onclick="navigateTo('catalogo')" class="px-6 py-3 rounded-xl bg-ct-lime hover:bg-ct-limeBright text-black font-bold text-sm transition shadow-lg shadow-ct-lime/20">
+                Explorar productos
+              </button>
+              <button onclick="navigateTo('ofertas')" class="px-6 py-3 rounded-xl bg-ct-card border border-ct-border hover:border-ct-lime text-white font-semibold text-sm transition">
+                Ver ofertas
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-ct-card/90 border border-ct-border p-6 space-y-4 shadow-2xl">
+              <div class="flex items-center justify-between text-xs text-zinc-400 border-b border-ct-border pb-3">
+                <span class="font-mono text-ct-lime">ARQUITECTURA DE CATÁLOGO</span>
+                <span class="font-mono">9 GRUPOS • 40 CAT.</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <div class="p-3.5 rounded-xl bg-ct-black border border-ct-border">
+                  <i class="fa-solid fa-microchip text-ct-lime text-lg mb-2 block"></i>
+                  <strong class="text-white block">Componentes & PC</strong>
+                  <span class="text-zinc-500">Armado, upgrades y repuestos</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-ct-black border border-ct-border">
+                  <i class="fa-solid fa-laptop text-ct-lime text-lg mb-2 block"></i>
+                  <strong class="text-white block">Laptops & Accesorios</strong>
+                  <span class="text-zinc-500">Pantallas, baterías y cargadores</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-ct-black border border-ct-border">
+                  <i class="fa-solid fa-headset text-ct-lime text-lg mb-2 block"></i>
+                  <strong class="text-white block">Periféricos Gamer</strong>
+                  <span class="text-zinc-500">Teclados, mouse, audio y sillas</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-ct-black border border-ct-border">
+                  <i class="fa-solid fa-screwdriver-wrench text-ct-lime text-lg mb-2 block"></i>
+                  <strong class="text-white block">Servicio Técnico</strong>
+                  <span class="text-zinc-500">Diagnóstico y mantenimiento</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categorías Destacadas (9 Grupos) -->
+      <div class="max-w-7xl mx-auto px-4 py-12">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-ct-lime">Explora por especialidad</span>
+            <h2 class="text-2xl font-bold text-white mt-1">Categorías Destacadas</h2>
+          </div>
+          <button onclick="navigateTo('catalogo')" class="text-xs sm:text-sm text-ct-lime hover:underline font-medium">
+            Ver todas las categorías →
+          </button>
+        </div>
+        <div id="home-featured-groups" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"></div>
+      </div>
+
+      <!-- Productos Destacados y Novedades -->
+      <div class="max-w-7xl mx-auto px-4 pb-12">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-ct-lime">Catálogo en tiempo real</span>
+            <h2 class="text-2xl font-bold text-white mt-1">Productos Destacados y Novedades</h2>
+          </div>
+          <button onclick="navigateTo('catalogo')" class="text-xs sm:text-sm text-ct-lime hover:underline font-medium">
+            Ver catálogo completo →
+          </button>
+        </div>
+        <div id="home-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+
+      <!-- Sección de Ofertas -->
+      <div class="bg-ct-dark border-y border-ct-border py-12">
+        <div class="max-w-7xl mx-auto px-4">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-ct-lime">Promociones activas</span>
+              <h2 class="text-2xl font-bold text-white mt-1">Sección de Ofertas</h2>
+            </div>
+            <button onclick="navigateTo('ofertas')" class="text-xs sm:text-sm text-ct-lime hover:underline font-medium">
+              Ver todas las ofertas →
+            </button>
+          </div>
+          <div id="home-offers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </div>
+      </div>
+
+      <!-- Ventajas de comprar en Crazy Technology y Acceso a Servicio Técnico -->
+      <div class="max-w-7xl mx-auto px-4 py-12 space-y-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-ct-lime">Confianza y respaldo</span>
+          <h2 class="text-2xl font-bold text-white mt-1 mb-6">Ventajas de Comprar en Crazy Technology</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div class="p-5 rounded-2xl bg-ct-card border border-ct-border space-y-2">
+              <i class="fa-solid fa-shield-halved text-ct-lime text-xl"></i>
+              <h3 class="font-bold text-white text-sm">Atención Directa</h3>
+              <p class="text-zinc-400 leading-relaxed">Coordinación ágil y transparente por WhatsApp al 933 088 912 con confirmación previa.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-ct-card border border-ct-border space-y-2">
+              <i class="fa-solid fa-layer-group text-ct-lime text-xl"></i>
+              <h3 class="font-bold text-white text-sm">Catálogo Especializado</h3>
+              <p class="text-zinc-400 leading-relaxed">40 categorías organizadas para encontrar exactamente lo que tu equipo necesita.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-ct-card border border-ct-border space-y-2">
+              <i class="fa-solid fa-wallet text-ct-lime text-xl"></i>
+              <h3 class="font-bold text-white text-sm">Múltiples Pagos</h3>
+              <p class="text-zinc-400 leading-relaxed">Aceptamos Yape, Efectivo, Visa y Mastercard según coordinación del pedido.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-ct-card border border-ct-border space-y-2">
+              <i class="fa-solid fa-tools text-ct-lime text-xl"></i>
+              <h3 class="font-bold text-white text-sm">Soporte Técnico</h3>
+              <p class="text-zinc-400 leading-relaxed">Mantenimiento, diagnóstico, formateo, limpieza térmica y mejoras de hardware.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 rounded-2xl bg-ct-card border border-ct-lime/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-ct-lime">Soporte especializado</span>
+            <h3 class="text-xl font-bold text-white">¿Tu laptop o PC necesita mantenimiento o diagnóstico?</h3>
+            <p class="text-xs sm:text-sm text-zinc-400">Conoce nuestros 7 servicios técnicos y solicita cotización directa por WhatsApp.</p>
+          </div>
+          <button onclick="navigateTo('servicio-tecnico')" class="px-5 py-3 rounded-xl bg-ct-lime hover:bg-ct-limeBright text-black font-bold text-xs sm:text-sm shrink-0 transition">
+            Ir a Servicio Técnico →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: CATÁLOGO Y FILTROS -->
+    <section id="view-catalogo" class="view-section hidden max-w-7xl mx-auto px-4 py-10 space-y-6 fade-in">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-ct-border pb-4">
+        <div>
+          <h1 id="catalog-page-title" class="text-2xl sm:text-3xl font-extrabold text-white">Catálogo de Productos</h1>
+          <p id="catalog-page-subtitle" class="text-xs sm:text-sm text-zinc-400 mt-1">Explora las 40 categorías organizadas en 9 grupos tecnológicos</p>
+        </div>
+        <span class="text-xs text-zinc-400 font-mono">Mostrando: <strong id="catalog-count" class="text-ct-lime">0</strong></span>
+      </div>
+
+      <!-- Panel de Filtros y Ordenamiento -->
+      <div class="p-4 rounded-2xl bg-ct-card border border-ct-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 text-xs">
+        <div class="lg:col-span-2">
+          <label class="block text-zinc-400 mb-1">Buscar nombre / marca / SKU</label>
+          <input type="text" id="filter-search" oninput="applyCatalogFilters()" placeholder="Ej. teclado, marca, SKU..." class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-white outline-none" />
+        </div>
+        <div>
+          <label class="block text-zinc-400 mb-1">Categoría</label>
+          <select id="filter-category" onchange="applyCatalogFilters()" class="w-full bg-ct-black border border-ct-border rounded-xl px-3 py-2 text-white outline-none">
+            <option value="Todas">Todas (40)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-zinc-400 mb-1">Marca</label>
+          <select id="filter-brand" onchange="applyCatalogFilters()" class="w-full bg-ct-black border border-ct-border rounded-xl px-3 py-2 text-white outline-none">
+            <option value="Todas">Todas las marcas</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-zinc-400 mb-1">Precio Mín - Máx (S/)</label>
+          <div class="flex items-center gap-1.5">
+            <input type="number" id="filter-min-price" oninput="applyCatalogFilters()" placeholder="Mín" min="0" class="w-1/2 bg-ct-black border border-ct-border rounded-xl px-2 py-2 text-white font-mono outline-none" />
+            <input type="number" id="filter-max-price" oninput="applyCatalogFilters()" placeholder="Máx" min="0" class="w-1/2 bg-ct-black border border-ct-border rounded-xl px-2 py-2 text-white font-mono outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-zinc-400 mb-1">Disponibilidad</label>
+          <select id="filter-availability" onchange="applyCatalogFilters()" class="w-full bg-ct-black border border-ct-border rounded-xl px-3 py-2 text-white outline-none">
+            <option value="all">Todos</option>
+            <option value="in_stock">Con stock</option>
+            <option value="low_stock">Stock bajo (≤3)</option>
+            <option value="offer">En oferta</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-zinc-400 mb-1">Ordenar por</label>
+          <div class="flex gap-1.5">
+            <select id="filter-sort" onchange="applyCatalogFilters()" class="flex-1 bg-ct-black border border-ct-border rounded-xl px-2.5 py-2 text-white outline-none">
+              <option value="newest">Novedades</option>
+              <option value="price_asc">Precio: menor a mayor</option>
+              <option value="price_desc">Precio: mayor a menor</option>
+            </select>
+            <button onclick="resetCatalogFilters()" title="Limpiar filtros" class="px-2.5 py-2 rounded-xl bg-ct-black border border-ct-border hover:border-ct-lime text-zinc-300 hover:text-ct-lime">
+              <i class="fa-solid fa-rotate-left"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuadrícula de Productos -->
+      <div id="catalog-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- VISTA 3: CARRITO DE COMPRAS Y PEDIDO POR WHATSAPP -->
+    <section id="view-carrito" class="view-section hidden max-w-7xl mx-auto px-4 py-10 space-y-6 fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-ct-border pb-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Carrito de Compras</h1>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1">Revisa tus cantidades y envía tu pedido directo al WhatsApp 933 088 912</p>
+        </div>
+        <button onclick="clearCart()" class="px-3.5 py-2 rounded-xl bg-ct-card border border-ct-border hover:border-red-500 text-zinc-300 hover:text-red-400 text-xs transition">
+          <i class="fa-solid fa-trash-can mr-1.5"></i>Vaciar carrito
+        </button>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <div id="cart-items-container" class="lg:col-span-8 space-y-3"></div>
+
+        <div class="lg:col-span-4 bg-ct-card border border-ct-border rounded-2xl p-6 space-y-4">
+          <h2 class="font-bold text-white text-base border-b border-ct-border pb-3">Resumen del Pedido</h2>
+
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between text-zinc-400">
+              <span>Subtotal</span>
+              <span id="cart-subtotal" class="font-mono text-white font-semibold">S/ 0.00</span>
+            </div>
+            <div class="flex justify-between text-sm font-extrabold text-white pt-2 border-t border-ct-border">
+              <span>Total estimado</span>
+              <span id="cart-total" class="font-mono text-ct-lime text-lg">S/ 0.00</span>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-xs pt-2">
+            <div>
+              <label class="block text-zinc-400 mb-1">Método de pago preferido</label>
+              <select id="cart-payment-method" class="w-full bg-ct-black border border-ct-border rounded-xl px-3 py-2 text-white outline-none">
+                <option value="Yape">Yape</option>
+                <option value="Efectivo">Efectivo</option>
+                <option value="Visa">Visa</option>
+                <option value="Mastercard">Mastercard</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-zinc-400 mb-1">Modalidad de entrega</label>
+              <select id="cart-delivery-method" class="w-full bg-ct-black border border-ct-border rounded-xl px-3 py-2 text-white outline-none">
+                <option value="Coordinar envío / delivery">Coordinar envío / delivery</option>
+                <option value="Recojo coordinado">Recojo coordinado</option>
+              </select>
+            </div>
+          </div>
+
+          <button onclick="checkoutWhatsApp()" class="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:brightness-105 text-black font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>Finalizar compra por WhatsApp</span>
+          </button>
+
+          <p class="text-[11px] text-zinc-500 leading-relaxed">
+            Al enviar el mensaje a WhatsApp (933 088 912) se generará el detalle de tu pedido. El envío no confirma automáticamente el pago ni descuenta definitivamente el inventario hasta ser confirmado.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 4: SERVICIO TÉCNICO -->
+    <section id="view-servicio-tecnico" class="view-section hidden max-w-7xl mx-auto px-4 py-10 space-y-8 fade-in">
+      <div class="border-b border-ct-border pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-ct-lime">Soporte y mantenimiento</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Servicio Técnico</h1>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1">Atención especializada para laptops y computadoras de escritorio. Horario: Lunes a sábado de 9:00 a. m. a 8:00 p. m.</p>
+      </div>
+      <div id="tech-services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- VISTA 5: SOBRE NOSOTROS -->
+    <section id="view-nosotros" class="view-section hidden max-w-5xl mx-auto px-4 py-10 space-y-8 fade-in">
+      <div class="border-b border-ct-border pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-ct-lime">Institucional</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Sobre Crazy Technology</h1>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-ct-card border border-ct-border space-y-3 text-sm text-zinc-300 leading-relaxed">
+        <h2 class="font-bold text-white text-base">Presentación y Descripción de la Tienda</h2>
+        <p class="text-zinc-400">
+          Crazy Technology es una tienda especializada en periféricos, computadoras, componentes de PC, laptops, almacenamiento, redes, impresión, energía y servicio técnico, orientada a brindar soluciones tecnológicas confiables y actualizadas.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5 text-xs">
+        <div class="p-6 rounded-2xl bg-ct-card border border-ct-border space-y-2">
+          <h3 class="font-bold text-ct-lime text-sm uppercase">Misión</h3>
+          <p class="text-zinc-400 leading-relaxed">Ofrecer productos tecnológicos y soporte técnico confiables, con asesoría clara y atención oportuna para potenciar el trabajo, estudio y entretenimiento de nuestros clientes.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-ct-card border border-ct-border space-y-2">
+          <h3 class="font-bold text-ct-lime text-sm uppercase">Visión</h3>
+          <p class="text-zinc-400 leading-relaxed">Consolidarnos como una marca referente en soluciones de hardware, periféricos y servicio técnico, creciendo de forma sostenible y cercana a nuestros clientes.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-ct-card border border-ct-border space-y-2">
+          <h3 class="font-bold text-white text-sm uppercase">Valores</h3>
+          <ul class="text-zinc-400 space-y-1.5 list-disc list-inside">
+            <li>Transparencia y honestidad en cada cotización.</li>
+            <li>Responsabilidad y cuidado en el manejo de equipos.</li>
+            <li>Actualización constante en tecnología.</li>
+            <li>Compromiso con la satisfacción del cliente.</li>
+          </ul>
+        </div>
+        <div class="p-6 rounded-2xl bg-ct-card border border-ct-border space-y-2">
+          <h3 class="font-bold text-white text-sm uppercase">Compromiso y Contacto</h3>
+          <p class="text-zinc-400 leading-relaxed">
+            Nos comprometemos a responder tus consultas y pedidos de lunes a sábado, de 9:00 a. m. a 8:00 p. m., a través de llamadas y WhatsApp al <strong class="text-white">933 088 912</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 6: TÉRMINOS Y CONDICIONES -->
+    <section id="view-terminos" class="view-section hidden max-w-5xl mx-auto px-4 py-10 space-y-6 fade-in">
+      <div class="border-b border-ct-border pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-ct-lime">Información legal</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Términos y Condiciones</h1>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4 text-xs">
+        <div class="p-5 rounded-2xl bg-ct-card border border-ct-border space-y-1.5">
+          <h3 class="font-bold text-white text-sm">1. Condiciones de compra</h3>
+          <p class="text-zinc-400 leading-relaxed">Las solicitudes realizadas en la tienda virtual están sujetas a confirmación de stock y condiciones acordadas con el cliente.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-ct-card border border-ct-border space-y-1.5">
+          <h3 class="font-bold text-white text-sm">2. Precios</h3>
+          <p class="text-zinc-400 leading-relaxed">Todos los precios se expresan en Soles (S/) e incluyen los descuentos promocionales cuando exista una oferta vigente.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-ct-card border border-ct-border space-y-1.5">
+          <h3 class="font-bold text-white text-sm">3. Disponibilidad de productos</h3>
+          <p class="text-zinc-400 leading-relaxed">El stock mostrado es referencial y puede variar por operaciones simultáneas; se valida antes de confirmar el pedido.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-ct-card border border-ct-border space-y-1.5">
+          <h3 class="font-bold text-white text-sm">4. Pedidos por WhatsApp</h3>
+          <p class="text-zinc-400 leading-relaxed">El envío del mensaje por WhatsApp al 933 088 912 inicia la coordinación del pedido; no implica pago confirmado ni reserva definitiva sin validación.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-ct-card border border-ct-border space-y-1.5">
+          <h3 class="font-bold text-white text-sm">5. Métodos de pago</h3>
+          <p class="text-zinc-400 leading-relaxed">Se aceptan Yape, Efectivo, Visa y Mastercard conforme a las indicaciones brindadas durante la confirmación.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-ct-card border border-ct-border space-y-1.5">
+          <h3 class="font-bold text-white text-sm">6. Garantías</h3>
+          <p class="text-zinc-400 leading-relaxed">Los productos y servicios técnicos cuentan con cobertura frente a defectos de fabricación o servicio según corresponda y el comprobante respectivo.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-ct-card border border-ct-border space-y-1.5">
+          <h3 class="font-bold text-white text-sm">7. Cambios y devoluciones</h3>
+          <p class="text-zinc-400 leading-relaxed">Se evalúan según el estado del producto, empaque original y plazos acordados al momento de la compra.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-ct-card border border-ct-border space-y-1.5">
+          <h3 class="font-bold text-white text-sm">8. Protección de datos personales y responsabilidades</h3>
+          <p class="text-zinc-400 leading-relaxed">Los datos ingresados en formularios se emplean únicamente para atención del cliente. Crazy Technology no asume responsabilidad por mal uso o manipulación indebida de equipos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 7: LIBRO DE RECLAMACIONES -->
+    <section id="view-libro-reclamaciones" class="view-section hidden max-w-4xl mx-auto px-4 py-10 space-y-6 fade-in">
+      <div class="border-b border-ct-border pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-ct-lime">Atención al consumidor</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Libro de Reclamaciones</h1>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1">Registra tu reclamo o queja en el formulario o comunícate directamente por WhatsApp al 933 088 912.</p>
+      </div>
+
+      <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
+        <strong>Aviso importante:</strong> Un formulario almacenado únicamente en el navegador no constituye por sí mismo un registro formal recibido por la empresa. Utiliza también el envío directo por WhatsApp para notificar de inmediato mientras se integra un canal formal de recepción y almacenamiento conforme a la normativa peruana aplicable.
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-ct-card border border-ct-border text-xs">
+        <span class="text-zinc-300">¿Prefieres reportar directamente por mensajería?</span>
+        <a href="https://wa.me/51933088912?text=Hola%20Crazy%20Technology,%20deseo%20comunicarme%20respecto%20al%20Libro%20de%20Reclamaciones." target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-[#25D366] text-black font-bold inline-flex items-center gap-2">
+          <i class="fa-brands fa-whatsapp"></i> Contacto por WhatsApp (933 088 912)
+        </a>
+      </div>
+
+      <form onsubmit="submitClaimForm(event)" class="bg-ct-card border border-ct-border rounded-2xl p-6 space-y-4 text-xs">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-zinc-300 mb-1">1. Datos del consumidor (Nombre y apellidos) *</label>
+            <input type="text" id="claim-name" required class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3.5 py-2.5 text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-zinc-300 mb-1">2. Documento de identidad (DNI / CE / RUC) *</label>
+            <input type="text" id="claim-doc" required class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3.5 py-2.5 text-white font-mono outline-none" />
+          </div>
+          <div>
+            <label class="block text-zinc-300 mb-1">3. Teléfono / WhatsApp de contacto *</label>
+            <input type="tel" id="claim-phone" required class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3.5 py-2.5 text-white font-mono outline-none" />
+          </div>
+          <div>
+            <label class="block text-zinc-300 mb-1">Correo electrónico *</label>
+            <input type="email" id="claim-email" required class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3.5 py-2.5 text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-zinc-300 mb-1">4. Identificación del producto o servicio *</label>
+            <input type="text" id="claim-item" required placeholder="Producto adquirido o servicio técnico" class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3.5 py-2.5 text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-zinc-300 mb-1">5. Tipo de solicitud *</label>
+            <select id="claim-type" required class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3.5 py-2.5 text-white outline-none">
+              <option value="Reclamo">Reclamo (disconformidad relacionada al producto o servicio)</option>
+              <option value="Queja">Queja (malestar o disconformidad no vinculada al producto/servicio)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-zinc-300 mb-1">8. Fecha de presentación *</label>
+            <input type="date" id="claim-date" required class="w-full sm:w-64 bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3.5 py-2.5 text-white outline-none" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-zinc-300 mb-1">6. Descripción de los hechos *</label>
+            <textarea id="claim-facts" rows="3" required class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3.5 py-2.5 text-white outline-none"></textarea>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-zinc-300 mb-1">7. Pedido del consumidor *</label>
+            <textarea id="claim-request" rows="2" required class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3.5 py-2.5 text-white outline-none"></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="px-6 py-3 rounded-xl bg-ct-lime hover:bg-ct-limeBright text-black font-bold text-xs sm:text-sm transition">
+          Generar Hoja de Reclamación
+        </button>
+      </form>
+
+      <!-- Constancia Generada e Imprimible -->
+      <div id="claim-receipt-box" class="hidden p-6 rounded-2xl bg-ct-card border border-ct-lime/50 space-y-4 text-xs">
+        <div id="printable-claim" class="space-y-3">
+          <div class="flex items-center justify-between border-b border-ct-border pb-3">
+            <div>
+              <span class="text-[10px] uppercase font-bold text-ct-lime">Crazy Technology — Constancia Local</span>
+              <h2 class="text-lg font-bold text-white">Hoja de Reclamación <span id="receipt-code" class="font-mono text-ct-lime"></span></h2>
+            </div>
+          </div>
+          <div id="receipt-details" class="grid sm:grid-cols-2 gap-2 text-zinc-300"></div>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-2 border-t border-ct-border">
+          <button type="button" id="btn-send-claim-wa" class="px-4 py-2 rounded-xl bg-[#25D366] text-black font-bold">
+            <i class="fa-brands fa-whatsapp mr-1"></i>Enviar copia por WhatsApp
+          </button>
+          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-ct-black border border-ct-border hover:border-ct-lime text-white">
+            <i class="fa-solid fa-print mr-1 text-ct-lime"></i>Imprimir / Guardar PDF
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER COMPLETO (Punto 10: Franja de pagos + 5 Columnas + Barra Inferior)
+       ===================================================================== -->
+  <footer class="bg-ct-dark border-t border-ct-border mt-auto">
+    <!-- Franja de Métodos de Pago -->
+    <div class="border-b border-ct-border bg-ct-black/60">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+        <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Métodos de pago aceptados:</span>
+        <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
+          <span class="px-3.5 py-1.5 rounded-lg bg-[#742284]/20 border border-[#742284] text-purple-300">YAPE</span>
+          <span class="px-3.5 py-1.5 rounded-lg bg-ct-lime/15 border border-ct-lime/50 text-ct-lime">EFECTIVO</span>
+          <span class="px-3.5 py-1.5 rounded-lg bg-blue-500/15 border border-blue-500/40 text-blue-300">VISA</span>
+          <span class="px-3.5 py-1.5 rounded-lg bg-orange-500/15 border border-orange-500/40 text-orange-300">MASTERCARD</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 Columnas Principales -->
+    <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 text-xs">
+      <!-- Columna 1: Crazy Technology -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-ct-lime text-black flex items-center justify-center font-black">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <span class="text-base font-extrabold text-white">CRAZY <span class="text-ct-lime">TECHNOLOGY</span></span>
+        </div>
+        <p class="text-zinc-400 leading-relaxed">
+          Potencia tu experiencia tecnológica. Especialistas en periféricos, computadoras, componentes y soporte técnico.
+        </p>
+        <div class="space-y-1.5 pt-1 text-zinc-400">
+          <div class="flex items-center gap-2"><i class="fa-brands fa-instagram text-ct-lime"></i> <span>Instagram: <em class="text-zinc-500">pendiente</em></span></div>
+          <div class="flex items-center gap-2"><i class="fa-brands fa-facebook text-ct-lime"></i> <span>Facebook: <em class="text-zinc-500">pendiente</em></span></div>
+          <div class="flex items-center gap-2"><i class="fa-brands fa-tiktok text-ct-lime"></i> <span>TikTok: <em class="text-zinc-500">pendiente</em></span></div>
+        </div>
+      </div>
+
+      <!-- Columna 2: Categorías (Los 9 grupos principales) -->
+      <div>
+        <h3 class="font-bold text-white uppercase tracking-wider mb-3">Categorías</h3>
+        <ul id="footer-groups-list" class="space-y-2 text-zinc-400">
+          <!-- Renderizado desde JS -->
+        </ul>
+      </div>
+
+      <!-- Columna 3: Información -->
+      <div>
+        <h3 class="font-bold text-white uppercase tracking-wider mb-3">Información</h3>
+        <ul class="space-y-2 text-zinc-400">
+          <li><button onclick="navigateTo('nosotros')" class="hover:text-ct-lime transition">Acerca de Crazy Technology</button></li>
+          <li><button onclick="navigateTo('servicio-tecnico')" class="hover:text-ct-lime transition">Servicio técnico</button></li>
+          <li><button onclick="navigateTo('ofertas')" class="hover:text-ct-lime transition">Ofertas destacadas</button></li>
+        </ul>
+      </div>
+
+      <!-- Columna 4: Legal -->
+      <div>
+        <h3 class="font-bold text-white uppercase tracking-wider mb-3">Legal</h3>
+        <ul class="space-y-3 text-zinc-400">
+          <li><button onclick="navigateTo('terminos')" class="hover:text-ct-lime transition">Términos y condiciones</button></li>
+          <li>
+            <button onclick="navigateTo('libro-reclamaciones')" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-ct-card border border-ct-border hover:border-ct-lime text-zinc-200 transition">
+              <i class="fa-solid fa-book-open text-ct-lime"></i>
+              <span>Libro de reclamaciones</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Columna 5: Contacto -->
+      <div>
+        <h3 class="font-bold text-white uppercase tracking-wider mb-3">Contacto</h3>
+        <ul class="space-y-2.5 text-zinc-400">
+          <li class="flex items-center gap-2">
+            <i class="fa-solid fa-phone text-ct-lime"></i>
+            <span>Llamadas: <a href="tel:+51933088912" class="text-white hover:text-ct-lime font-semibold">933 088 912</a></span>
+          </li>
+          <li class="flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp text-ct-lime"></i>
+            <span>WhatsApp: <a href="https://wa.me/51933088912" target="_blank" rel="noopener" class="text-white hover:text-ct-lime font-semibold">933 088 912</a></span>
+          </li>
+          <li class="flex items-start gap-2">
+            <i class="fa-regular fa-clock text-ct-lime mt-0.5"></i>
+            <span>Horario de atención:<br><strong class="text-zinc-200">Lunes a sábado, de 9:00 a. m. a 8:00 p. m.</strong></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Barra Inferior -->
+    <div class="border-t border-ct-border bg-ct-black py-4 px-4">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500 text-center">
+        <span>Copyright © Crazy Technology <span>2026</span> - Todos los derechos reservados.</span>
+        <span>Creado por <strong class="text-zinc-300">DevCore Company</strong>.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP (Esquina inferior derecha) -->
+  <a
+    href="https://wa.me/51933088912?text=Hola%20Crazy%20Technology,%20quisiera%20hacer%20una%20consulta."
+    target="_blank"
+    rel="noopener"
+    aria-label="Contactar por WhatsApp"
+    class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:scale-110 text-black flex items-center justify-center shadow-2xl shadow-[#25D366]/30 transition-transform"
+  >
+    <i class="fa-brands fa-whatsapp text-3xl"></i>
+  </a>
+
+  <!-- =====================================================================
+       MODALES INTERACTIVOS (Auth Visual, Detalle de Producto, Notificaciones)
+       ===================================================================== -->
+
+  <!-- Modal 1: Inicio de Sesión / Registro Visual (Punto 3) -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-ct-card border border-ct-border rounded-2xl w-full max-w-md p-6 space-y-4 fade-in">
+      <div class="flex items-center justify-between border-b border-ct-border pb-3">
+        <h3 class="font-bold text-white">Cuenta de Cliente</h3>
+        <button onclick="closeAuthModal()" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="flex gap-2 p-1 rounded-xl bg-ct-black text-xs">
+        <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg bg-ct-lime text-black font-bold">Iniciar Sesión</button>
+        <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 py-2 rounded-lg text-zinc-400">Registrarse</button>
+      </div>
+      <p class="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/25 p-2.5 rounded-xl">
+        Vista previa visual (v1.0). La autenticación de clientes se activará al integrar la base de datos en la siguiente etapa.
+      </p>
+      <form onsubmit="event.preventDefault(); showToast('Interfaz visual de acceso demostrada'); closeAuthModal();" class="space-y-3 text-xs">
+        <div id="auth-name-field" class="hidden">
+          <label class="block text-zinc-400 mb-1">Nombre completo</label>
+          <input type="text" placeholder="Tu nombre" class="w-full bg-ct-black border border-ct-border rounded-xl px-3.5 py-2.5 text-white outline-none" />
+        </div>
+        <div>
+          <label class="block text-zinc-400 mb-1">Correo electrónico</label>
+          <input type="email" placeholder="cliente@correo.com" class="w-full bg-ct-black border border-ct-border rounded-xl px-3.5 py-2.5 text-white outline-none" />
+        </div>
+        <div>
+          <label class="block text-zinc-400 mb-1">Contraseña</label>
+          <input type="password" placeholder="••••••••" class="w-full bg-ct-black border border-ct-border rounded-xl px-3.5 py-2.5 text-white outline-none" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-ct-lime text-black font-bold">Continuar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Vista Detallada de Producto (producto.html) -->
+  <div id="product-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div id="product-detail-content" class="bg-ct-card border border-ct-border rounded-2xl w-full max-w-2xl p-6 space-y-5 fade-in">
+      <!-- Renderizado dinámico -->
+    </div>
+  </div>
+
+  <!-- Toast de Notificación (Reemplazo elegante de alert()) -->
+  <div id="toast-container" class="fixed bottom-24 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- =====================================================================
+       LÓGICA JAVASCRIPT (database.js + products.js + cart.js + search.js )
+       ===================================================================== -->
+  <script src="js/core.js"></script>
+  <script src="js/store.js"></script>
+</body>
+</html>

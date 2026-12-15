@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel privado | Crazy Technology</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <!-- Tailwind CSS para diseño responsivo y utilidades -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter y JetBrains Mono para códigos SKU -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome para iconografía tecnológica -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ct: {
+              black: '#080808',
+              dark: '#111111',
+              card: '#171717',
+              border: '#262626',
+              lime: '#84cc16',
+              limeBright: '#a3e635',
+              limeDark: '#4d7c0f',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col selection:bg-ct-lime selection:text-black">
+  <!-- =====================================================================
+       MÓDULO INDEPENDIENTE: PANEL ADMINISTRATIVO PRIVADO (admin.html / admin.css / admin.js)
+       ===================================================================== -->
+  <section id="admin-module" class="flex-1 bg-ct-black">
+    <!-- Pantalla de Acceso Básico (Punto 8.7) -->
+    <div id="admin-login-gate" class="min-h-[80vh] flex items-center justify-center px-4 py-12">
+      <div class="w-full max-w-md bg-ct-card border border-ct-border rounded-2xl p-6 sm:p-8 space-y-5 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <a href="index.html" class="text-xs text-zinc-400 hover:text-ct-lime transition">
+            ← Volver a la tienda
+          </a>
+          <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-ct-black border border-ct-border text-zinc-400">/admin.html</span>
+        </div>
+
+        <div class="text-center space-y-2">
+          <div class="w-12 h-12 rounded-2xl bg-ct-lime/15 text-ct-lime flex items-center justify-center mx-auto">
+            <i class="fa-solid fa-shield-halved text-xl"></i>
+          </div>
+          <h1 class="text-xl font-bold text-white">Panel Administrativo Privado</h1>
+          <p class="text-xs text-zinc-400">Gestión de Inventario, Costos y Presupuesto Diario — Crazy Technology</p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200 leading-relaxed">
+          <strong>Nota de Seguridad (v1.0 Estática):</strong> Mientras no exista backend, esta pantalla ofrece control de acceso visual en el navegador y no constituye seguridad real frente a inspección de código. No se guardan contraseñas sensibles en JavaScript.
+        </div>
+
+        <form onsubmit="unlockAdminPanel(event)" class="space-y-4 text-xs">
+          <div>
+            <label class="block text-zinc-300 mb-1">Identificador del Propietario</label>
+            <input type="text" id="admin-user-input" placeholder="Ingresa usuario administrativo" required class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3.5 py-2.5 text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-zinc-300 mb-1">Clave de Sesión Local</label>
+            <input type="password" id="admin-pass-input" placeholder="••••••••" required class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3.5 py-2.5 text-white outline-none" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-ct-lime hover:bg-ct-limeBright text-black font-bold transition">
+            Ingresar al Panel Administrativo
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Workspace del Panel Administrativo -->
+    <div id="admin-workspace" class="hidden max-w-7xl mx-auto px-4 py-8 space-y-6 fade-in">
+      <!-- Encabezado Admin -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-ct-border">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-ct-lime text-black font-mono text-[11px] font-bold">ADMIN PRIVADO</span>
+            <h1 class="text-xl sm:text-2xl font-bold text-white">Crazy Technology — Inventario y Presupuesto Diario</h1>
+          </div>
+          <p class="text-xs text-zinc-400 mt-1">
+            Almacenamiento local (<code class="text-ct-lime">IndexedDB</code>) • Último respaldo: <span id="admin-last-backup" class="text-zinc-200 font-mono">Sin exportar aún</span>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openProductFormModal()" class="px-4 py-2.5 rounded-xl bg-ct-lime hover:bg-ct-limeBright text-black font-bold text-xs transition flex items-center gap-2">
+            <i class="fa-solid fa-plus"></i> Nuevo Producto
+          </button>
+          <a href="index.html" class="px-3.5 py-2.5 rounded-xl bg-ct-card border border-ct-border hover:border-ct-lime text-zinc-200 text-xs transition">
+            <i class="fa-solid fa-store mr-1 text-ct-lime"></i>Ver Tienda Pública
+          </a>
+          <button onclick="lockAdminPanel()" class="px-3.5 py-2.5 rounded-xl bg-ct-card border border-ct-border text-zinc-400 hover:text-red-400 text-xs transition">
+            <i class="fa-solid fa-lock mr-1"></i>Bloquear
+          </button>
+        </div>
+      </div>
+
+      <!-- Pestañas del Panel Administrativo -->
+      <div class="flex flex-wrap gap-2 border-b border-ct-border pb-3 text-xs">
+        <button onclick="switchAdminTab('inventory')" id="admin-tab-btn-inventory" class="px-4 py-2 rounded-xl bg-ct-lime text-black font-bold transition">
+          <i class="fa-solid fa-boxes-stacked mr-1.5"></i>1. Inventario, Costos y Ganancias
+        </button>
+        <button onclick="switchAdminTab('daily-budget')" id="admin-tab-btn-daily-budget" class="px-4 py-2 rounded-xl bg-ct-card border border-ct-border text-zinc-300 hover:border-ct-lime transition">
+          <i class="fa-solid fa-calculator mr-1.5 text-ct-lime"></i>2. Presupuesto y Corte Diario
+        </button>
+        <button onclick="switchAdminTab('backups')" id="admin-tab-btn-backups" class="px-4 py-2 rounded-xl bg-ct-card border border-ct-border text-zinc-300 hover:border-ct-lime transition">
+          <i class="fa-solid fa-database mr-1.5 text-ct-lime"></i>3. Respaldos JSON y Excel (CSV)
+        </button>
+      </div>
+
+      <!-- PESTAÑA 1: DASHBOARD DE INVENTARIO, COSTOS Y GANANCIA PROYECTADA -->
+      <div id="admin-tab-inventory" class="space-y-6">
+        <!-- KPIs Financieros y de Stock -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+          <div class="p-3.5 rounded-2xl bg-ct-card border border-ct-border">
+            <span class="text-[10px] text-zinc-400 block">Registrados</span>
+            <strong id="kpi-total" class="text-xl font-extrabold text-white font-mono mt-1 block">0</strong>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-ct-card border border-ct-border">
+            <span class="text-[10px] text-zinc-400 block">Activos</span>
+            <strong id="kpi-active" class="text-xl font-extrabold text-ct-lime font-mono mt-1 block">0</strong>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-ct-card border border-ct-border">
+            <span class="text-[10px] text-zinc-400 block">Agotados</span>
+            <strong id="kpi-out" class="text-xl font-extrabold text-red-400 font-mono mt-1 block">0</strong>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-ct-card border border-ct-border">
+            <span class="text-[10px] text-zinc-400 block">Stock Bajo</span>
+            <strong id="kpi-low" class="text-xl font-extrabold text-amber-400 font-mono mt-1 block">0</strong>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-ct-card border border-ct-border">
+            <span class="text-[10px] text-zinc-400 block">En Oferta</span>
+            <strong id="kpi-offers" class="text-xl font-extrabold text-sky-400 font-mono mt-1 block">0</strong>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-ct-card border border-ct-border">
+            <span class="text-[10px] text-zinc-400 block">Inversión (Costo)</span>
+            <strong id="kpi-cost-total" class="text-sm font-extrabold text-zinc-200 font-mono mt-1.5 block">S/ 0.00</strong>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-ct-card border border-ct-border">
+            <span class="text-[10px] text-zinc-400 block">Valor Venta Stock</span>
+            <strong id="kpi-value" class="text-sm font-extrabold text-white font-mono mt-1.5 block">S/ 0.00</strong>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-ct-card border border-ct-lime/40">
+            <span class="text-[10px] text-ct-lime block font-semibold">Ganancia Proyectada</span>
+            <strong id="kpi-profit-total" class="text-sm font-extrabold text-ct-lime font-mono mt-1.5 block">S/ 0.00</strong>
+          </div>
+        </div>
+
+        <!-- Tabla de Productos con Costo de Compra, Precio Venta y Ganancia -->
+        <div class="bg-ct-card border border-ct-border rounded-2xl overflow-hidden">
+          <div class="p-4 border-b border-ct-border flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2 flex-1">
+              <input type="text" id="admin-search" oninput="renderAdminTable()" placeholder="Buscar por SKU, nombre o marca..." class="bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3.5 py-2 text-xs text-white outline-none w-full sm:w-64" />
+              <select id="admin-filter-category" onchange="renderAdminTable()" class="bg-ct-black border border-ct-border rounded-xl px-3 py-2 text-xs text-white outline-none">
+                <option value="Todas">Todas las categorías (40)</option>
+              </select>
+              <select id="admin-filter-status" onchange="renderAdminTable()" class="bg-ct-black border border-ct-border rounded-xl px-3 py-2 text-xs text-white outline-none">
+                <option value="all">Todos los estados</option>
+                <option value="activo">Activos</option>
+                <option value="agotado">Agotados</option>
+                <option value="inactivo">Inactivos</option>
+                <option value="low">Stock bajo (≤3)</option>
+              </select>
+            </div>
+            <span class="text-[11px] text-zinc-400">Los costos y ganancias son privados (no se muestran en tienda)</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-ct-black text-zinc-400 border-b border-ct-border uppercase text-[10px]">
+                  <th class="py-3 px-4">Producto / SKU</th>
+                  <th class="py-3 px-4">Categoría</th>
+                  <th class="py-3 px-4">Costo Compra</th>
+                  <th class="py-3 px-4">Precio Venta / Oferta</th>
+                  <th class="py-3 px-4">Ganancia Unit. (%)</th>
+                  <th class="py-3 px-4">Stock</th>
+                  <th class="py-3 px-4">Estado</th>
+                  <th class="py-3 px-4 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="admin-table-body" class="divide-y divide-ct-border"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 2: PRESUPUESTO Y CORTE DIARIO DE VENTAS Y GANANCIAS -->
+      <div id="admin-tab-daily-budget" class="hidden space-y-6">
+        <!-- Barra de Fecha y Registro de Venta Confirmada -->
+        <div class="grid lg:grid-cols-12 gap-5">
+          <!-- Formulario para confirmar una venta real del día -->
+          <div class="lg:col-span-5 bg-ct-card border border-ct-border rounded-2xl p-5 space-y-4">
+            <div>
+              <h2 class="font-bold text-white text-sm flex items-center gap-2">
+                <i class="fa-solid fa-cash-register text-ct-lime"></i> Registrar Venta Confirmada del Día
+              </h2>
+              <p class="text-[11px] text-zinc-400 mt-1">
+                Registra aquí los pedidos confirmados por WhatsApp o en tienda para calcular tu presupuesto y ganancia exacta del día.
+              </p>
+            </div>
+
+            <form onsubmit="registerDailySale(event)" class="space-y-3 text-xs">
+              <div>
+                <label class="block text-zinc-300 mb-1">Producto vendido *</label>
+                <select id="sale-product-select" onchange="onSaleProductChange()" required class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-white outline-none">
+                  <option value="">Selecciona un producto del inventario...</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-zinc-300 mb-1">Cantidad *</label>
+                  <input type="number" id="sale-qty" min="1" value="1" required class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-white font-mono outline-none" />
+                </div>
+                <div>
+                  <label class="block text-zinc-300 mb-1">Precio Venta Unit. (S/) *</label>
+                  <input type="number" id="sale-unit-price" step="0.01" min="0" required placeholder="0.00" class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-white font-mono outline-none" />
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 pt-1">
+                <input type="checkbox" id="sale-deduct-stock" checked class="accent-ct-lime w-4 h-4 rounded" />
+                <label for="sale-deduct-stock" class="text-zinc-300">Descontar automáticamente del stock disponible</label>
+              </div>
+
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-ct-lime hover:bg-ct-limeBright text-black font-bold transition">
+                <i class="fa-solid fa-check mr-1.5"></i>Confirmar Venta en el Corte del Día
+              </button>
+            </form>
+          </div>
+
+          <!-- Resumen Financiero del Día Seleccionado -->
+          <div class="lg:col-span-7 bg-ct-card border border-ct-border rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ct-border pb-3">
+              <div>
+                <h2 class="font-bold text-white text-sm">Presupuesto Detallado del Día</h2>
+                <p class="text-[11px] text-zinc-400">Desglose de inversión recuperada, ingresos brutos y ganancia neta diaria</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="date" id="daily-report-date" onchange="renderDailyBudget()" class="bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-1.5 text-xs text-white outline-none" />
+                <button onclick="exportDailyBudgetCSV()" class="px-3 py-1.5 rounded-xl bg-ct-black border border-ct-lime/40 text-ct-lime hover:bg-ct-lime hover:text-black text-xs font-semibold transition">
+                  <i class="fa-solid fa-file-excel mr-1"></i>CSV Día
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="p-3.5 rounded-xl bg-ct-black border border-ct-border">
+                <span class="text-[11px] text-zinc-400 block">Unidades Vendidas</span>
+                <strong id="day-units" class="text-xl font-extrabold text-white font-mono mt-1 block">0</strong>
+              </div>
+              <div class="p-3.5 rounded-xl bg-ct-black border border-ct-border">
+                <span class="text-[11px] text-zinc-400 block">Costo Mercadería</span>
+                <strong id="day-cost" class="text-base font-extrabold text-zinc-300 font-mono mt-1.5 block">S/ 0.00</strong>
+              </div>
+              <div class="p-3.5 rounded-xl bg-ct-black border border-ct-border">
+                <span class="text-[11px] text-zinc-400 block">Ingresos del Día</span>
+                <strong id="day-revenue" class="text-base font-extrabold text-white font-mono mt-1.5 block">S/ 0.00</strong>
+              </div>
+              <div class="p-3.5 rounded-xl bg-ct-black border border-ct-lime/50">
+                <span class="text-[11px] text-ct-lime font-semibold block">Ganancia del Día</span>
+                <strong id="day-profit" class="text-base font-extrabold text-ct-lime font-mono mt-1.5 block">S/ 0.00</strong>
+                <span id="day-margin" class="text-[10px] text-zinc-400 font-mono">Margen: 0.0%</span>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-ct-black/70 border border-ct-border text-[11px] text-zinc-400">
+              <i class="fa-solid fa-circle-info text-ct-lime mr-1.5"></i>
+              Los pedidos enviados por los clientes desde el carrito de WhatsApp no suman aquí automáticamente hasta que tú los confirmes en el formulario de la izquierda.
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabla Detallada de Movimientos del Día -->
+        <div class="bg-ct-card border border-ct-border rounded-2xl overflow-hidden">
+          <div class="p-4 border-b border-ct-border flex items-center justify-between">
+            <h3 class="font-bold text-white text-xs uppercase tracking-wider">Detalle de Operaciones Confirmadas en la Fecha</h3>
+            <span id="day-records-count" class="text-xs text-zinc-400">0 registros</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-ct-black text-zinc-400 border-b border-ct-border uppercase text-[10px]">
+                  <th class="py-3 px-4">Hora</th>
+                  <th class="py-3 px-4">SKU / Producto</th>
+                  <th class="py-3 px-4">Cant.</th>
+                  <th class="py-3 px-4">Costo Compra Unit.</th>
+                  <th class="py-3 px-4">Precio Venta Unit.</th>
+                  <th class="py-3 px-4">Ganancia Unit.</th>
+                  <th class="py-3 px-4">Total Venta</th>
+                  <th class="py-3 px-4">Ganancia Total</th>
+                  <th class="py-3 px-4 text-right">Quitar</th>
+                </tr>
+              </thead>
+              <tbody id="daily-sales-table-body" class="divide-y divide-ct-border"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 3: RESPALDOS JSON Y EXPORTACIÓN EXCEL -->
+      <div id="admin-tab-backups" class="hidden grid md:grid-cols-2 gap-5">
+        <div class="bg-ct-card border border-ct-border rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-ct-lime/15 text-ct-lime flex items-center justify-center">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-white text-sm">Respaldo Completo Privado (Con Costos y Ventas)</h3>
+              <p class="text-xs text-zinc-400">Incluye precios de compra, ganancias e historial diario.</p>
+            </div>
+          </div>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Guarda este archivo en tu computadora o nube privada. Al restaurarlo en otro navegador recuperarás tanto tu inventario como tus costos y cortes diarios.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <button onclick="exportPrivateFullBackup()" class="px-4 py-2.5 rounded-xl bg-ct-lime hover:bg-ct-limeBright text-black font-bold text-xs transition">
+              <i class="fa-solid fa-download mr-1.5"></i>Descargar Respaldo Privado (.json)
+            </button>
+            <label class="px-4 py-2.5 rounded-xl bg-ct-black border border-ct-border hover:border-ct-lime text-zinc-200 text-xs cursor-pointer transition">
+              <i class="fa-solid fa-upload mr-1.5 text-ct-lime"></i>Restaurar Respaldo (.json)
+              <input type="file" accept=".json" onchange="importInventoryJSON(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="bg-ct-card border border-ct-border rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
+              <i class="fa-brands fa-github"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-white text-sm">Exportar Catálogo Público para GitHub Pages</h3>
+              <p class="text-xs text-zinc-400">Elimina automáticamente tus precios de compra y ganancias.</p>
+            </div>
+          </div>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Genera un archivo <code class="text-ct-lime">catalogo.json</code> limpio y seguro para subir a tu repositorio público de GitHub sin exponer tus costos ni márgenes de ganancia.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <button onclick="exportPublicCatalogJSON()" class="px-4 py-2.5 rounded-xl bg-ct-black border border-ct-lime/40 text-ct-lime hover:bg-ct-lime hover:text-black font-bold text-xs transition">
+              <i class="fa-solid fa-globe mr-1.5"></i>Exportar catalogo.json Público
+            </button>
+            <button onclick="exportInventoryCSV()" class="px-4 py-2.5 rounded-xl bg-ct-black border border-ct-border hover:border-ct-lime text-zinc-200 text-xs transition">
+              <i class="fa-solid fa-file-csv mr-1.5 text-ct-lime"></i>Exportar Inventario Excel (.csv)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal 2: Formulario de Producto en Admin (Punto 8.4 + Precio Compra y Margen en Vivo) -->
+  <div id="product-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-ct-card border border-ct-border rounded-2xl w-full max-w-2xl p-6 space-y-4 my-8 fade-in">
+      <div class="flex items-center justify-between border-b border-ct-border pb-3">
+        <h3 id="product-modal-title" class="font-bold text-white text-base">Registrar Nuevo Producto</h3>
+        <button onclick="closeProductFormModal()" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="admin-product-form" onsubmit="saveAdminProduct(event)" class="grid sm:grid-cols-2 gap-3.5 text-xs">
+        <input type="hidden" id="prod-id" />
+        <div>
+          <label class="block text-zinc-300 mb-1">Código SKU *</label>
+          <input type="text" id="prod-sku" required placeholder="Ej. CT-PER-001" class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-white font-mono outline-none" />
+        </div>
+        <div>
+          <label class="block text-zinc-300 mb-1">Marca *</label>
+          <input type="text" id="prod-brand" required placeholder="Marca del fabricante" class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-white outline-none" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-zinc-300 mb-1">Nombre del Producto *</label>
+          <input type="text" id="prod-name" required placeholder="Nombre comercial del producto" class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-white outline-none" />
+        </div>
+        <div>
+          <label class="block text-zinc-300 mb-1">Categoría (40 opciones) *</label>
+          <select id="prod-category" required class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-white outline-none"></select>
+        </div>
+        <div>
+          <label class="block text-zinc-300 mb-1">Estado del Producto *</label>
+          <select id="prod-status" required class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-white outline-none">
+            <option value="activo">Activo (Visible en tienda)</option>
+            <option value="agotado">Agotado</option>
+            <option value="inactivo">Inactivo (Oculto en tienda)</option>
+          </select>
+        </div>
+
+        <!-- Bloque Financiero Privado: Costo de Compra vs Precio Venta / Oferta -->
+        <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-ct-black border border-ct-border">
+          <div>
+            <label class="block text-amber-300 mb-1 font-semibold">Precio Compra / Costo (S/) *</label>
+            <input type="number" id="prod-cost-price" oninput="updateLiveProfitPreview()" step="0.01" min="0" required placeholder="0.00" class="w-full bg-ct-card border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-white font-mono outline-none" />
+          </div>
+          <div>
+            <label class="block text-zinc-300 mb-1 font-semibold">Precio Venta Normal (S/) *</label>
+            <input type="number" id="prod-price" oninput="updateLiveProfitPreview()" step="0.01" min="0" required placeholder="0.00" class="w-full bg-ct-card border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-white font-mono outline-none" />
+          </div>
+          <div>
+            <label class="block text-zinc-400 mb-1">Precio Oferta (S/ Opcional)</label>
+            <input type="number" id="prod-offer-price" oninput="updateLiveProfitPreview()" step="0.01" min="0" placeholder="Opcional" class="w-full bg-ct-card border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-white font-mono outline-none" />
+          </div>
+          <div class="sm:col-span-3 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-ct-border text-[11px]">
+            <span class="text-zinc-400">Cálculo privado en tiempo real:</span>
+            <span id="live-profit-preview" class="font-mono font-bold text-ct-lime">Ganancia unitaria: S/ 0.00 (0.0%)</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-zinc-300 mb-1">Stock Disponible *</label>
+          <input type="number" id="prod-stock" min="0" required placeholder="0" class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-white font-mono outline-none" />
+        </div>
+        <div>
+          <label class="block text-zinc-300 mb-1">Fotografía (Compresión auto WebP)</label>
+          <input type="file" id="prod-image-file" accept="image/*" onchange="handleImageCompress(event)" class="w-full bg-ct-black border border-ct-border rounded-xl px-2.5 py-1.5 text-zinc-400 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-ct-lime file:text-black file:font-semibold" />
+          <input type="hidden" id="prod-image-data" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-zinc-300 mb-1">Descripción y Especificaciones</label>
+          <textarea id="prod-desc" rows="2" placeholder="Detalles técnicos principales del producto..." class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-white outline-none"></textarea>
+        </div>
+
+        <div class="sm:col-span-2 flex justify-end gap-2 pt-2 border-t border-ct-border">
+          <button type="button" onclick="closeProductFormModal()" class="px-4 py-2 rounded-xl bg-ct-black border border-ct-border text-zinc-300">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-ct-lime hover:bg-ct-limeBright text-black font-bold">Guardar Producto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" class="fixed bottom-24 right-5 z-50 space-y-2 pointer-events-none"></div>
+  <script src="js/core.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -165,7 +165,7 @@
       // Caso A: Plantilla estructural vacía (cuando aún no hay productos cargados por el propietario)
       if (item.isPlaceholder) {
         return `
-          <article class="rounded-2xl bg-ct-card/70 border border-dashed border-ct-border p-4 flex flex-col justify-between gap-3">
+          <article class="rounded-2xl bg-ct-card/70 border border-dashed border-ct-border p-2.5 sm:p-4 flex flex-col justify-between gap-2 sm:gap-3 min-w-0">
             <div>
               <div class="flex items-center justify-between text-[10px] font-mono text-zinc-500 mb-2">
                 <span>${item.sku}</span>
@@ -195,7 +195,7 @@
       const effectivePrice = hasOffer ? Number(item.offerPrice) : Number(item.price);
 
       return `
-        <article class="group rounded-2xl bg-ct-card border border-ct-border hover:border-ct-lime/60 p-4 flex flex-col justify-between gap-3 transition shadow-lg">
+        <article class="group rounded-2xl bg-ct-card border border-ct-border hover:border-ct-lime/60 p-2.5 sm:p-4 flex flex-col justify-between gap-2 sm:gap-3 transition shadow-lg min-w-0">
           <div>
             <!-- Badges superiores -->
             <div class="flex items-center justify-between gap-1 mb-2">
@@ -217,20 +217,20 @@
 
             <div class="flex items-center justify-between text-[11px]">
               <span class="text-ct-lime font-semibold uppercase tracking-wide">${item.brand}</span>
-              <span class="text-zinc-500 truncate max-w-[130px]">${item.category}</span>
+              <span class="text-zinc-500 truncate max-w-[70px] sm:max-w-[130px]">${item.category}</span>
             </div>
 
-            <h3 onclick="openProductDetail('${item.id}')" class="cursor-pointer font-bold text-white group-hover:text-ct-lime text-sm mt-1 line-clamp-2 transition">
+            <h3 onclick="openProductDetail('${item.id}')" class="cursor-pointer font-bold text-white group-hover:text-ct-lime text-xs sm:text-sm mt-1 line-clamp-2 transition">
               ${item.name}
             </h3>
           </div>
 
           <!-- Precios y Botón Agregar -->
-          <div class="pt-3 border-t border-ct-border space-y-2.5">
+          <div class="pt-2 sm:pt-3 border-t border-ct-border space-y-2 sm:space-y-2.5">
             <div class="flex items-baseline justify-between">
               <div>
                 ${hasOffer ? `<span class="block text-[11px] text-zinc-500 line-through font-mono">S/ ${Number(item.price).toFixed(2)}</span>` : ""}
-                <span class="text-lg font-extrabold text-white font-mono">S/ ${effectivePrice.toFixed(2)}</span>
+                <span class="text-sm sm:text-lg font-extrabold text-white font-mono">S/ ${effectivePrice.toFixed(2)}</span>
               </div>
               <span class="text-[11px] text-zinc-400">${isOutOfStock ? "0 disp." : `${item.stock} disp.`}</span>
             </div>
@@ -239,7 +239,7 @@
               <button
                 onclick="addToCart('${item.id}')"
                 ${isOutOfStock ? "disabled" : ""}
-                class="flex-1 py-2 px-3 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 ${
+                class="flex-1 min-w-0 py-2 px-2 sm:px-3 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 ${
                   isOutOfStock
                     ? "bg-zinc-800 text-zinc-500 cursor-not-allowed"
                     : "bg-ct-lime hover:bg-ct-limeBright text-black"
@@ -248,7 +248,7 @@
                 <i class="fa-solid fa-cart-plus"></i>
                 <span>${isOutOfStock ? "Agotado" : "Agregar"}</span>
               </button>
-              <button onclick="openProductDetail('${item.id}')" title="Ver detalle" class="px-3 py-2 rounded-xl bg-ct-black border border-ct-border hover:border-ct-lime text-zinc-300 hover:text-ct-lime text-xs transition">
+              <button onclick="openProductDetail('${item.id}')" title="Ver detalle" class="px-2 sm:px-3 py-2 rounded-xl bg-ct-black border border-ct-border hover:border-ct-lime text-zinc-300 hover:text-ct-lime text-xs transition">
                 <i class="fa-regular fa-eye"></i>
               </button>
             </div>

@@ -1,0 +1,395 @@
+{
+ "updatedAt": "2026-12-16T23:03:24.754Z",
+ "items": {
+  "prod_1797390704783": {
+   "price": 16,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797390791855": {
+   "price": 25,
+   "offerPrice": null,
+   "stock": 666,
+   "status": "activo"
+  },
+  "prod_1797390878095": {
+   "price": 16,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797391021663": {
+   "price": 20,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797391154687": {
+   "price": 6,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797391211679": {
+   "price": 20,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797391289631": {
+   "price": 40,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797391328359": {
+   "price": 20,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797391389535": {
+   "price": 35,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797391468447": {
+   "price": 45,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797391537879": {
+   "price": 35,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797391589231": {
+   "price": 33,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797391646895": {
+   "price": 20,
+   "offerPrice": null,
+   "stock": 60,
+   "status": "activo"
+  },
+  "prod_1797391814055": {
+   "price": 30,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797391882127": {
+   "price": 35,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797391951607": {
+   "price": 40,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797392006720": {
+   "price": 50,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797392070327": {
+   "price": 75,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797392129192": {
+   "price": 20,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797392225119": {
+   "price": 15,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797392285111": {
+   "price": 15,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797392345671": {
+   "price": 15,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797392407991": {
+   "price": 10,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797392479823": {
+   "price": 48,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797392574415": {
+   "price": 35,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797392646224": {
+   "price": 90,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797392707791": {
+   "price": 85,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797392819967": {
+   "price": 75,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797392901464": {
+   "price": 50,
+   "offerPrice": null,
+   "stock": 65,
+   "status": "activo"
+  },
+  "prod_1797392960736": {
+   "price": 40,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797459975171": {
+   "price": 70,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797460037889": {
+   "price": 60,
+   "offerPrice": 50,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797460094778": {
+   "price": 70,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797460144034": {
+   "price": 75,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797460203650": {
+   "price": 78,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797460276698": {
+   "price": 80,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797460320658": {
+   "price": 105,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797460374346": {
+   "price": 125,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797460428546": {
+   "price": 110,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797460560418": {
+   "price": 120,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797460641906": {
+   "price": 38,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797460686442": {
+   "price": 40,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797460729370": {
+   "price": 45,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797460773722": {
+   "price": 48,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797460836666": {
+   "price": 48,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797460905907": {
+   "price": 50,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797460968690": {
+   "price": 50,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797461016186": {
+   "price": 45,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797461098826": {
+   "price": 80,
+   "offerPrice": 65,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797461153955": {
+   "price": 65,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797461190018": {
+   "price": 78,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797461231114": {
+   "price": 95,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797461341466": {
+   "price": 80,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797461391970": {
+   "price": 120,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797461442050": {
+   "price": 80,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797461505003": {
+   "price": 140,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797461569210": {
+   "price": 145,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797461637282": {
+   "price": 75,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797461686978": {
+   "price": 85,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797461718146": {
+   "price": 60,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797461766834": {
+   "price": 45,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797461830578": {
+   "price": 150,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797461889947": {
+   "price": 95,
+   "offerPrice": null,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797462068779": {
+   "price": 60,
+   "offerPrice": 35,
+   "stock": 66,
+   "status": "activo"
+  },
+  "prod_1797462184771": {
+   "price": 350,
+   "offerPrice": 300,
+   "stock": 66,
+   "status": "activo"
+  }
+ }
+}

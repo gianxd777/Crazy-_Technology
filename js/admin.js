@@ -1,16 +1,20 @@
-// Panel privado (admin.html). Datos y costos viven solo en IndexedDB de este navegador.
+// Panel privado (admin.html).
+// Productos, precios y stock viven en GitHub (stock.json / catalogo.json) y se ven al instante en la caja y en la tienda.
+// Las ventas viven en el repositorio privado. Los COSTOS viven solo en el IndexedDB de este navegador (nunca se suben).
 
 
     // ---------------------------------------------------------------------
-    // 2. PATRÓN REPOSITORIO CON INDEXEDDB (database.js - Punto 8.6 y 19)
+    // 2. IndexedDB local: costos (privados) + datos antiguos de versiones previas
     // ---------------------------------------------------------------------
     const DB_NAME = "CrazyTechnologyDB_v1";
 
-    const DB_VERSION = 2;
+    const DB_VERSION = 3;
 
     const STORE_PRODUCTS = "products";
 
     const STORE_DAILY_SALES = "daily_sales";
+
+    const STORE_COSTS = "costs";   // costos privados por producto (solo en este navegador)
 
 
     const ProductRepository = {
@@ -24,6 +28,9 @@
             }
             if (!db.objectStoreNames.contains(STORE_DAILY_SALES)) {
               db.createObjectStore(STORE_DAILY_SALES, { keyPath: "id" });
+            }
+            if (!db.objectStoreNames.contains(STORE_COSTS)) {
+              db.createObjectStore(STORE_COSTS, { keyPath: "id" });
             }
           };
           request.onsuccess = () => resolve(request.result);
@@ -115,23 +122,6 @@
         });
       }
     };
-
-
-    // ---------------------------------------------------------------------
-    // 10. PANEL ADMINISTRATIVO (admin.js - Costos, Ganancias y Corte Diario)
-    // ---------------------------------------------------------------------
-    function unlockAdminPanel(e) {
-      e.preventDefault();
-      document.getElementById("admin-login-gate").classList.add("hidden");
-      document.getElementById("admin-workspace").classList.remove("hidden");
-      refreshDataAndUI();
-    }
-
-
-    function lockAdminPanel() {
-      document.getElementById("admin-workspace").classList.add("hidden");
-      document.getElementById("admin-login-gate").classList.remove("hidden");
-    }
 
 
     function switchAdminTab(tabName) {
@@ -282,7 +272,6 @@
       el.className = `font-mono font-bold ${profit >= 0 ? "text-ct-lime" : "text-red-400"}`;
     }
 
-
     // Compresión automática de fotografía a WebP mediante HTML5 Canvas
     function handleImageCompress(e) {
       const file = e.target.files[0];
@@ -316,6 +305,7 @@
       document.getElementById("admin-product-form").reset();
       document.getElementById("prod-id").value = "";
       document.getElementById("prod-image-data").value = "";
+      editOrig = null;
       updateLiveProfitPreview();
       const modal = document.getElementById("product-form-modal");
       modal.classList.remove("hidden");
@@ -330,12 +320,27 @@
     }
 
 
+    // ---------------------------------------------------------------------
+    // Guardar / editar / eliminar productos (escribe en GitHub)
+    // ---------------------------------------------------------------------
+    let editOrig = null; // valores de stock y estado cuando se abrió el formulario (para no pisar ventas hechas mientras tanto)
+
+    function cfgRepo() { return CTGH.getConfig().repo; }
+
+    function setBusy(on, text) {
+      const el = document.getElementById("admin-busy");
+      if (!el) return;
+      el.textContent = text || "";
+      el.classList.toggle("hidden", !on);
+    }
+
     async function saveAdminProduct(e) {
       e.preventDefault();
-      const id = document.getElementById("prod-id").value || `prod_${Date.now()}`;
+      const idField = document.getElementById("prod-id").value;
+      const isNew = !idField;
+      const id = idField || `prod_${Date.now()}`;
       const sku = document.getElementById("prod-sku").value.trim().toUpperCase();
 
-      // Validar SKU duplicado
       const duplicate = productsCache.find(p => p.sku.toUpperCase() === sku && p.id !== id);
       if (duplicate) {
         showToast(`El código SKU "${sku}" ya está registrado.`, "error");
@@ -343,36 +348,72 @@
       }
 
       const stockVal = parseInt(document.getElementById("prod-stock").value, 10) || 0;
-      let statusVal = document.getElementById("prod-status").value;
-      if (stockVal === 0 && statusVal === "activo") statusVal = "agotado";
-
+      const statusVal = document.getElementById("prod-status").value;
+      const stockChanged = isNew || !editOrig || stockVal !== editOrig.stock;
+      const statusChanged = isNew || !editOrig || statusVal !== editOrig.status;
       const offerRaw = document.getElementById("prod-offer-price").value;
-      const productObj = {
-        id,
-        sku,
-        brand: document.getElementById("prod-brand").value.trim(),
-        name: document.getElementById("prod-name").value.trim(),
-        category: document.getElementById("prod-category").value,
-        desc: document.getElementById("prod-desc").value.trim(),
-        costPrice: parseFloat(document.getElementById("prod-cost-price").value) || 0,
-        price: parseFloat(document.getElementById("prod-price").value) || 0,
-        offerPrice: offerRaw ? parseFloat(offerRaw) : null,
-        stock: stockVal,
-        status: statusVal,
-        image: document.getElementById("prod-image-data").value || "",
-        createdAt: Date.now()
-      };
+      const price = parseFloat(document.getElementById("prod-price").value) || 0;
+      const offerPrice = offerRaw ? parseFloat(offerRaw) : null;
+      const costPrice = parseFloat(document.getElementById("prod-cost-price").value) || 0;
+      let image = document.getElementById("prod-image-data").value || "";
 
-      await ProductRepository.save(productObj);
-      closeProductFormModal();
-      await refreshDataAndUI();
-      showToast("Producto guardado y sincronizado con la tienda.");
+      const submitBtn = document.querySelector("#admin-product-form button[type=submit]");
+      submitBtn.disabled = true;
+      try {
+        if (image.startsWith("data:")) {
+          setBusy(true, "Subiendo foto...");
+          const mime = (image.match(/^data:image\/(\w+);/) || [])[1] || "webp";
+          const ext = mime === "jpeg" ? "jpg" : mime;
+          await CTGH.putBinary(cfgRepo(), `img/${id}.${ext}`, image.split(",")[1], `Foto de ${sku}`);
+          image = `img/${id}.${ext}?v=${Date.now()}`;
+        }
+
+        setBusy(true, "Guardando en GitHub...");
+        const existing = productsCache.find(p => p.id === id);
+        if (!image && existing) image = existing.image || "";   // sin foto nueva: se conserva la actual
+        const catalogEntry = {
+          id, sku,
+          brand: document.getElementById("prod-brand").value.trim(),
+          name: document.getElementById("prod-name").value.trim(),
+          category: document.getElementById("prod-category").value,
+          desc: document.getElementById("prod-desc").value.trim(),
+          image,
+          createdAt: (existing && existing.createdAt) || Date.now()
+        };
+        await CTGH.updateJson(cfgRepo(), "catalogo.json", (cat) => {
+          cat.products = cat.products || [];
+          const i = cat.products.findIndex(p => p.id === id);
+          if (i >= 0) cat.products[i] = catalogEntry; else cat.products.push(catalogEntry);
+          cat.updatedAt = new Date().toISOString();
+        }, { createWith: CTGH.emptyCatalog, message: `Producto ${sku}` });
+
+        await CTGH.updateJson(cfgRepo(), "stock.json", (st) => {
+          st.items = st.items || {};
+          const prev = st.items[id];
+          const stock = (stockChanged || !prev) ? stockVal : Number(prev.stock) || 0;
+          let status = (statusChanged || !prev) ? statusVal : prev.status;
+          if (stock === 0 && status === "activo") status = "agotado";
+          st.items[id] = { price, offerPrice, stock, status };
+          st.updatedAt = new Date().toISOString();
+        }, { createWith: CTGH.emptyStock, message: `Precio/stock ${sku}` });
+
+        await saveCost(id, sku, costPrice);
+        closeProductFormModal();
+        await refreshDataAndUI();
+        showToast("Producto guardado. Ya se ve en la caja y en la tienda.");
+      } catch (err) {
+        showToast("No se pudo guardar: " + err.message, "error");
+      } finally {
+        submitBtn.disabled = false;
+        setBusy(false);
+      }
     }
 
 
     function editAdminProduct(id) {
       const p = productsCache.find(item => item.id === id);
       if (!p) return;
+      editOrig = { stock: Number(p.stock) || 0, status: p.status };
       document.getElementById("product-modal-title").textContent = `Editar Producto (${p.sku})`;
       document.getElementById("prod-id").value = p.id;
       document.getElementById("prod-sku").value = p.sku;
@@ -385,7 +426,7 @@
       document.getElementById("prod-offer-price").value = p.offerPrice || "";
       document.getElementById("prod-stock").value = p.stock;
       document.getElementById("prod-desc").value = p.desc || "";
-      document.getElementById("prod-image-data").value = p.image || "";
+      document.getElementById("prod-image-data").value = "";   // vacío = se conserva la foto actual
       updateLiveProfitPreview();
 
       const modal = document.getElementById("product-form-modal");
@@ -394,14 +435,24 @@
     }
 
 
+    // Cambia el stock con la versión más reciente de stock.json (no pisa ventas de otros locales)
     async function adjustStock(id, delta) {
       const p = productsCache.find(item => item.id === id);
       if (!p) return;
-      p.stock = Math.max(0, Number(p.stock) + delta);
-      if (p.stock === 0 && p.status === "activo") p.status = "agotado";
-      if (p.stock > 0 && p.status === "agotado") p.status = "activo";
-      await ProductRepository.save(p);
-      await refreshDataAndUI();
+      try {
+        const { data } = await CTGH.updateJson(cfgRepo(), "stock.json", (st) => {
+          const it = st.items && st.items[id];
+          if (!it) throw new Error("El producto no está en stock.json");
+          it.stock = Math.max(0, (Number(it.stock) || 0) + delta);
+          if (it.stock === 0 && it.status === "activo") it.status = "agotado";
+          if (it.stock > 0 && it.status === "agotado") it.status = "activo";
+          st.updatedAt = new Date().toISOString();
+        }, { message: `Stock ${p.sku} ${delta > 0 ? "+" : ""}${delta}` });
+        Object.assign(p, data.items[id]);
+        renderAdminDashboard(); renderAdminTable(); populateSaleProductSelect();
+      } catch (err) {
+        showToast("No se pudo cambiar el stock: " + err.message, "error");
+      }
     }
 
 
@@ -409,27 +460,49 @@
       const p = productsCache.find(item => item.id === id);
       if (!p) return;
       const order = ["activo", "agotado", "inactivo"];
-      p.status = order[(order.indexOf(p.status) + 1) % order.length];
-      await ProductRepository.save(p);
-      await refreshDataAndUI();
+      try {
+        const { data } = await CTGH.updateJson(cfgRepo(), "stock.json", (st) => {
+          const it = st.items && st.items[id];
+          if (!it) throw new Error("El producto no está en stock.json");
+          it.status = order[(order.indexOf(it.status) + 1) % order.length];
+          st.updatedAt = new Date().toISOString();
+        }, { message: `Estado ${p.sku}` });
+        Object.assign(p, data.items[id]);
+        renderAdminDashboard(); renderAdminTable();
+      } catch (err) {
+        showToast("No se pudo cambiar el estado: " + err.message, "error");
+      }
     }
 
 
     async function deleteAdminProduct(id) {
-      await ProductRepository.delete(id);
-      await refreshDataAndUI();
-      showToast("Producto eliminado del inventario y validado en carritos.");
+      const p = productsCache.find(item => item.id === id);
+      if (!p) return;
+      if (!confirm(`¿Eliminar "${p.name}" (${p.sku}) de la tienda, la caja y el inventario? Si solo quieres ocultarlo, cámbialo a Inactivo.`)) return;
+      try {
+        await CTGH.updateJson(cfgRepo(), "catalogo.json", (cat) => { cat.products = (cat.products || []).filter(x => x.id !== id); cat.updatedAt = new Date().toISOString(); }, { message: `Elimina ${p.sku}` });
+        await CTGH.updateJson(cfgRepo(), "stock.json", (st) => { if (st.items) delete st.items[id]; st.updatedAt = new Date().toISOString(); }, { message: `Elimina ${p.sku}` });
+        // el costo se conserva a propósito: sirve para calcular la ganancia de ventas pasadas
+        await refreshDataAndUI();
+        showToast("Producto eliminado.");
+      } catch (err) {
+        showToast("No se pudo eliminar: " + err.message, "error");
+      }
     }
 
 
     // ---------------------------------------------------------------------
-    // 11. PRESUPUESTO Y CORTE DIARIO DE VENTAS / GANANCIAS
+    // 11. PRESUPUESTO Y CORTE DIARIO (ventas guardadas en el repositorio privado)
     // ---------------------------------------------------------------------
     function populateSaleProductSelect() {
       const sel = document.getElementById("sale-product-select");
       if (!sel) return;
+      const keep = sel.value;
       sel.innerHTML = `<option value="">Selecciona un producto del inventario...</option>` +
         productsCache.map(p => `<option value="${p.id}">[${p.sku}] ${p.name} (Stock: ${p.stock})</option>`).join("");
+      sel.value = keep;
+      const loc = document.getElementById("sale-local");
+      if (loc && !loc.options.length) loc.innerHTML = CT_LOCALES.map(l => `<option>${l}</option>`).join("");
     }
 
 
@@ -452,46 +525,30 @@
 
       const qty = parseInt(document.getElementById("sale-qty").value, 10) || 1;
       const saleUnit = parseFloat(document.getElementById("sale-unit-price").value) || 0;
-      const costUnit = Number(prod.costPrice) || 0;
       const deduct = document.getElementById("sale-deduct-stock").checked;
+      const listPrice = (prod.offerPrice && Number(prod.offerPrice) > 0 && Number(prod.offerPrice) < Number(prod.price)) ? Number(prod.offerPrice) : Number(prod.price);
+      const selectedDate = document.getElementById("daily-report-date").value || CTGH.localDate();
 
-      if (deduct && qty > Number(prod.stock)) {
-        showToast(`Stock insuficiente (${prod.stock} disponibles).`, "error");
-        return;
-      }
-
-      const selectedDate = document.getElementById("daily-report-date").value || new Date().toISOString().slice(0, 10);
-      const nowTime = new Date().toTimeString().slice(0, 5);
-
-      const saleRecord = {
-        id: `sale_${Date.now()}`,
-        date: selectedDate,
-        time: nowTime,
-        productId: prod.id,
-        sku: prod.sku,
-        name: prod.name,
-        qty,
-        costUnit,
-        saleUnit,
-        profitUnit: saleUnit - costUnit,
-        totalCost: costUnit * qty,
-        totalRevenue: saleUnit * qty,
-        totalProfit: (saleUnit - costUnit) * qty
-      };
-
-      await ProductRepository.saveSale(saleRecord);
-
-      if (deduct) {
-        await adjustStock(prod.id, -qty);
-      } else {
+      try {
+        await CTGH.sell({
+          lines: [{ productId: prod.id, sku: prod.sku, name: prod.name, qty, listPrice, priceUnit: saleUnit, costUnit: Number(prod.costPrice) || 0 }],
+          channel: document.getElementById("sale-channel").value,
+          local: document.getElementById("sale-local").value,
+          seller: "Admin",
+          date: selectedDate,
+          deductStock: deduct
+        });
+        document.getElementById("sale-qty").value = 1;
         await refreshDataAndUI();
+        showToast("Venta confirmada agregada al presupuesto del día.");
+      } catch (err) {
+        if (err.code === "STOCK") showToast(`Stock insuficiente (${err.shortages[0].available} disponibles).`, "error");
+        else showToast("No se pudo registrar: " + err.message, "error");
       }
-
-      document.getElementById("sale-qty").value = 1;
-      showToast("Venta confirmada agregada al presupuesto del día.");
     }
 
 
+    // Venta antigua guardada solo en este navegador (versión anterior del admin)
     async function deleteDailySale(id) {
       await ProductRepository.deleteSale(id);
       await refreshDataAndUI();
@@ -499,9 +556,53 @@
     }
 
 
+    // Anula la venta completa (todas sus líneas) y, si quieres, devuelve las unidades al stock
+    async function annulSale(ticketId, date) {
+      if (!confirm("¿Anular esta venta completa? Quedará marcada como anulada y no sumará al corte.")) return;
+      const restore = confirm("¿Devolver las unidades al stock?\n\nAceptar = sí, vuelven al stock.\nCancelar = no, solo se anula la venta.");
+      try {
+        await CTGH.annulTicket(date, ticketId, restore);
+        await refreshDataAndUI();
+        showToast(restore ? "Venta anulada y stock devuelto." : "Venta anulada.");
+      } catch (err) {
+        showToast("No se pudo anular: " + err.message, "error");
+      }
+    }
+
+
+    // Une ventas del repositorio privado (+ costo de este equipo) con las antiguas guardadas en el navegador
+    async function loadSalesForDate(date) {
+      const flat = [];
+      let remote = [];
+      try { remote = await CTGH.loadSales(date); } catch (err) { showToast("No se pudieron leer las ventas: " + err.message, "error"); }
+      remote.forEach(t => t.lines.forEach((l, i) => {
+        const cost = l.costUnit !== undefined ? Number(l.costUnit) : costOf(l.productId, l.sku);
+        const unit = Number(l.priceUnit);
+        const qty = Number(l.qty);
+        flat.push({
+          id: `${t.id}#${i}`, ticketId: t.id, remote: true, date: t.date, time: t.time,
+          channel: t.channel, local: t.local, seller: t.seller, status: t.status, ref: t.ref,
+          productId: l.productId, sku: l.sku, name: l.name, qty,
+          costUnit: cost, saleUnit: unit, profitUnit: unit - cost,
+          totalCost: cost * qty, totalRevenue: unit * qty, totalProfit: (unit - cost) * qty,
+          discount: Number(l.listPrice) > unit
+        });
+      }));
+      const legacy = (await ProductRepository.getAllSales()).filter(s => s.date === date).map(s => ({ ...s, remote: false, channel: s.channel || "local", local: s.local || "—" }));
+      return flat.concat(legacy).sort((a, b) => String(a.time).localeCompare(String(b.time)));
+    }
+
+
+    async function changeReportDate() {
+      dailySalesCache = await loadSalesForDate(document.getElementById("daily-report-date").value);
+      renderDailyBudget();
+    }
+
+
     function renderDailyBudget() {
       const dateFilter = document.getElementById("daily-report-date").value;
-      const daySales = dailySalesCache.filter(s => s.date === dateFilter);
+      const all = dailySalesCache.filter(s => s.date === dateFilter);
+      const daySales = all.filter(s => s.status !== "anulada");
 
       const units = daySales.reduce((acc, s) => acc + Number(s.qty), 0);
       const cost = daySales.reduce((acc, s) => acc + Number(s.totalCost), 0);
@@ -514,13 +615,26 @@
       document.getElementById("day-revenue").textContent = `S/ ${revenue.toFixed(2)}`;
       document.getElementById("day-profit").textContent = `S/ ${profit.toFixed(2)}`;
       document.getElementById("day-margin").textContent = `Margen: ${margin}%`;
-      document.getElementById("day-records-count").textContent = `${daySales.length} registros`;
+      document.getElementById("day-records-count").textContent = `${all.length} registros`;
+
+      // Resumen por canal y local
+      const split = {};
+      daySales.forEach(s => {
+        const k = `${s.channel === "web" ? "Web" : "Presencial"} · ${s.local}`;
+        split[k] = (split[k] || 0) + Number(s.totalRevenue);
+      });
+      const splitEl = document.getElementById("day-split");
+      if (splitEl) {
+        splitEl.innerHTML = Object.keys(split).length
+          ? Object.entries(split).map(([k, v]) => `<span class="px-2.5 py-1 rounded-full bg-ct-black border border-ct-border text-zinc-300">${k}: <strong class="font-mono text-white">S/ ${v.toFixed(2)}</strong></span>`).join("")
+          : "";
+      }
 
       const tbody = document.getElementById("daily-sales-table-body");
-      if (daySales.length === 0) {
+      if (all.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="9" class="py-8 px-4 text-center text-zinc-400">
+            <td colspan="10" class="py-8 px-4 text-center text-zinc-400">
               No hay ventas confirmadas registradas para la fecha <strong>${dateFilter}</strong>.
             </td>
           </tr>
@@ -528,36 +642,46 @@
         return;
       }
 
-      tbody.innerHTML = daySales.map(s => `
-        <tr class="hover:bg-white/[0.02]">
+      tbody.innerHTML = all.map(s => {
+        const annulled = s.status === "anulada";
+        return `
+        <tr class="hover:bg-white/[0.02] ${annulled ? "opacity-50" : ""}">
           <td class="py-3 px-4 font-mono text-zinc-400">${s.time}</td>
+          <td class="py-3 px-4 text-[11px] text-zinc-300">
+            ${s.channel === "web" ? '<i class="fa-brands fa-whatsapp text-ct-lime mr-1"></i>Web' : '<i class="fa-solid fa-store text-ct-lime mr-1"></i>Presencial'}
+            <span class="block text-[10px] text-zinc-500">${s.local}${s.seller ? " · " + s.seller : ""}${s.ref ? " · " + s.ref : ""}</span>
+            ${annulled ? '<span class="text-[10px] font-bold text-red-400">ANULADA</span>' : ""}
+          </td>
           <td class="py-3 px-4">
             <span class="font-mono text-[10px] text-ct-lime block">${s.sku}</span>
-            <strong class="text-white">${s.name}</strong>
+            <strong class="text-white ${annulled ? "line-through" : ""}">${s.name}</strong>
           </td>
           <td class="py-3 px-4 font-mono font-bold text-white">${s.qty}</td>
           <td class="py-3 px-4 font-mono text-amber-300">S/ ${Number(s.costUnit).toFixed(2)}</td>
-          <td class="py-3 px-4 font-mono text-white">S/ ${Number(s.saleUnit).toFixed(2)}</td>
+          <td class="py-3 px-4 font-mono text-white">S/ ${Number(s.saleUnit).toFixed(2)}${s.discount ? '<span class="block text-[10px] text-amber-400">con descuento</span>' : ""}</td>
           <td class="py-3 px-4 font-mono text-ct-lime">S/ ${Number(s.profitUnit).toFixed(2)}</td>
           <td class="py-3 px-4 font-mono font-bold text-white">S/ ${Number(s.totalRevenue).toFixed(2)}</td>
           <td class="py-3 px-4 font-mono font-bold text-ct-lime">S/ ${Number(s.totalProfit).toFixed(2)}</td>
           <td class="py-3 px-4 text-right">
-            <button onclick="deleteDailySale('${s.id}')" class="text-zinc-500 hover:text-red-400 p-1.5">
-              <i class="fa-solid fa-trash"></i>
-            </button>
+            ${annulled ? "" : s.remote
+              ? `<button onclick="annulSale('${s.ticketId}','${s.date}')" title="Anular venta" class="text-zinc-500 hover:text-red-400 p-1.5"><i class="fa-solid fa-ban"></i></button>`
+              : `<button onclick="deleteDailySale('${s.id}')" title="Quitar" class="text-zinc-500 hover:text-red-400 p-1.5"><i class="fa-solid fa-trash"></i></button>`}
           </td>
-        </tr>
-      `).join("");
+        </tr>`;
+      }).join("");
     }
 
 
     function exportDailyBudgetCSV() {
       const dateFilter = document.getElementById("daily-report-date").value;
-      const daySales = dailySalesCache.filter(s => s.date === dateFilter);
-      const headers = ["Fecha", "Hora", "SKU", "Producto", "Cantidad", "Costo_Unit_Soles", "Venta_Unit_Soles", "Ganancia_Unit_Soles", "Total_Venta_Soles", "Ganancia_Total_Soles"];
+      const daySales = dailySalesCache.filter(s => s.date === dateFilter && s.status !== "anulada");
+      const headers = ["Fecha", "Hora", "Canal", "Local", "Vendedor", "SKU", "Producto", "Cantidad", "Costo_Unit_Soles", "Venta_Unit_Soles", "Ganancia_Unit_Soles", "Total_Venta_Soles", "Ganancia_Total_Soles"];
       const rows = daySales.map(s => [
         s.date,
         s.time,
+        s.channel === "web" ? "Web" : "Presencial",
+        `"${s.local || ""}"`,
+        `"${s.seller || ""}"`,
         `"${s.sku}"`,
         `"${s.name.replace(/"/g, '""')}"`,
         s.qty,
@@ -581,7 +705,7 @@
 
 
     // ---------------------------------------------------------------------
-    // 12. IMPORTACIÓN / EXPORTACIÓN JSON Y CSV (Punto 8.5)
+    // 12. IMPORTACIÓN / EXPORTACIÓN JSON Y CSV
     // ---------------------------------------------------------------------
     function markBackupDone() {
       const stamp = new Date().toLocaleString("es-PE");
@@ -590,20 +714,21 @@
     }
 
 
-    function exportPrivateFullBackup() {
+    // Respaldo con costos. Las fotos se guardan como ruta (están en tu repositorio, carpeta img/).
+    async function exportPrivateFullBackup() {
       const backup = {
         store: "Crazy Technology",
         type: "PRIVATE_FULL_BACKUP",
-        version: "1.0",
+        version: "2.0",
         exportedAt: new Date().toISOString(),
         products: productsCache,
-        dailySales: dailySalesCache
+        dailySales: await ProductRepository.getAllSales()
       };
       const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `respaldo-privado-crazy-technology-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `respaldo-privado-crazy-technology-${CTGH.localDate()}.json`;
       a.click();
       URL.revokeObjectURL(url);
       markBackupDone();
@@ -612,12 +737,12 @@
 
 
     function exportPublicCatalogJSON() {
-      // Elimina costPrice antes de exportar catalogo.json para GitHub Pages
+      // Copia del catálogo público (sin costos). Ya no hace falta subirlo: la web lo lee directo del repositorio.
       const sanitizedProducts = productsCache.map(({ costPrice, ...publicFields }) => publicFields);
       const publicPayload = {
         store: "Crazy Technology",
         type: "PUBLIC_CATALOG",
-        version: "1.0",
+        version: "2.0",
         updatedAt: new Date().toISOString(),
         products: sanitizedProducts
       };
@@ -625,11 +750,53 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `catalogo.json`;
+      a.download = `catalogo-copia.json`;
       a.click();
       URL.revokeObjectURL(url);
       markBackupDone();
-      showToast("catalogo.json público exportado (sin costos privados).");
+      showToast("Copia del catálogo descargada (sin costos privados).");
+    }
+
+
+    // Publica una lista de productos en GitHub. replace=true reemplaza todo el catálogo; false fusiona por SKU.
+    async function publishProducts(items, replace) {
+      const repo = cfgRepo();
+      const bySku = new Map(productsCache.map(p => [String(p.sku).toUpperCase(), p]));
+      const prepared = items.map(it => {
+        const known = !replace && bySku.get(String(it.sku).toUpperCase());
+        return { ...it, id: known ? known.id : it.id };
+      });
+
+      // fotos que vengan incrustadas (base64) se suben como archivo
+      let n = 0;
+      for (const it of prepared) {
+        if (it.image && it.image.startsWith("data:")) {
+          n++; setBusy(true, `Subiendo fotos (${n})...`);
+          const mime = (it.image.match(/^data:image\/(\w+);/) || [])[1] || "webp";
+          const ext = mime === "jpeg" ? "jpg" : mime;
+          await CTGH.putBinary(repo, `img/${it.id}.${ext}`, it.image.split(",")[1], `Foto de ${it.sku}`);
+          it.image = `img/${it.id}.${ext}?v=${Date.now()}`;
+        }
+      }
+
+      setBusy(true, "Guardando catálogo y stock...");
+      await CTGH.updateJson(repo, "catalogo.json", (cat) => {
+        cat.products = replace ? [] : (cat.products || []);
+        prepared.forEach(it => {
+          const entry = { id: it.id, sku: it.sku, brand: it.brand, name: it.name, category: it.category, desc: it.desc, image: it.image || "", createdAt: it.createdAt || Date.now() };
+          const i = cat.products.findIndex(p => p.id === it.id);
+          if (i >= 0) cat.products[i] = entry; else cat.products.push(entry);
+        });
+        cat.updatedAt = new Date().toISOString();
+      }, { createWith: CTGH.emptyCatalog, message: replace ? "Restaura catálogo" : "Importa catálogo" });
+
+      await CTGH.updateJson(repo, "stock.json", (st) => {
+        st.items = replace ? {} : (st.items || {});
+        prepared.forEach(it => { st.items[it.id] = { price: it.price, offerPrice: it.offerPrice, stock: it.stock, status: it.status }; });
+        st.updatedAt = new Date().toISOString();
+      }, { createWith: CTGH.emptyStock, message: replace ? "Restaura stock" : "Importa stock" });
+
+      return prepared;
     }
 
 
@@ -659,39 +826,27 @@
             createdAt: item.createdAt || Date.now()
           }));
 
-          if (parsed.type === "PUBLIC_CATALOG") {
-            // catalogo.json no trae costos: se fusiona por SKU y se conservan
-            // costo, id y productos locales. Nunca se borra inventario.
-            const bySku = new Map(productsCache.map(p => [p.sku, p]));
-            let updated = 0;
-            let added = 0;
-            for (const incoming of validItems) {
-              const local = bySku.get(incoming.sku);
-              if (local) {
-                await ProductRepository.save({ ...local, ...incoming, id: local.id, costPrice: local.costPrice });
-                updated++;
-              } else {
-                await ProductRepository.save({ ...incoming, costPrice: 0 });
-                added++;
-              }
-            }
-            await refreshDataAndUI();
-            showToast(`Catálogo fusionado: ${updated} actualizados (costos conservados), ${added} nuevos con costo S/ 0.00 — revisa sus costos.`);
-            e.target.value = "";
-            return;
-          }
+          const isPublic = parsed.type === "PUBLIC_CATALOG";
+          const msg = isPublic
+            ? "Importar este catálogo ACTUALIZARÁ en GitHub los productos con el mismo SKU (precio, stock, fotos) y agregará los nuevos. Los costos se conservan. ¿Continuar?"
+            : "Restaurar el respaldo privado REEMPLAZARÁ todo el catálogo, precios y stock que hay ahora en GitHub y los costos de este equipo. ¿Continuar?";
+          if (!confirm(msg)) return;
 
-          if (!confirm("Restaurar el respaldo privado REEMPLAZARÁ todo el inventario y las ventas actuales. ¿Continuar?")) {
-            e.target.value = "";
-            return;
+          const prepared = await publishProducts(validItems, !isPublic);
+          for (const it of prepared) {
+            const local = costsById.get(it.id);
+            if (isPublic && local) continue;           // el catálogo público no trae costos: se conservan
+            await saveCost(it.id, it.sku, it.costPrice);
           }
-
-          const validSales = Array.isArray(parsed.dailySales) ? parsed.dailySales : null;
-          await ProductRepository.replaceAll(validItems, validSales);
+          if (!isPublic && Array.isArray(parsed.dailySales)) {
+            for (const s of parsed.dailySales) await ProductRepository.saveSale(s);
+          }
           await refreshDataAndUI();
-          showToast(`Se importaron ${validItems.length} productos correctamente.`);
+          showToast(`Se importaron ${prepared.length} productos.`);
         } catch (err) {
-          showToast("Error al validar el archivo JSON.", "error");
+          showToast("Error al importar: " + err.message, "error");
+        } finally {
+          setBusy(false);
         }
       };
       reader.readAsText(file);
@@ -729,38 +884,158 @@
       showToast("Listado CSV con costos y ganancias exportado.");
     }
 
-// ---------------------------------------------------------------------
-// INICIO DEL ADMIN: datos privados desde IndexedDB del navegador
-// ---------------------------------------------------------------------
-async function refreshDataAndUI() {
-  productsCache = await ProductRepository.getAll();
-  dailySalesCache = await ProductRepository.getAllSales();
-  renderAdminDashboard();
-  renderAdminTable();
-  populateSaleProductSelect();
-  renderDailyBudget();
-}
 
-function populateAdminCategories() {
-  const allCategories = CATALOG_GROUPS.flatMap(g => g.categories);
-  const adminCatSelect = document.getElementById("prod-category");
-  const adminFilterCat = document.getElementById("admin-filter-category");
-  if (adminCatSelect) {
-    adminCatSelect.innerHTML = allCategories.map(cat => `<option value="${cat}">${cat}</option>`).join("");
-  }
-  if (adminFilterCat) {
-    adminFilterCat.innerHTML = `<option value="Todas">Todas las categorías (40)</option>` +
-      allCategories.map(cat => `<option value="${cat}">${cat}</option>`).join("");
-  }
-}
+    // ---------------------------------------------------------------------
+    // Costos privados (solo en este navegador) y carga de datos
+    // ---------------------------------------------------------------------
+    let costsById = new Map();
+    let costsBySku = new Map();
 
-function initAdmin() {
-  populateAdminCategories();
-  const todayStr = new Date().toISOString().slice(0, 10);
-  document.getElementById("daily-report-date").value = todayStr;
-  const savedBackupDate = localStorage.getItem("ct_last_backup_date");
-  if (savedBackupDate) document.getElementById("admin-last-backup").textContent = savedBackupDate;
-}
+    async function loadCosts(products) {
+      const recs = await ProductRepository.getAllFromStore(STORE_COSTS, "ct_costs_fallback");
+      costsById = new Map(recs.map(r => [r.id, r]));
 
-initAdmin();
+      // Migración: costos que ya tenías guardados en la versión anterior del admin (por id o por SKU)
+      const legacy = await ProductRepository.getAll();
+      const legacyById = new Map(legacy.map(p => [p.id, p]));
+      const legacyBySku = new Map(legacy.map(p => [String(p.sku).toUpperCase(), p]));
+      for (const p of products) {
+        if (costsById.has(p.id)) continue;
+        const l = legacyById.get(p.id) || legacyBySku.get(String(p.sku).toUpperCase());
+        if (l && Number(l.costPrice)) await saveCost(p.id, p.sku, Number(l.costPrice));
+      }
+      costsBySku = new Map([...costsById.values()].map(r => [String(r.sku).toUpperCase(), r]));
+    }
 
+    function costOf(productId, sku) {
+      const r = costsById.get(productId) || costsBySku.get(String(sku || "").toUpperCase());
+      return r ? Number(r.costPrice) || 0 : 0;
+    }
+
+    async function saveCost(id, sku, costPrice) {
+      const rec = { id, sku, costPrice: Number(costPrice) || 0 };
+      await ProductRepository.putInStore(STORE_COSTS, "ct_costs_fallback", rec);
+      costsById.set(id, rec);
+      costsBySku.set(String(sku).toUpperCase(), rec);
+    }
+
+
+    let refreshing = false;
+    async function refreshDataAndUI(silent) {
+      if (refreshing) {
+        if (silent) return;
+        while (refreshing) await CTGH.sleep(100);
+      }
+      refreshing = true;
+      const syncEl = document.getElementById("admin-sync");
+      try {
+        const { products } = await CTGH.loadProducts();
+        await loadCosts(products);
+        productsCache = products.map(p => ({ ...p, costPrice: costOf(p.id, p.sku) }));
+        dailySalesCache = await loadSalesForDate(document.getElementById("daily-report-date").value);
+        if (syncEl) { syncEl.textContent = "Sincronizado " + new Date().toLocaleTimeString("es-PE"); syncEl.className = "text-ct-lime font-mono"; }
+        if (CTGH.pendingCount()) CTGH.flushPending();
+      } catch (err) {
+        if (err.status === 401) { refreshing = false; lockAdminPanel("El token venció o fue revocado. Pega uno nuevo."); return; }
+        if (!silent) showToast("No se pudo actualizar desde GitHub: " + err.message, "error");
+        if (syncEl) { syncEl.textContent = "Sin conexión con GitHub"; syncEl.className = "text-red-400 font-mono"; }
+      } finally {
+        refreshing = false;
+      }
+      renderAdminDashboard();
+      renderAdminTable();
+      populateSaleProductSelect();
+      renderDailyBudget();
+    }
+
+    function populateAdminCategories() {
+      const allCategories = CATALOG_GROUPS.flatMap(g => g.categories);
+      const adminCatSelect = document.getElementById("prod-category");
+      const adminFilterCat = document.getElementById("admin-filter-category");
+      if (adminCatSelect) {
+        adminCatSelect.innerHTML = allCategories.map(cat => `<option value="${cat}">${cat}</option>`).join("");
+      }
+      if (adminFilterCat) {
+        adminFilterCat.innerHTML = `<option value="Todas">Todas las categorías (40)</option>` +
+          allCategories.map(cat => `<option value="${cat}">${cat}</option>`).join("");
+      }
+    }
+
+
+    // ---------------------------------------------------------------------
+    // Acceso: el token de GitHub es la llave (ya no existe la clave falsa)
+    // ---------------------------------------------------------------------
+    let autoTimer = null;
+
+    function showAdminGate(error) {
+      clearInterval(autoTimer);
+      document.getElementById("admin-workspace").classList.add("hidden");
+      document.getElementById("admin-login-gate").classList.remove("hidden");
+      const c = CTGH.getConfig();
+      document.getElementById("adm-owner").value = c.owner;
+      document.getElementById("adm-repo").value = c.repo;
+      document.getElementById("adm-sales").value = c.salesRepo;
+      document.getElementById("adm-token").value = "";
+      document.getElementById("adm-token").required = !c.token;
+      document.getElementById("adm-token-hint").classList.toggle("hidden", !c.token);
+      const er = document.getElementById("adm-gate-error");
+      er.classList.toggle("hidden", !error);
+      er.textContent = error || "";
+    }
+
+    async function connectAdmin(e) {
+      e.preventDefault();
+      const old = CTGH.getConfig();
+      const cfg = {
+        ...old,
+        owner: document.getElementById("adm-owner").value.trim(),
+        repo: document.getElementById("adm-repo").value.trim(),
+        salesRepo: document.getElementById("adm-sales").value.trim(),
+        token: document.getElementById("adm-token").value.trim() || old.token
+      };
+      const btn = document.getElementById("adm-submit");
+      btn.disabled = true; btn.textContent = "Verificando...";
+      try {
+        await CTGH.verify(cfg);
+        await enterWorkspace();
+      } catch (err) {
+        showAdminGate(err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = "Conectar al panel";
+      }
+    }
+
+    async function enterWorkspace() {
+      document.getElementById("admin-login-gate").classList.add("hidden");
+      document.getElementById("admin-workspace").classList.remove("hidden");
+      await refreshDataAndUI();
+      clearInterval(autoTimer);
+      // Se actualiza solo cada 30 s para ver las ventas de los locales casi en tiempo real
+      autoTimer = setInterval(() => {
+        const modalOpen = !document.getElementById("product-form-modal").classList.contains("hidden");
+        if (document.hidden || modalOpen) return;
+        refreshDataAndUI(true);
+      }, 30000);
+    }
+
+    // "Bloquear" ahora borra el token de este navegador: para volver a entrar hay que pegarlo otra vez
+    function lockAdminPanel(msg) {
+      CTGH.clearToken();
+      productsCache = [];
+      showAdminGate(typeof msg === "string" ? msg : "");
+    }
+
+    function initAdmin() {
+      populateAdminCategories();
+      document.getElementById("daily-report-date").value = CTGH.localDate();
+      const savedBackupDate = localStorage.getItem("ct_last_backup_date");
+      if (savedBackupDate) document.getElementById("admin-last-backup").textContent = savedBackupDate;
+
+      if (!CTGH.isConfigured()) { showAdminGate(); return; }
+      CTGH.verify(CTGH.getConfig()).then(enterWorkspace).catch((err) => {
+        if (err.status === 401) CTGH.clearToken();
+        showAdminGate(err.message);
+      });
+    }
+
+    initAdmin();

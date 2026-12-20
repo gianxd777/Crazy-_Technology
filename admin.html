@@ -65,21 +65,34 @@
           <p class="text-xs text-zinc-400">Gestión de Inventario, Costos y Presupuesto Diario — Crazy Technology</p>
         </div>
 
-        <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200 leading-relaxed">
-          <strong>Nota de Seguridad (v1.0 Estática):</strong> Mientras no exista backend, esta pantalla ofrece control de acceso visual en el navegador y no constituye seguridad real frente a inspección de código. No se guardan contraseñas sensibles en JavaScript.
+        <div id="adm-gate-error" class="hidden p-3 rounded-xl bg-red-500/10 border border-red-500/40 text-[11px] text-red-200 leading-relaxed"></div>
+
+        <div class="p-3 rounded-xl bg-ct-black border border-ct-border text-[11px] text-zinc-400 leading-relaxed">
+          <i class="fa-solid fa-key text-ct-lime mr-1"></i>El acceso es con tu <strong class="text-zinc-200">token de GitHub</strong>. Sin él, esta página no muestra ni guarda nada. El token se queda solo en este navegador y nunca va en el código.
         </div>
 
-        <form onsubmit="unlockAdminPanel(event)" class="space-y-4 text-xs">
-          <div>
-            <label class="block text-zinc-300 mb-1">Identificador del Propietario</label>
-            <input type="text" id="admin-user-input" placeholder="Ingresa usuario administrativo" required class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3.5 py-2.5 text-white outline-none" />
+        <form onsubmit="connectAdmin(event)" class="space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-zinc-300 mb-1">Usuario de GitHub</label>
+              <input type="text" id="adm-owner" required class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3.5 py-2.5 text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-zinc-300 mb-1">Repositorio de la web</label>
+              <input type="text" id="adm-repo" required class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3.5 py-2.5 text-white outline-none" />
+            </div>
           </div>
           <div>
-            <label class="block text-zinc-300 mb-1">Clave de Sesión Local</label>
-            <input type="password" id="admin-pass-input" placeholder="••••••••" required class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3.5 py-2.5 text-white outline-none" />
+            <label class="block text-zinc-300 mb-1">Repositorio privado de ventas</label>
+            <input type="text" id="adm-sales" required class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3.5 py-2.5 text-white outline-none" />
           </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-ct-lime hover:bg-ct-limeBright text-black font-bold transition">
-            Ingresar al Panel Administrativo
+          <div>
+            <label class="block text-zinc-300 mb-1">Token de GitHub</label>
+            <input type="password" id="adm-token" autocomplete="off" placeholder="github_pat_..." class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3.5 py-2.5 text-white font-mono outline-none" />
+            <p id="adm-token-hint" class="hidden text-[10px] text-zinc-500 mt-1">Ya hay un token guardado. Déjalo vacío para conservarlo.</p>
+          </div>
+          <button type="submit" id="adm-submit" class="w-full py-3 rounded-xl bg-ct-lime hover:bg-ct-limeBright text-black font-bold transition">
+            Conectar al panel
           </button>
         </form>
       </div>
@@ -95,7 +108,7 @@
             <h1 class="text-xl sm:text-2xl font-bold text-white">Crazy Technology — Inventario y Presupuesto Diario</h1>
           </div>
           <p class="text-xs text-zinc-400 mt-1">
-            Almacenamiento local (<code class="text-ct-lime">IndexedDB</code>) • Último respaldo: <span id="admin-last-backup" class="text-zinc-200 font-mono">Sin exportar aún</span>
+            Stock, precios y ventas en GitHub • costos solo en este equipo • <span id="admin-sync" class="text-zinc-400 font-mono">Conectando...</span> • Último respaldo: <span id="admin-last-backup" class="text-zinc-200 font-mono">Sin exportar aún</span>
           </p>
         </div>
 
@@ -103,11 +116,14 @@
           <button onclick="openProductFormModal()" class="px-4 py-2.5 rounded-xl bg-ct-lime hover:bg-ct-limeBright text-black font-bold text-xs transition flex items-center gap-2">
             <i class="fa-solid fa-plus"></i> Nuevo Producto
           </button>
-          <a href="index.html" class="px-3.5 py-2.5 rounded-xl bg-ct-card border border-ct-border hover:border-ct-lime text-zinc-200 text-xs transition">
+          <a href="venta.html" target="_blank" class="px-3.5 py-2.5 rounded-xl bg-ct-card border border-ct-border hover:border-ct-lime text-zinc-200 text-xs transition">
+            <i class="fa-solid fa-cash-register mr-1 text-ct-lime"></i>Abrir Caja
+          </a>
+          <a href="index.html" target="_blank" class="px-3.5 py-2.5 rounded-xl bg-ct-card border border-ct-border hover:border-ct-lime text-zinc-200 text-xs transition">
             <i class="fa-solid fa-store mr-1 text-ct-lime"></i>Ver Tienda Pública
           </a>
-          <button onclick="lockAdminPanel()" class="px-3.5 py-2.5 rounded-xl bg-ct-card border border-ct-border text-zinc-400 hover:text-red-400 text-xs transition">
-            <i class="fa-solid fa-lock mr-1"></i>Bloquear
+          <button onclick="lockAdminPanel()" title="Borra el token de este navegador" class="px-3.5 py-2.5 rounded-xl bg-ct-card border border-ct-border text-zinc-400 hover:text-red-400 text-xs transition">
+            <i class="fa-solid fa-lock mr-1"></i>Desconectar
           </button>
         </div>
       </div>
@@ -213,7 +229,7 @@
                 <i class="fa-solid fa-cash-register text-ct-lime"></i> Registrar Venta Confirmada del Día
               </h2>
               <p class="text-[11px] text-zinc-400 mt-1">
-                Registra aquí los pedidos confirmados por WhatsApp o en tienda para calcular tu presupuesto y ganancia exacta del día.
+                Las ventas de la Caja (venta.html) aparecen aquí solas. Usa este formulario solo para registrar una venta a mano.
               </p>
             </div>
 
@@ -236,6 +252,20 @@
                 </div>
               </div>
 
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-zinc-300 mb-1">Canal</label>
+                  <select id="sale-channel" class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-white outline-none">
+                    <option value="local">Presencial</option>
+                    <option value="web">Pedido web (WhatsApp)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-zinc-300 mb-1">Local</label>
+                  <select id="sale-local" class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-white outline-none"></select>
+                </div>
+              </div>
+
               <div class="flex items-center gap-2 pt-1">
                 <input type="checkbox" id="sale-deduct-stock" checked class="accent-ct-lime w-4 h-4 rounded" />
                 <label for="sale-deduct-stock" class="text-zinc-300">Descontar automáticamente del stock disponible</label>
@@ -255,7 +285,7 @@
                 <p class="text-[11px] text-zinc-400">Desglose de inversión recuperada, ingresos brutos y ganancia neta diaria</p>
               </div>
               <div class="flex items-center gap-2">
-                <input type="date" id="daily-report-date" onchange="renderDailyBudget()" class="bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-1.5 text-xs text-white outline-none" />
+                <input type="date" id="daily-report-date" onchange="changeReportDate()" class="bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-1.5 text-xs text-white outline-none" />
                 <button onclick="exportDailyBudgetCSV()" class="px-3 py-1.5 rounded-xl bg-ct-black border border-ct-lime/40 text-ct-lime hover:bg-ct-lime hover:text-black text-xs font-semibold transition">
                   <i class="fa-solid fa-file-excel mr-1"></i>CSV Día
                 </button>
@@ -282,9 +312,11 @@
               </div>
             </div>
 
+            <div id="day-split" class="flex flex-wrap gap-2 text-[11px]"></div>
+
             <div class="p-3 rounded-xl bg-ct-black/70 border border-ct-border text-[11px] text-zinc-400">
               <i class="fa-solid fa-circle-info text-ct-lime mr-1.5"></i>
-              Los pedidos enviados por los clientes desde el carrito de WhatsApp no suman aquí automáticamente hasta que tú los confirmes en el formulario de la izquierda.
+              Los pedidos web suman aquí cuando el asesor los valida en la Caja con el canal "Pedido web". Hasta entonces no descuentan stock.
             </div>
           </div>
         </div>
@@ -300,6 +332,7 @@
               <thead>
                 <tr class="bg-ct-black text-zinc-400 border-b border-ct-border uppercase text-[10px]">
                   <th class="py-3 px-4">Hora</th>
+                  <th class="py-3 px-4">Canal / Local</th>
                   <th class="py-3 px-4">SKU / Producto</th>
                   <th class="py-3 px-4">Cant.</th>
                   <th class="py-3 px-4">Costo Compra Unit.</th>
@@ -307,7 +340,7 @@
                   <th class="py-3 px-4">Ganancia Unit.</th>
                   <th class="py-3 px-4">Total Venta</th>
                   <th class="py-3 px-4">Ganancia Total</th>
-                  <th class="py-3 px-4 text-right">Quitar</th>
+                  <th class="py-3 px-4 text-right">Anular</th>
                 </tr>
               </thead>
               <tbody id="daily-sales-table-body" class="divide-y divide-ct-border"></tbody>
@@ -329,7 +362,7 @@
             </div>
           </div>
           <p class="text-xs text-zinc-400 leading-relaxed">
-            Guarda este archivo en tu computadora o nube privada. Al restaurarlo en otro navegador recuperarás tanto tu inventario como tus costos y cortes diarios.
+            Guarda este archivo en tu computadora o nube privada. Incluye tus costos, que existen solo en este equipo: si cambias de computadora, este respaldo es la única forma de llevarlos. Las ventas ya están a salvo en el repositorio privado.
           </p>
           <div class="flex flex-wrap gap-2 pt-2">
             <button onclick="exportPrivateFullBackup()" class="px-4 py-2.5 rounded-xl bg-ct-lime hover:bg-ct-limeBright text-black font-bold text-xs transition">
@@ -348,16 +381,16 @@
               <i class="fa-brands fa-github"></i>
             </div>
             <div>
-              <h3 class="font-bold text-white text-sm">Exportar Catálogo Público para GitHub Pages</h3>
+              <h3 class="font-bold text-white text-sm">Copia del Catálogo Público</h3>
               <p class="text-xs text-zinc-400">Elimina automáticamente tus precios de compra y ganancias.</p>
             </div>
           </div>
           <p class="text-xs text-zinc-400 leading-relaxed">
-            Genera un archivo <code class="text-ct-lime">catalogo.json</code> limpio y seguro para subir a tu repositorio público de GitHub sin exponer tus costos ni márgenes de ganancia.
+            Ya no necesitas subir nada a mano: cada cambio se publica solo. Esta copia (sin costos) sirve únicamente como respaldo.
           </p>
           <div class="flex flex-wrap gap-2 pt-2">
             <button onclick="exportPublicCatalogJSON()" class="px-4 py-2.5 rounded-xl bg-ct-black border border-ct-lime/40 text-ct-lime hover:bg-ct-lime hover:text-black font-bold text-xs transition">
-              <i class="fa-solid fa-globe mr-1.5"></i>Exportar catalogo.json Público
+              <i class="fa-solid fa-globe mr-1.5"></i>Descargar copia del catálogo
             </button>
             <button onclick="exportInventoryCSV()" class="px-4 py-2.5 rounded-xl bg-ct-black border border-ct-border hover:border-ct-lime text-zinc-200 text-xs transition">
               <i class="fa-solid fa-file-csv mr-1.5 text-ct-lime"></i>Exportar Inventario Excel (.csv)
@@ -445,8 +478,10 @@
     </div>
   </div>
 
+  <div id="admin-busy" class="hidden fixed top-4 right-4 z-[60] px-4 py-2 rounded-xl bg-ct-card border border-ct-lime/60 text-xs text-white shadow-2xl"></div>
   <div id="toast-container" class="fixed bottom-24 right-5 z-50 space-y-2 pointer-events-none"></div>
   <script src="js/core.js"></script>
+  <script src="js/github.js"></script>
   <script src="js/admin.js"></script>
 </body>
 </html>

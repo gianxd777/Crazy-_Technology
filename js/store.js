@@ -1,4 +1,4 @@
-// Tienda pública (index.html). Lee catalogo.json. No contiene datos privados.
+// Tienda pública (index.html). Lee catalogo.json + stock.json. No contiene datos privados.
 
 
     // ---------------------------------------------------------------------
@@ -749,13 +749,33 @@
 // ---------------------------------------------------------------------
 // INICIO DE LA TIENDA: lee catalogo.json publicado (sin costos, sin IndexedDB)
 // ---------------------------------------------------------------------
+// Une catalogo.json (datos fijos) con stock.json (precio, oferta, stock y estado, que cambian seguido)
+async function fetchCatalogAndStock() {
+  const bust = "?v=" + Date.now();
+  const [cRes, sRes] = await Promise.all([
+    fetch("catalogo.json" + bust, { cache: "no-cache" }),
+    fetch("stock.json" + bust, { cache: "no-cache" }).catch(() => null)
+  ]);
+  if (!cRes.ok) throw new Error("HTTP " + cRes.status);
+  const data = await cRes.json();
+  if (!Array.isArray(data.products)) throw new Error("catalogo.json sin lista de productos");
+  let items = null;
+  if (sRes && sRes.ok) { try { items = (await sRes.json()).items || null; } catch (e) {} }
+  const merged = data.products.map((p) => {
+    // Si stock.json no se pudo leer, se usan los valores que traiga catalogo.json (versión anterior)
+    const st = items ? (items[p.id] || { price: 0, offerPrice: null, stock: 0, status: "agotado" }) : {};
+    return Object.assign({ price: 0, offerPrice: null, stock: 0, status: "agotado" }, p, st);
+  });
+  return { merged, stockKey: items ? JSON.stringify(items) : "" };
+}
+
+let _stockKey = "";
+
 async function loadStoreCatalog() {
   try {
-    const res = await fetch("catalogo.json", { cache: "no-cache" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
-    if (!Array.isArray(data.products)) throw new Error("catalogo.json sin lista de productos");
-    productsCache = data.products;
+    const { merged, stockKey } = await fetchCatalogAndStock();
+    productsCache = merged;
+    _stockKey = stockKey;
   } catch (err) {
     productsCache = [];
     showToast("No se pudo cargar el catálogo (catalogo.json).", "error");
@@ -767,6 +787,25 @@ async function loadStoreCatalog() {
   applyCatalogFilters();
   renderCartView();
 }
+
+// Revisa stock.json cada minuto (y al volver a la pestaña). Solo redibuja si algo cambió.
+async function refreshStoreStock() {
+  try {
+    const { merged, stockKey } = await fetchCatalogAndStock();
+    if (!stockKey || stockKey === _stockKey) return;
+    _stockKey = stockKey;
+    productsCache = merged;
+    validateCartAgainstInventory();
+    updateCartBadge();
+    renderHomeProducts();
+    applyCatalogFilters();
+    renderCartView();
+    if (typeof renderRoute === "function") renderRoute({ keepScroll: true });
+  } catch (e) { /* sin conexión: se mantiene lo que ya se ve */ }
+}
+setInterval(() => { if (!document.hidden) refreshStoreStock(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshStoreStock(); });
+
 
 async function initStore() {
   renderNavigationTaxonomy();

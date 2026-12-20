@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caja de venta | Crazy Technology</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+        colors: { ct: { black: '#080808', dark: '#111111', card: '#171717', border: '#262626', lime: '#84cc16', limeBright: '#a3e635', limeDark: '#4d7c0f' } }
+      } }
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col selection:bg-ct-lime selection:text-black">
+
+  <!-- ===== PANTALLA DE CONEXIÓN (primera vez en este dispositivo) ===== -->
+  <section id="gate" class="hidden min-h-screen flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-md bg-ct-card border border-ct-border rounded-2xl p-6 sm:p-8 space-y-5 shadow-2xl">
+      <div class="text-center space-y-2">
+        <div class="w-12 h-12 rounded-2xl bg-ct-lime/15 text-ct-lime flex items-center justify-center mx-auto"><i class="fa-solid fa-cash-register text-xl"></i></div>
+        <h1 class="text-xl font-bold text-white">Caja de venta</h1>
+        <p class="text-xs text-zinc-400">Conecta este dispositivo una sola vez. El token queda guardado solo en este navegador.</p>
+      </div>
+      <div id="gate-error" class="hidden p-3 rounded-xl bg-red-500/10 border border-red-500/40 text-[11px] text-red-200 leading-relaxed"></div>
+      <form id="gate-form" class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-zinc-300 mb-1">Usuario de GitHub</label>
+            <input id="g-owner" required class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2.5 text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-zinc-300 mb-1">Repositorio de la web</label>
+            <input id="g-repo" required class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2.5 text-white outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-zinc-300 mb-1">Repositorio privado de ventas</label>
+          <input id="g-sales" required class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2.5 text-white outline-none" />
+        </div>
+        <div>
+          <label class="block text-zinc-300 mb-1">Token de GitHub</label>
+          <input id="g-token" type="password" autocomplete="off" placeholder="github_pat_..." class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2.5 text-white font-mono outline-none" />
+          <p id="g-token-hint" class="hidden text-[10px] text-zinc-500 mt-1">Ya hay un token guardado. Déjalo vacío para conservarlo.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-zinc-300 mb-1">Local</label>
+            <select id="g-local" class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2.5 text-white outline-none"></select>
+          </div>
+          <div>
+            <label class="block text-zinc-300 mb-1">Tu nombre</label>
+            <input id="g-seller" required placeholder="Ej. Gian" class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2.5 text-white outline-none" />
+          </div>
+        </div>
+        <button id="g-submit" type="submit" class="w-full py-3 rounded-xl bg-ct-lime hover:bg-ct-limeBright text-black font-bold transition">Conectar y abrir la caja</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== CAJA ===== -->
+  <section id="app" class="hidden flex-1 pb-24 lg:pb-6">
+    <header class="sticky top-0 z-30 bg-ct-dark/95 backdrop-blur border-b border-ct-border">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2 py-0.5 rounded bg-ct-lime text-black font-mono text-[11px] font-bold">CAJA</span>
+          <h1 class="text-base sm:text-lg font-bold text-white">Crazy Technology</h1>
+          <span id="h-local" class="text-[11px] px-2 py-0.5 rounded-full bg-ct-card border border-ct-border text-zinc-300"></span>
+        </div>
+        <div class="flex items-center gap-2 text-[11px] text-zinc-400">
+          <span id="h-sync" class="font-mono">—</span>
+          <button id="btn-refresh" title="Actualizar stock" class="p-2 rounded-lg bg-ct-card border border-ct-border hover:border-ct-lime text-zinc-300"><i class="fa-solid fa-rotate"></i></button>
+          <button id="btn-settings" title="Ajustes del dispositivo" class="p-2 rounded-lg bg-ct-card border border-ct-border hover:border-ct-lime text-zinc-300"><i class="fa-solid fa-gear"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <div id="banner" class="hidden max-w-7xl mx-auto px-4 mt-4"></div>
+
+    <main class="max-w-7xl mx-auto px-4 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Buscador -->
+      <div class="min-w-0 lg:col-span-7 space-y-3">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500"></i>
+          <input id="q" type="search" autocomplete="off" placeholder="Escribe el nombre o el SKU y presiona Enter..." class="w-full bg-ct-card border border-ct-border focus:border-ct-lime rounded-2xl pl-11 pr-4 py-3.5 text-sm text-white outline-none" />
+        </div>
+        <div id="results" class="space-y-2"></div>
+      </div>
+
+      <!-- Venta actual -->
+      <div id="ticket-panel" class="min-w-0 lg:col-span-5 space-y-4">
+        <div class="bg-ct-card border border-ct-border rounded-2xl p-4 space-y-4 lg:sticky lg:top-20">
+          <div class="flex items-center justify-between">
+            <h2 class="font-bold text-white text-sm flex items-center gap-2"><i class="fa-solid fa-receipt text-ct-lime"></i> Venta actual</h2>
+            <button id="btn-clear" class="text-[11px] text-zinc-500 hover:text-red-400">Vaciar</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-ct-black border border-ct-border text-xs font-semibold">
+            <button id="ch-local" class="py-2 rounded-lg"><i class="fa-solid fa-store mr-1.5"></i>Presencial</button>
+            <button id="ch-web" class="py-2 rounded-lg"><i class="fa-brands fa-whatsapp mr-1.5"></i>Pedido web</button>
+          </div>
+
+          <div id="web-box" class="hidden space-y-2">
+            <textarea id="wa-paste" rows="3" placeholder="Pega aquí el pedido que llegó por WhatsApp y se cargan los productos solos..." class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-xs text-white outline-none"></textarea>
+            <div class="flex items-center gap-2">
+              <button id="btn-parse" class="px-3 py-1.5 rounded-lg bg-ct-black border border-ct-lime/40 text-ct-lime hover:bg-ct-lime hover:text-black text-xs font-semibold transition">Cargar pedido</button>
+              <input id="ref" placeholder="Código del pedido (CT-2026-1234)" class="flex-1 bg-ct-black border border-ct-border focus:border-ct-lime rounded-lg px-3 py-1.5 text-xs text-white font-mono outline-none" />
+            </div>
+          </div>
+
+          <div id="cart" class="space-y-2"></div>
+
+          <input id="note" placeholder="Nota o cliente (opcional)" class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-xs text-white outline-none" />
+
+          <div class="flex items-end justify-between pt-1 border-t border-ct-border">
+            <span class="text-xs text-zinc-400">Total a cobrar</span>
+            <strong id="total" class="text-2xl font-extrabold text-ct-lime font-mono">S/ 0.00</strong>
+          </div>
+          <button id="btn-sell" disabled class="w-full py-3.5 rounded-xl bg-ct-lime hover:bg-ct-limeBright disabled:opacity-40 disabled:cursor-not-allowed text-black font-bold transition">
+            <i class="fa-solid fa-check mr-1.5"></i>Cobrar y descontar stock
+          </button>
+        </div>
+
+        <!-- Ventas de hoy en este local -->
+        <div class="bg-ct-card border border-ct-border rounded-2xl overflow-hidden">
+          <div class="p-4 flex items-center justify-between border-b border-ct-border">
+            <h3 class="font-bold text-white text-xs uppercase tracking-wider">Ventas de hoy · este local</h3>
+            <strong id="today-total" class="font-mono text-ct-lime text-sm">S/ 0.00</strong>
+          </div>
+          <div id="today" class="divide-y divide-ct-border text-xs"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Barra móvil -->
+    <a href="#ticket-panel" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-ct-dark border-t border-ct-lime/40 px-4 py-3 flex items-center justify-between">
+      <span class="text-xs text-zinc-300"><i class="fa-solid fa-cart-shopping text-ct-lime mr-1.5"></i><span id="m-count">0</span> unid.</span>
+      <strong id="m-total" class="font-mono text-ct-lime">S/ 0.00</strong>
+    </a>
+  </section>
+
+  <div id="toast-container" class="fixed top-20 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <script src="js/github.js"></script>
+  <script>
+  (() => {
+    const $ = (id) => document.getElementById(id);
+    const E = CTGH.esc, M = CTGH.money;
+    const LOCALES = CT_LOCALES;
+
+    let products = [];
+    let cart = [];            // { id, qty, price }
+    let channel = "local";    // "local" | "web"
+    let busy = false;
+    let lastSync = 0;
+    let refreshTimer = null;
+
+    const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const effPrice = (p) => (p.offerPrice && +p.offerPrice > 0 && +p.offerPrice < +p.price) ? +p.offerPrice : +p.price;
+    const byId = (id) => products.find((p) => p.id === id);
+
+    function toast(msg, type) {
+      const el = document.createElement("div");
+      el.className = `px-4 py-3 rounded-xl border text-xs font-semibold shadow-2xl fade-in max-w-xs ${type === "error" ? "bg-red-950/95 border-red-500/50 text-red-200" : "bg-ct-card/95 border-ct-lime/60 text-white"}`;
+      el.innerHTML = `<i class="fa-solid ${type === "error" ? "fa-circle-exclamation text-red-400" : "fa-circle-check text-ct-lime"} mr-2"></i>${E(msg)}`;
+      $("toast-container").appendChild(el);
+      setTimeout(() => el.remove(), type === "error" ? 6000 : 3200);
+    }
+
+    function banner(html, kind) {
+      const b = $("banner");
+      if (!html) { b.classList.add("hidden"); b.innerHTML = ""; return; }
+      const cls = kind === "error" ? "bg-red-500/10 border-red-500/40 text-red-200" : "bg-amber-500/10 border-amber-500/40 text-amber-200";
+      b.className = "max-w-7xl mx-auto px-4 mt-4";
+      b.innerHTML = `<div class="p-3 rounded-xl border text-xs leading-relaxed ${cls}">${html}</div>`;
+    }
+
+    // ---------------- conexión ----------------
+    function showGate(error) {
+      $("app").classList.add("hidden");
+      $("gate").classList.remove("hidden");
+      const c = CTGH.getConfig();
+      $("g-owner").value = c.owner; $("g-repo").value = c.repo; $("g-sales").value = c.salesRepo;
+      $("g-seller").value = c.seller;
+      $("g-local").innerHTML = LOCALES.map((l) => `<option ${l === c.local ? "selected" : ""}>${E(l)}</option>`).join("");
+      $("g-token").value = "";
+      $("g-token").required = !c.token;
+      $("g-token-hint").classList.toggle("hidden", !c.token);
+      const er = $("gate-error");
+      er.classList.toggle("hidden", !error);
+      er.textContent = error || "";
+    }
+
+    $("gate-form").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const old = CTGH.getConfig();
+      const cfg = {
+        owner: $("g-owner").value.trim(), repo: $("g-repo").value.trim(), salesRepo: $("g-sales").value.trim(),
+        token: $("g-token").value.trim() || old.token, local: $("g-local").value, seller: $("g-seller").value.trim()
+      };
+      const btn = $("g-submit");
+      btn.disabled = true; btn.textContent = "Verificando...";
+      try {
+        await CTGH.verify(cfg);
+        $("gate").classList.add("hidden");
+        await start();
+      } catch (e) {
+        showGate(e.message);
+      } finally {
+        btn.disabled = false; btn.textContent = "Conectar y abrir la caja";
+      }
+    });
+
+    $("btn-settings").addEventListener("click", () => {
+      if (cart.length && !confirm("Hay una venta sin cobrar. ¿Abrir ajustes igualmente?")) return;
+      showGate();
+    });
+
+    // ---------------- datos ----------------
+    async function refreshProducts(silent) {
+      try {
+        const { products: list } = await CTGH.loadProducts();
+        products = list;
+        lastSync = Date.now();
+        // ajusta el carrito a lo que realmente hay
+        cart = cart.filter((c) => byId(c.id));
+        renderResults(); renderCart();
+        banner("");
+      } catch (e) {
+        if (e.status === 401) { CTGH.clearToken(); showGate("El token venció o fue revocado. Pega uno nuevo."); return; }
+        if (!silent) toast("No se pudo actualizar el stock: " + e.message, "error");
+        banner(`<i class="fa-solid fa-triangle-exclamation mr-1.5"></i>Sin conexión con GitHub. El stock mostrado puede estar desactualizado. Al cobrar se vuelve a verificar.`);
+      }
+      tickSync();
+    }
+
+    function tickSync() {
+      const s = lastSync ? Math.round((Date.now() - lastSync) / 1000) : null;
+      $("h-sync").textContent = s === null ? "sin datos" : s < 5 ? "stock al día" : `stock hace ${s < 90 ? s + " s" : Math.round(s / 60) + " min"}`;
+    }
+
+    // ---------------- búsqueda ----------------
+    function matches(q) {
+      const n = norm(q).trim();
+      if (!n) return [];
+      const words = n.split(/\s+/);
+      return products.filter((p) => {
+        const hay = norm(`${p.sku} ${p.name} ${p.brand} ${p.category}`);
+        return words.every((w) => hay.includes(w));
+      }).sort((a, b) => (norm(b.sku) === n) - (norm(a.sku) === n) || (+(b.stock > 0)) - (+(a.stock > 0)));
+    }
+
+    function renderResults() {
+      const q = $("q").value;
+      const box = $("results");
+      if (!q.trim()) {
+        box.innerHTML = `<div class="p-8 text-center text-xs text-zinc-500 border border-dashed border-ct-border rounded-2xl"><i class="fa-solid fa-barcode text-2xl text-zinc-600 mb-2 block"></i>Busca un producto por nombre, marca o SKU.<br>Con el SKU exacto y Enter se agrega directo.</div>`;
+        return;
+      }
+      const list = matches(q).slice(0, 40);
+      if (!list.length) { box.innerHTML = `<div class="p-6 text-center text-xs text-zinc-400">No hay productos que coincidan con "${E(q)}".</div>`; return; }
+      box.innerHTML = list.map((p) => {
+        const out = !(Number(p.stock) > 0);
+        const low = !out && Number(p.stock) <= 3;
+        const hasOffer = effPrice(p) < +p.price;
+        return `
+        <button data-add="${E(p.id)}" ${out ? "disabled" : ""} class="w-full text-left flex items-center gap-3 p-3 rounded-2xl bg-ct-card border border-ct-border ${out ? "opacity-50 cursor-not-allowed" : "hover:border-ct-lime"} transition">
+          <div class="w-12 h-12 rounded-lg bg-ct-black border border-ct-border flex items-center justify-center shrink-0 overflow-hidden">
+            ${p.image ? `<img src="${E(p.image)}" loading="lazy" class="w-full h-full object-contain" />` : `<i class="fa-solid fa-image text-zinc-600"></i>`}
+          </div>
+          <div class="min-w-0 flex-1">
+            <span class="font-mono text-[10px] text-ct-lime block">${E(p.sku)}${p.status === "inactivo" ? ' · <span class="text-zinc-500">oculto en la web</span>' : ""}</span>
+            <strong class="text-white text-sm block truncate">${E(p.name)}</strong>
+            <span class="text-[10px] text-zinc-500">${E(p.brand)}</span>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="font-mono font-bold text-sm ${hasOffer ? "text-ct-lime" : "text-white"}">${M(effPrice(p))}</div>
+            <span class="text-[10px] font-semibold ${out ? "text-red-400" : low ? "text-amber-400" : "text-zinc-400"}">${out ? "Agotado" : "Stock: " + p.stock}</span>
+          </div>
+        </button>`;
+      }).join("");
+    }
+
+    function addToCart(id, qty = 1) {
+      const p = byId(id);
+      if (!p) return false;
+      const have = Number(p.stock) || 0;
+      const line = cart.find((c) => c.id === id);
+      const next = (line ? line.qty : 0) + qty;
+      if (next > have) { toast(`"${p.name}": solo hay ${have} en stock.`, "error"); return false; }
+      if (line) line.qty = next; else cart.push({ id, qty, price: effPrice(p) });
+      renderCart();
+      return true;
+    }
+
+    $("results").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-add]");
+      if (!b) return;
+      if (addToCart(b.dataset.add)) { $("q").value = ""; renderResults(); $("q").focus(); }
+    });
+    $("q").addEventListener("input", renderResults);
+    $("q").addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      const n = norm($("q").value).trim();
+      if (!n) return;
+      const exact = products.find((p) => norm(p.sku) === n);
+      const list = exact ? [exact] : matches($("q").value).filter((p) => Number(p.stock) > 0);
+      if (list.length === 1 || exact) {
+        if (addToCart(list[0].id)) { $("q").value = ""; renderResults(); }
+      } else if (list.length > 1) toast("Hay varios resultados, elige uno de la lista.", "error");
+    });
+
+    // ---------------- venta actual ----------------
+    function cartTotal() { return cart.reduce((a, c) => a + c.qty * (Number(c.price) || 0), 0); }
+
+    function renderCart() {
+      const box = $("cart");
+      if (!cart.length) {
+        box.innerHTML = `<div class="py-6 text-center text-xs text-zinc-500">Aún no agregaste productos.</div>`;
+      } else {
+        box.innerHTML = cart.map((c) => {
+          const p = byId(c.id); if (!p) return "";
+          const cut = Number(c.price) !== effPrice(p);
+          return `
+          <div class="p-3 rounded-xl bg-ct-black border border-ct-border space-y-2" data-line="${E(c.id)}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0"><span class="font-mono text-[10px] text-ct-lime block">${E(p.sku)}</span><strong class="text-white text-xs block">${E(p.name)}</strong></div>
+              <button data-rm="${E(c.id)}" class="text-zinc-500 hover:text-red-400 p-1"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 bg-ct-card border border-ct-border rounded-lg p-0.5">
+                <button data-dec="${E(c.id)}" class="w-7 h-7 rounded font-bold hover:text-ct-lime">−</button>
+                <span class="w-7 text-center font-mono text-xs font-bold text-white">${c.qty}</span>
+                <button data-inc="${E(c.id)}" class="w-7 h-7 rounded font-bold hover:text-ct-lime">+</button>
+              </div>
+              <label class="flex items-center gap-1 text-[10px] text-zinc-500">S/
+                <input data-price="${E(c.id)}" type="number" step="0.01" min="0" value="${Number(c.price).toFixed(2)}" class="w-20 bg-ct-card border ${cut ? "border-amber-500/60" : "border-ct-border"} focus:border-ct-lime rounded-lg px-2 py-1 text-xs text-white font-mono outline-none" />
+              </label>
+              <span class="font-mono font-bold text-sm text-white w-20 text-right">${M(c.qty * (Number(c.price) || 0))}</span>
+            </div>
+            ${cut ? `<div class="text-[10px] text-amber-400">Precio distinto al de lista (${M(effPrice(p))}). Quedará registrado.</div>` : ""}
+          </div>`;
+        }).join("");
+      }
+      const t = cartTotal();
+      $("total").textContent = M(t);
+      $("m-total").textContent = M(t);
+      $("m-count").textContent = cart.reduce((a, c) => a + c.qty, 0);
+      $("btn-sell").disabled = busy || !cart.length;
+    }
+
+    $("cart").addEventListener("click", (e) => {
+      const t = e.target.closest("button"); if (!t) return;
+      const id = t.dataset.rm || t.dataset.dec || t.dataset.inc; if (!id) return;
+      const line = cart.find((c) => c.id === id); if (!line) return;
+      if (t.dataset.rm) cart = cart.filter((c) => c.id !== id);
+      else if (t.dataset.dec) { line.qty -= 1; if (line.qty <= 0) cart = cart.filter((c) => c.id !== id); }
+      else if (t.dataset.inc) { const p = byId(id); if (line.qty + 1 > (Number(p.stock) || 0)) toast(`Solo hay ${p.stock} en stock.`, "error"); else line.qty += 1; }
+      renderCart();
+    });
+    $("cart").addEventListener("change", (e) => {
+      const id = e.target.dataset.price; if (!id) return;
+      const line = cart.find((c) => c.id === id);
+      if (line) { line.price = Math.max(0, parseFloat(e.target.value) || 0); renderCart(); }
+    });
+    $("btn-clear").addEventListener("click", () => { cart = []; renderCart(); });
+
+    function setChannel(ch) {
+      channel = ch;
+      const on = "bg-ct-lime text-black", off = "text-zinc-300 hover:text-white";
+      $("ch-local").className = `py-2 rounded-lg ${ch === "local" ? on : off}`;
+      $("ch-web").className = `py-2 rounded-lg ${ch === "web" ? on : off}`;
+      $("web-box").classList.toggle("hidden", ch !== "web");
+    }
+    $("ch-local").addEventListener("click", () => setChannel("local"));
+    $("ch-web").addEventListener("click", () => setChannel("web"));
+
+    // Lee el mensaje que genera la tienda: "1. *Nombre* (SKU: XXX)" y "Cantidad: 2 x S/ 16.00 = ..."
+    $("btn-parse").addEventListener("click", () => {
+      const text = $("wa-paste").value;
+      if (!text.trim()) return;
+      const ref = (text.match(/C[óo]digo Ref:\s*([A-Z0-9-]+)/i) || [])[1];
+      if (ref) $("ref").value = ref;
+      let sku = null, added = 0; const missing = [];
+      text.split(/\r?\n/).forEach((ln) => {
+        const s = ln.match(/\(SKU:\s*([^)]+)\)/i);
+        if (s) { sku = s[1].trim(); return; }
+        const q = ln.match(/Cantidad:\s*(\d+)/i);
+        if (q && sku) {
+          const p = products.find((x) => norm(x.sku) === norm(sku));
+          if (!p) missing.push(sku); else if (addToCart(p.id, parseInt(q[1], 10))) added++;
+          sku = null;
+        }
+      });
+      if (added) toast(`${added} producto(s) cargados del pedido.`);
+      if (missing.length) toast(`SKU no encontrado: ${missing.join(", ")}`, "error");
+      if (!added && !missing.length) toast("No se reconoció el pedido. Agrega los productos con el buscador.", "error");
+      if (added) $("wa-paste").value = "";
+    });
+
+    // ---------------- cobrar ----------------
+    $("btn-sell").addEventListener("click", async () => {
+      if (busy || !cart.length) return;
+      for (const c of cart) {
+        if (!Number.isInteger(c.qty) || c.qty < 1) return toast("Revisa las cantidades.", "error");
+        if (!(Number(c.price) >= 0)) return toast("Revisa los precios.", "error");
+      }
+      const cfg = CTGH.getConfig();
+      busy = true; renderCart();
+      $("btn-sell").innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Registrando...`;
+      try {
+        const lines = cart.map((c) => { const p = byId(c.id); return { productId: p.id, sku: p.sku, name: p.name, qty: c.qty, listPrice: effPrice(p), priceUnit: Number(c.price) }; });
+        const { ticket, pending } = await CTGH.sell({
+          lines, channel, local: cfg.local, seller: cfg.seller,
+          ref: $("ref").value.trim(), note: $("note").value.trim()
+        });
+        toast(`Venta registrada: ${M(ticket.total)}`);
+        if (pending) banner(`<i class="fa-solid fa-triangle-exclamation mr-1.5"></i>El stock ya bajó, pero la venta no se pudo guardar en el repositorio de ventas. Quedó en cola en este dispositivo y se reintenta sola. No cierres ni borres los datos del navegador hasta que desaparezca este aviso.`);
+        cart = []; $("note").value = ""; $("ref").value = ""; $("wa-paste").value = "";
+        $("q").value = "";
+        await refreshProducts(true);
+        loadToday();
+      } catch (e) {
+        if (e.code === "STOCK") {
+          toast("Stock insuficiente: " + e.shortages.map((s) => `${s.name} (pides ${s.requested}, hay ${s.available})`).join("; "), "error");
+          await refreshProducts(true);
+          cart.forEach((c) => { const p = byId(c.id); if (p && c.qty > (Number(p.stock) || 0)) c.qty = Math.max(0, Number(p.stock) || 0); });
+          cart = cart.filter((c) => c.qty > 0);
+        } else if (e.status === 401) {
+          CTGH.clearToken(); showGate("El token venció o fue revocado. Pega uno nuevo.");
+        } else {
+          toast("No se pudo registrar: " + e.message + ". Verifica antes de reintentar.", "error");
+        }
+      } finally {
+        busy = false;
+        $("btn-sell").innerHTML = `<i class="fa-solid fa-check mr-1.5"></i>Cobrar y descontar stock`;
+        renderResults(); renderCart();
+      }
+    });
+
+    // ---------------- ventas de hoy ----------------
+    async function loadToday() {
+      const cfg = CTGH.getConfig();
+      try {
+        const sales = (await CTGH.loadSales(CTGH.localDate())).filter((t) => t.local === cfg.local);
+        const ok = sales.filter((t) => t.status !== "anulada");
+        $("today-total").textContent = M(ok.reduce((a, t) => a + t.total, 0));
+        $("today").innerHTML = sales.length ? sales.slice().reverse().map((t) => `
+          <div class="p-3 ${t.status === "anulada" ? "opacity-50" : ""}">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-zinc-400">${E(t.time)} · ${t.channel === "web" ? "Web" : "Presencial"}${t.status === "anulada" ? " · ANULADA" : ""}</span>
+              <strong class="font-mono text-white ${t.status === "anulada" ? "line-through" : ""}">${M(t.total)}</strong>
+            </div>
+            <div class="text-[11px] text-zinc-500 mt-0.5">${t.lines.map((l) => `${l.qty}× ${E(l.name)}`).join(", ")}</div>
+          </div>`).join("") : `<div class="p-5 text-center text-zinc-500">Todavía no hay ventas hoy.</div>`;
+      } catch (e) {
+        $("today").innerHTML = `<div class="p-5 text-center text-zinc-500">No se pudo leer las ventas de hoy.</div>`;
+      }
+    }
+
+    // ---------------- arranque ----------------
+    async function flush() {
+      if (!CTGH.pendingCount()) return;
+      const r = await CTGH.flushPending();
+      if (!r.left) { banner(""); if (r.sent) toast("Se enviaron las ventas que estaban pendientes."); }
+    }
+
+    async function start() {
+      const cfg = CTGH.getConfig();
+      $("h-local").textContent = `${cfg.local} · ${cfg.seller}`;
+      $("app").classList.remove("hidden");
+      setChannel("local");
+      renderResults(); renderCart();
+      await refreshProducts();
+      flush(); loadToday();
+      clearInterval(refreshTimer);
+      refreshTimer = setInterval(() => {
+        tickSync();
+        if (busy || document.hidden) return;
+        if (Date.now() - lastSync > 30000) refreshProducts(true);
+        flush();
+      }, 5000);
+      $("q").focus();
+    }
+
+    $("btn-refresh").addEventListener("click", async () => { await refreshProducts(); loadToday(); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && CTGH.isConfigured() && !busy) refreshProducts(true); });
+    window.addEventListener("beforeunload", (e) => { if (cart.length || CTGH.pendingCount()) { e.preventDefault(); e.returnValue = ""; } });
+
+    if (CTGH.isConfigured()) start(); else showGate();
+  })();
+  </script>
+</body>
+</html>

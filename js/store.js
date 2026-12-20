@@ -84,7 +84,15 @@
     }
 
 
-    function navigateTo(viewName) {
+    // Historial del navegador: el botón "Atrás" vuelve a la vista anterior dentro de la tienda
+    let currentViewName = "inicio";
+
+    function navigateTo(viewName, fromHistory = false) {
+      closeProductDetail(true);
+      if (!fromHistory && viewName !== currentViewName) {
+        history.pushState({ view: viewName }, "", "#" + viewName);
+      }
+      currentViewName = viewName;
       document.querySelectorAll(".view-section").forEach(sec => sec.classList.add("hidden"));
 
       if (viewName === "ofertas") {
@@ -108,7 +116,7 @@
         if (target) target.classList.remove("hidden");
       }
 
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: fromHistory ? "auto" : "smooth" });
     }
 
 
@@ -295,7 +303,7 @@
       content.innerHTML = `
         <div class="flex items-center justify-between border-b border-ct-border pb-3">
           <span class="font-mono text-xs text-ct-lime">SKU: ${item.sku}</span>
-          <button onclick="document.getElementById('product-detail-modal').classList.add('hidden')" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+          <button onclick="closeProductDetail()" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="grid sm:grid-cols-2 gap-5 items-center">
           <div class="aspect-square rounded-xl bg-ct-black border border-ct-border flex items-center justify-center overflow-hidden p-4">
@@ -311,7 +319,7 @@
               <span class="block text-xs text-zinc-400 mt-1">Stock disponible: <strong>${item.stock}</strong> unidades</span>
             </div>
             <div class="flex flex-col gap-2 pt-2">
-              <button onclick="addToCart('${item.id}'); document.getElementById('product-detail-modal').classList.add('hidden');" ${isOutOfStock ? "disabled" : ""} class="w-full py-2.5 rounded-xl bg-ct-lime text-black font-bold text-xs disabled:opacity-40">
+              <button onclick="addToCart('${item.id}'); closeProductDetail();" ${isOutOfStock ? "disabled" : ""} class="w-full py-2.5 rounded-xl bg-ct-lime text-black font-bold text-xs disabled:opacity-40">
                 <i class="fa-solid fa-cart-plus mr-1.5"></i>${isOutOfStock ? "Producto Agotado" : "Agregar al Carrito"}
               </button>
               <a href="https://wa.me/51933088912?text=${waInquiry}" target="_blank" rel="noopener" class="w-full py-2.5 rounded-xl bg-ct-black border border-ct-lime/40 text-ct-lime hover:bg-ct-lime hover:text-black font-semibold text-xs text-center transition">
@@ -323,7 +331,29 @@
       `;
       modal.classList.remove("hidden");
       modal.classList.add("flex");
+      if (!(history.state && history.state.modal)) {
+        history.pushState({ view: currentViewName, modal: true }, "", location.hash || "#" + currentViewName);
+      }
     }
+
+
+    function closeProductDetail(skipHistory = false) {
+      const modal = document.getElementById("product-detail-modal");
+      if (!modal) return;
+      const wasOpen = !modal.classList.contains("hidden");
+      modal.classList.add("hidden");
+      if (wasOpen && !skipHistory && history.state && history.state.modal) history.back();
+    }
+
+
+    window.addEventListener("popstate", (e) => {
+      const modal = document.getElementById("product-detail-modal");
+      const st = e.state || {};
+      if (modal && !modal.classList.contains("hidden")) modal.classList.add("hidden");
+      if (st.modal) return;
+      const view = st.view || "inicio";
+      if (view !== currentViewName || !st.view) navigateTo(view, true);
+    });
 
 
     // ---------------------------------------------------------------------
@@ -774,6 +804,11 @@ async function initStore() {
   renderTechServices();
   document.getElementById("claim-date").value = new Date().toISOString().slice(0, 10);
   await loadStoreCatalog();
+  const hashView = (location.hash || "").replace("#", "");
+  history.replaceState({ view: "inicio" }, "", location.pathname + location.search);
+  if (hashView && hashView !== "inicio" && document.getElementById("view-" + hashView) || ["ofertas", "catalogo"].includes(hashView)) {
+    navigateTo(hashView);
+  }
 }
 
 initStore();

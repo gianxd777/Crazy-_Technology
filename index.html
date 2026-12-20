@@ -24,6 +24,9 @@
   <meta name="twitter:title" content="CRAZY TECHNOLOGY" />
   <meta name="twitter:description" content="Potencia tu experiencia tecnológica." />
   <meta name="twitter:image" content="https://gianxd777.github.io/Crazy-_Technology/crazy-technology-portada.jpg" />
+  <meta name="theme-color" content="#080808" />
+  <!-- Aplica el tema guardado antes de pintar la página (evita el parpadeo) -->
+  <script>try{if(localStorage.getItem("ct_theme")==="light"){document.documentElement.classList.add("light");document.documentElement.classList.remove("dark");}}catch(e){}</script>
   <!-- Tailwind CSS para diseño responsivo y utilidades -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter y JetBrains Mono para códigos SKU -->
@@ -44,13 +47,13 @@
           },
           colors: {
             ct: {
-              black: '#080808',
-              dark: '#111111',
-              card: '#171717',
-              border: '#262626',
-              lime: '#84cc16',
-              limeBright: '#a3e635',
-              limeDark: '#4d7c0f',
+              black: 'rgb(var(--ct-black) / <alpha-value>)',
+              dark: 'rgb(var(--ct-dark) / <alpha-value>)',
+              card: 'rgb(var(--ct-card) / <alpha-value>)',
+              border: 'rgb(var(--ct-border) / <alpha-value>)',
+              lime: 'rgb(var(--ct-lime) / <alpha-value>)',
+              limeBright: 'rgb(var(--ct-lime-bright) / <alpha-value>)',
+              limeDark: 'rgb(var(--ct-lime-dark) / <alpha-value>)',
             }
           }
         }
@@ -61,30 +64,30 @@
   
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="min-h-screen flex flex-col selection:bg-ct-lime selection:text-black">
+<body class="store-page min-h-screen flex flex-col selection:bg-ct-lime selection:text-black">
 
   <!-- =====================================================================
        HEADER FIJO DE DOS FILAS (Módulo Tienda Virtual - 100% Público para Clientes)
        ===================================================================== -->
   <header id="store-header" class="sticky top-0 z-40 bg-ct-black/95 backdrop-blur-md border-b border-ct-border shadow-lg">
     <!-- FILA 1: Logo, Buscador dinámico, Iniciar sesión, Carrito -->
-    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3 md:gap-6">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2 sm:gap-3 md:gap-6">
       <!-- Botón Hamburguesa Móvil + Logo -->
-      <div class="flex items-center gap-3">
-        <button onclick="toggleMobileMenu()" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-lg bg-ct-card border border-ct-border text-zinc-200 hover:border-ct-lime hover:text-ct-lime transition">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button onclick="toggleMobileMenu()" aria-label="Abrir menú" class="lg:hidden p-2 sm:p-2.5 rounded-lg bg-ct-card border border-ct-border text-zinc-200 hover:border-ct-lime hover:text-ct-lime transition">
           <i class="fa-solid fa-bars text-lg"></i>
         </button>
 
         <a href="#inicio" onclick="navigateTo('inicio'); return false;" title="Crazy Technology" class="flex items-center gap-2.5 group select-none">
           <!-- Logo SVG personalizado con ortografía corregida: CRAZY TECHNOLOGY -->
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ct-lime to-ct-limeDark flex items-center justify-center text-black font-black text-xl shadow-md shadow-ct-lime/20 group-hover:scale-105 transition">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-br from-ct-lime to-ct-limeDark flex items-center justify-center text-black font-black text-xl shadow-md shadow-ct-lime/20 group-hover:scale-105 transition">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
           <div class="leading-tight">
-            <span class="block text-base sm:text-lg font-extrabold tracking-tight text-white">CRAZY <span class="text-ct-lime">TECHNOLOGY</span></span>
-            <span class="block text-[10px] uppercase tracking-widest text-zinc-400">Hardware & Periféricos</span>
+            <span class="block text-[13px] leading-[1.05] sm:text-lg sm:leading-tight font-extrabold tracking-tight text-white">CRAZY <span class="text-ct-lime">TECHNOLOGY</span></span>
+            <span class="hidden sm:block text-[10px] uppercase tracking-widest text-zinc-400">Hardware & Periféricos</span>
           </div>
         </a>
       </div>
@@ -110,13 +113,16 @@
       </div>
 
       <!-- Acciones: Iniciar Sesión + Carrito con Contador -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button onclick="openAuthModal()" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-ct-card border border-ct-border hover:border-ct-lime text-zinc-200 hover:text-ct-lime text-xs sm:text-sm font-medium transition">
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <button type="button" onclick="toggleTheme()" class="theme-toggle w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-ct-card border border-ct-border hover:border-ct-lime text-zinc-200 hover:text-ct-lime flex items-center justify-center transition" aria-label="Cambiar a modo claro" title="Modo claro">
+          <i class="fa-solid fa-moon icon-moon"></i><i class="fa-solid fa-sun icon-sun"></i>
+        </button>
+        <button onclick="openAuthModal()" aria-label="Iniciar sesión" class="flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-xl bg-ct-card border border-ct-border hover:border-ct-lime text-zinc-200 hover:text-ct-lime text-xs sm:text-sm font-medium transition">
           <i class="fa-regular fa-user text-ct-lime"></i>
           <span class="hidden md:inline">Iniciar sesión</span>
         </button>
 
-        <button onclick="navigateTo('carrito')" class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ct-lime text-black hover:bg-ct-limeBright font-bold text-xs sm:text-sm transition shadow-md shadow-ct-lime/15">
+        <button onclick="navigateTo('carrito')" aria-label="Carrito" class="relative flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-ct-lime text-black hover:bg-ct-limeBright font-bold text-xs sm:text-sm transition shadow-md shadow-ct-lime/15">
           <i class="fa-solid fa-cart-shopping"></i>
           <span class="hidden md:inline">Carrito</span>
           <span id="cart-badge-count" class="bg-black text-ct-lime text-xs font-mono font-bold px-2 py-0.5 rounded-full">0</span>
@@ -218,6 +224,10 @@
         <button onclick="navigateTo('servicio-tecnico'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-ct-card text-zinc-200 font-medium">Servicio técnico</button>
         <button onclick="navigateTo('nosotros'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-ct-card text-zinc-200 font-medium">Sobre nosotros</button>
         <button onclick="navigateTo('libro-reclamaciones'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-ct-card text-zinc-200 font-medium">Libro de reclamaciones</button>
+        <button type="button" onclick="toggleTheme()" class="theme-toggle w-full text-left px-3 py-2.5 rounded-lg hover:bg-ct-card text-zinc-200 font-medium flex items-center gap-2.5">
+          <i class="fa-solid fa-moon icon-moon text-ct-lime"></i><i class="fa-solid fa-sun icon-sun text-ct-lime"></i>
+          <span class="icon-moon">Modo claro</span><span class="icon-sun">Modo oscuro</span>
+        </button>
       </div>
 
       <div class="pt-3">
@@ -362,52 +372,88 @@
         <span class="text-xs text-zinc-400 font-mono">Mostrando: <strong id="catalog-count" class="text-ct-lime">0</strong></span>
       </div>
 
-      <!-- Panel de Filtros y Ordenamiento -->
-      <div class="p-4 rounded-2xl bg-ct-card border border-ct-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 text-xs">
-        <div class="lg:col-span-2">
+      <!-- Barra de filtros para móvil: buscador + Filtros + Ordenar -->
+      <div class="lg:hidden space-y-2">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs"></i>
+          <input type="search" id="m-search" oninput="syncMobileSearch(this.value)" placeholder="Buscar producto, marca o SKU" class="w-full bg-ct-card border border-ct-border focus:border-ct-lime rounded-xl py-2.5 pl-9 pr-3 text-sm text-white placeholder-zinc-500 outline-none" />
+        </div>
+        <div class="flex gap-2">
+          <button type="button" id="btn-open-filters" onclick="openFilterSheet()" aria-expanded="false" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-ct-card border border-ct-border hover:border-ct-lime text-sm font-semibold text-white transition">
+            <i class="fa-solid fa-sliders text-ct-lime"></i>Filtros
+            <span id="filter-badge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-ct-lime text-black text-[11px] font-extrabold inline-flex items-center justify-center">0</span>
+          </button>
+          <div class="relative flex-1">
+            <i class="fa-solid fa-arrow-down-wide-short absolute left-3.5 top-1/2 -translate-y-1/2 text-ct-lime text-xs pointer-events-none"></i>
+            <select id="m-sort" onchange="syncMobileSort(this.value)" aria-label="Ordenar por" class="w-full appearance-none bg-ct-card border border-ct-border rounded-xl py-2.5 pl-9 pr-3 text-sm font-semibold text-white outline-none">
+              <option value="newest">Novedades</option>
+              <option value="price_asc">Precio: menor a mayor</option>
+              <option value="price_desc">Precio: mayor a menor</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros activos (se pueden quitar uno por uno) -->
+      <div id="active-chips" class="hidden flex gap-1.5 overflow-x-auto no-scrollbar lg:flex-wrap"></div>
+
+      <!-- Fondo oscuro detrás del panel en móvil -->
+      <div id="filter-backdrop" onclick="closeFilterSheet()" class="hidden lg:hidden fixed inset-0 z-[54] bg-black/60"></div>
+
+      <!-- Panel de filtros: en escritorio es la barra de siempre, en móvil sube desde abajo -->
+      <div id="filter-panel" class="filter-panel p-4 rounded-2xl bg-ct-card border border-ct-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 text-xs">
+        <div class="col-span-full lg:hidden sticky top-0 z-10 -mx-4 px-4 py-3 bg-ct-card border-b border-ct-border flex items-center justify-between">
+          <h2 class="font-bold text-white text-base">Filtros</h2>
+          <button type="button" onclick="closeFilterSheet()" aria-label="Cerrar filtros" class="w-8 h-8 rounded-lg bg-ct-black text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="hidden lg:block lg:col-span-2">
           <label class="block text-zinc-400 mb-1">Buscar nombre / marca / SKU</label>
-          <input type="text" id="filter-search" oninput="applyCatalogFilters()" placeholder="Ej. teclado, marca, SKU..." class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-white outline-none" />
+          <input type="text" id="filter-search" oninput="debouncedFilters()" placeholder="Ej. teclado, marca, SKU..." class="w-full bg-ct-black border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-white outline-none" />
         </div>
         <div>
           <label class="block text-zinc-400 mb-1">Categoría</label>
-          <select id="filter-category" onchange="applyCatalogFilters()" class="w-full bg-ct-black border border-ct-border rounded-xl px-3 py-2 text-white outline-none">
+          <select id="filter-category" onchange="applyCatalogFilters()" class="w-full bg-ct-black border border-ct-border rounded-xl px-3 py-2.5 lg:py-2 text-white outline-none">
             <option value="Todas">Todas (40)</option>
           </select>
         </div>
         <div>
           <label class="block text-zinc-400 mb-1">Marca</label>
-          <select id="filter-brand" onchange="applyCatalogFilters()" class="w-full bg-ct-black border border-ct-border rounded-xl px-3 py-2 text-white outline-none">
+          <select id="filter-brand" onchange="applyCatalogFilters()" class="w-full bg-ct-black border border-ct-border rounded-xl px-3 py-2.5 lg:py-2 text-white outline-none">
             <option value="Todas">Todas las marcas</option>
           </select>
         </div>
         <div>
           <label class="block text-zinc-400 mb-1">Precio Mín - Máx (S/)</label>
           <div class="flex items-center gap-1.5">
-            <input type="number" id="filter-min-price" oninput="applyCatalogFilters()" placeholder="Mín" min="0" class="w-1/2 bg-ct-black border border-ct-border rounded-xl px-2 py-2 text-white font-mono outline-none" />
-            <input type="number" id="filter-max-price" oninput="applyCatalogFilters()" placeholder="Máx" min="0" class="w-1/2 bg-ct-black border border-ct-border rounded-xl px-2 py-2 text-white font-mono outline-none" />
+            <input type="number" inputmode="decimal" id="filter-min-price" oninput="debouncedFilters()" placeholder="Mín" min="0" class="w-1/2 bg-ct-black border border-ct-border rounded-xl px-2 py-2.5 lg:py-2 text-white font-mono outline-none" />
+            <input type="number" inputmode="decimal" id="filter-max-price" oninput="debouncedFilters()" placeholder="Máx" min="0" class="w-1/2 bg-ct-black border border-ct-border rounded-xl px-2 py-2.5 lg:py-2 text-white font-mono outline-none" />
           </div>
         </div>
         <div>
           <label class="block text-zinc-400 mb-1">Disponibilidad</label>
-          <select id="filter-availability" onchange="applyCatalogFilters()" class="w-full bg-ct-black border border-ct-border rounded-xl px-3 py-2 text-white outline-none">
+          <select id="filter-availability" onchange="applyCatalogFilters()" class="w-full bg-ct-black border border-ct-border rounded-xl px-3 py-2.5 lg:py-2 text-white outline-none">
             <option value="all">Todos</option>
             <option value="in_stock">Con stock</option>
             <option value="low_stock">Stock bajo (≤3)</option>
             <option value="offer">En oferta</option>
           </select>
         </div>
-        <div>
+        <div class="hidden lg:block">
           <label class="block text-zinc-400 mb-1">Ordenar por</label>
           <div class="flex gap-1.5">
-            <select id="filter-sort" onchange="applyCatalogFilters()" class="flex-1 bg-ct-black border border-ct-border rounded-xl px-2.5 py-2 text-white outline-none">
+            <select id="filter-sort" onchange="$id('m-sort').value=this.value; applyCatalogFilters()" class="flex-1 bg-ct-black border border-ct-border rounded-xl px-2.5 py-2 text-white outline-none">
               <option value="newest">Novedades</option>
               <option value="price_asc">Precio: menor a mayor</option>
               <option value="price_desc">Precio: mayor a menor</option>
             </select>
-            <button onclick="resetCatalogFilters()" title="Limpiar filtros" class="px-2.5 py-2 rounded-xl bg-ct-black border border-ct-border hover:border-ct-lime text-zinc-300 hover:text-ct-lime">
+            <button type="button" onclick="resetCatalogFilters()" title="Limpiar filtros" class="px-2.5 py-2 rounded-xl bg-ct-black border border-ct-border hover:border-ct-lime text-zinc-300 hover:text-ct-lime">
               <i class="fa-solid fa-rotate-left"></i>
             </button>
           </div>
+        </div>
+        <div class="col-span-full lg:hidden sticky bottom-0 z-10 -mx-4 px-4 pt-3 pb-1 bg-ct-card border-t border-ct-border flex gap-2">
+          <button type="button" onclick="resetCatalogFilters()" class="px-4 py-3 rounded-xl bg-ct-black border border-ct-border text-zinc-200 font-semibold text-sm">Limpiar</button>
+          <button type="button" id="sheet-apply" onclick="closeFilterSheet()" class="flex-1 py-3 rounded-xl bg-ct-lime hover:bg-ct-limeBright text-black font-bold text-sm">Ver resultados</button>
         </div>
       </div>
 
@@ -422,9 +468,14 @@
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Carrito de Compras</h1>
           <p class="text-xs sm:text-sm text-zinc-400 mt-1">Revisa tus cantidades y envía tu pedido directo al WhatsApp 933 088 912</p>
         </div>
-        <button onclick="clearCart()" class="px-3.5 py-2 rounded-xl bg-ct-card border border-ct-border hover:border-red-500 text-zinc-300 hover:text-red-400 text-xs transition">
-          <i class="fa-solid fa-trash-can mr-1.5"></i>Vaciar carrito
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="seguirComprando()" class="px-3.5 py-2 rounded-xl bg-ct-card border border-ct-border hover:border-ct-lime text-zinc-200 hover:text-ct-lime text-xs font-semibold transition">
+            <i class="fa-solid fa-arrow-left mr-1.5"></i>Seguir comprando
+          </button>
+          <button onclick="clearCart()" class="px-3.5 py-2 rounded-xl bg-ct-card border border-ct-border hover:border-red-500 text-zinc-300 hover:text-red-400 text-xs transition">
+            <i class="fa-solid fa-trash-can mr-1.5"></i>Vaciar carrito
+          </button>
+        </div>
       </div>
 
       <div class="grid lg:grid-cols-12 gap-6 items-start">
@@ -468,6 +519,10 @@
             <span>Finalizar compra por WhatsApp</span>
           </button>
 
+          <button onclick="seguirComprando()" class="w-full py-3 px-4 rounded-xl bg-ct-black border border-ct-border hover:border-ct-lime text-zinc-200 hover:text-ct-lime font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i><span>Seguir comprando</span>
+          </button>
+
           <p class="text-[11px] text-zinc-500 leading-relaxed">
             Al enviar el mensaje a WhatsApp (933 088 912) se generará el detalle de tu pedido. El envío no confirma automáticamente el pago ni descuenta definitivamente el inventario hasta ser confirmado.
           </p>
@@ -491,6 +546,8 @@
         <span class="text-xs font-bold uppercase tracking-wider text-ct-lime">Institucional</span>
         <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Sobre Crazy Technology</h1>
       </div>
+
+      <div id="about-hero"></div>
 
       <div class="p-6 rounded-2xl bg-ct-card border border-ct-border space-y-3 text-sm text-zinc-300 leading-relaxed">
         <h2 class="font-bold text-white text-base">Presentación y Descripción de la Tienda</h2>
@@ -524,6 +581,8 @@
           </p>
         </div>
       </div>
+    
+      <div id="sedes-section"></div>
     </section>
 
     <!-- VISTA 6: TÉRMINOS Y CONDICIONES -->
@@ -812,12 +871,14 @@
   </div>
 
   <!-- Toast de Notificación (Reemplazo elegante de alert()) -->
-  <div id="toast-container" class="fixed bottom-24 right-5 z-50 space-y-2 pointer-events-none"></div>
+  <div id="toast-container" aria-live="polite"></div>
 
   <!-- =====================================================================
        LÓGICA JAVASCRIPT (database.js + products.js + cart.js + search.js )
        ===================================================================== -->
   <script src="js/core.js"></script>
   <script src="js/store.js"></script>
+  <script src="js/ilustraciones.js"></script>
+  <script src="js/mejoras.js"></script>
 </body>
 </html>

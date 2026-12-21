@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-16T23:03:24.754Z",
+ "updatedAt": "2026-12-21T00:53:49.175Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -651,8 +651,8 @@
    "name": "Monitor plano TEROS TE-2415S, 23.8\"",
    "category": "Monitores",
    "desc": "Monitor plano TEROS TE-2415S, 23.8\" FHD IPS, 120Hz, 1ms, HDMI, DP, Parlantes",
-   "createdAt": 1797462196362,
-   "image": "img/prod_1797462184771.webp"
+   "image": "img/prod_1797462184771.webp",
+   "createdAt": 1797462196362
   }
  ]
 }

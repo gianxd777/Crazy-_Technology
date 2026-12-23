@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:35:00.738Z",
+ "updatedAt": "2026-12-23T01:35:31.860Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -883,6 +883,16 @@
    "desc": "CARGADOR LENOVO 20V 3.25A P BALA",
    "image": "img/prod_1797989697592.webp?v=1797989700204",
    "createdAt": 1797989700204
+  },
+  {
+   "id": "prod_1797989729656",
+   "sku": "WEFWFEWEF",
+   "brand": "LENOVO",
+   "name": "CARGADOR LENOVO 20V 3.25A P PLOMO",
+   "category": "Teclados de PC",
+   "desc": "CARGADOR LENOVO 20V 3.25A P PLOMO",
+   "image": "img/prod_1797989729656.webp?v=1797989731454",
+   "createdAt": 1797989731454
   }
  ]
 }

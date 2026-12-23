@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:44:59.307Z",
+ "updatedAt": "2026-12-23T01:46:01.743Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -963,6 +963,16 @@
    "desc": "Monitor plano TEROS TE-2417S 23.8\" FHD IPS 144Hz 1ms HDMI DP PARLANTES AUDIO OUT",
    "image": "img/prod_1797990296057.webp?v=1797990298521",
    "createdAt": 1797990298521
+  },
+  {
+   "id": "prod_1797990358865",
+   "sku": "F2W3EWFEWEF",
+   "brand": "TEROS",
+   "name": "Monitor curvo Teros TE-2403S, 23.8\"",
+   "category": "Teclados de PC",
+   "desc": "Monitor curvo Teros TE-2403S, 23.8\" FHD VA, 144HZ, 1MS, HDMI, DP, Audio out",
+   "image": "img/prod_1797990358865.webp?v=1797990361154",
+   "createdAt": 1797990361154
   }
  ]
 }

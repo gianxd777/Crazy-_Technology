@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:48:40.556Z",
+ "updatedAt": "2026-12-23T01:49:18.765Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1003,6 +1003,16 @@
    "desc": "Monitor plano gaming TEROS TE-2475G, 24.5\" FHD VA, 180Hz, 1ms, HDMI, DP, Audio, USB",
    "image": "img/prod_1797990517833.webp?v=1797990519895",
    "createdAt": 1797990519895
+  },
+  {
+   "id": "prod_1797990555489",
+   "sku": "SADFVGFDSFGVSDFG",
+   "brand": "TEROS",
+   "name": "Monitor Curvo Teros TE-2734S",
+   "category": "Teclados de PC",
+   "desc": "Monitor Curvo Teros TE-2734S, VA FHD (1920 x 1080), 144HZ, 1MS, HDMI, DP, Audio Out",
+   "image": "img/prod_1797990555489.webp?v=1797990558087",
+   "createdAt": 1797990558087
   }
  ]
 }

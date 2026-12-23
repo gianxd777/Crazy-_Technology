@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:43:28.504Z",
+ "updatedAt": "2026-12-23T01:44:59.307Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -953,6 +953,16 @@
    "desc": "CARGADOR LENOVO 20V 11.5A USB ORIGINAL",
    "image": "img/prod_1797990032520.webp?v=1797990034762",
    "createdAt": 1797990034762
+  },
+  {
+   "id": "prod_1797990296057",
+   "sku": "FWERVWEFEWF",
+   "brand": "TEROS",
+   "name": "Monitor plano TEROS TE-2417S 23.8\" FHD IPS 144Hz",
+   "category": "Monitores",
+   "desc": "Monitor plano TEROS TE-2417S 23.8\" FHD IPS 144Hz 1ms HDMI DP PARLANTES AUDIO OUT",
+   "image": "img/prod_1797990296057.webp?v=1797990298521",
+   "createdAt": 1797990298521
   }
  ]
 }

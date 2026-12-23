@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:17:44.239Z",
+ "updatedAt": "2026-12-23T22:18:30.573Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1143,6 +1143,16 @@
    "desc": "MOUSE STORM PINK CYB M103 USB CIBERTEL",
    "image": "img/prod_1798064261392.webp?v=1798064263566",
    "createdAt": 1798064263566
+  },
+  {
+   "id": "prod_1798064308040",
+   "sku": "WEFWEFWEFWEF",
+   "brand": "TEROS",
+   "name": "Mouse óptico TEROS TE-1226S",
+   "category": "Teclados de PC",
+   "desc": "Mouse óptico TEROS TE-1226S, 800-1200-1600 DPI, USB, 4 botones, color rosado",
+   "image": "img/prod_1798064308040.webp?v=1798064309989",
+   "createdAt": 1798064309989
   }
  ]
 }

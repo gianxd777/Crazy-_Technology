@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:22:08.292Z",
+ "updatedAt": "2026-12-23T22:22:58.907Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1193,6 +1193,16 @@
    "desc": "MOUSE LOGITECH M90 DARK MIDNIGHT USB BLACK (NEGRO)",
    "image": "img/prod_1798064525713.webp?v=1798064527672",
    "createdAt": 1798064527673
+  },
+  {
+   "id": "prod_1798064576424",
+   "sku": "WEADRVWEFRWEF",
+   "brand": "HALION",
+   "name": "MOUSE COBRA HA-M1862 HALION C/RETRAC. BL/ROJO",
+   "category": "Teclados de PC",
+   "desc": "MOUSE COBRA HA-M1862 HALION C/RETRAC. BL/ROJO",
+   "image": "img/prod_1798064576424.webp?v=1798064578266",
+   "createdAt": 1798064578266
   }
  ]
 }

@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:09:20.764Z",
+ "updatedAt": "2026-12-23T22:09:54.349Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -419,10 +419,10 @@
    "sku": "ER",
    "brand": "TEROS",
    "name": "Parlante Inalámbrico Merry Christmas TEROS TE-6018R",
-   "category": "Teclados de PC",
+   "category": "Audífonos y parlantes",
    "desc": "Parlante Inalámbrico Merry Christmas TEROS TE-6018R, Bluetooth 5.3, Tipo USB-C, Color Rojo",
-   "createdAt": 1797460686442,
-   "image": "img/prod_1797460686442.webp"
+   "image": "img/prod_1797460686442.webp",
+   "createdAt": 1797460686442
   },
   {
    "id": "prod_1797460729370",

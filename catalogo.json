@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:32:49.294Z",
+ "updatedAt": "2026-12-23T22:33:41.533Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1293,6 +1293,16 @@
    "desc": "MOUSE GAMER CYBERTEL COMMANDER CBX M602 USB RGB 7B 7200 DPI",
    "image": "img/prod_1798065166745.webp?v=1798065168672",
    "createdAt": 1798065168672
+  },
+  {
+   "id": "prod_1798065219081",
+   "sku": "WERAFVGVFGERG",
+   "brand": "CYBERTEL",
+   "name": "STRIKER WHITE CBX M601W MOUSE GAMER",
+   "category": "Mouse",
+   "desc": "STRIKER WHITE CBX M601W MOUSE GAMER USB RGB 7B 7200DPI CYBERTEL",
+   "image": "img/prod_1798065219081.webp?v=1798065220947",
+   "createdAt": 1798065220947
   }
  ]
 }

@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:18:57.244Z",
+ "updatedAt": "2026-12-23T01:19:56.601Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -723,6 +723,16 @@
    "desc": "CARGADOR ASUS 19V - 2.37A 45W - 5.5X2.5 P-TOSHIBA (CUADRADO) COMPATIBLE",
    "image": "img/prod_1797988734632.webp?v=1797988736720",
    "createdAt": 1797988736720
+  },
+  {
+   "id": "prod_1797988793673",
+   "sku": "GWERFQWFEGWEFG",
+   "brand": "ASUS",
+   "name": "CARGADOR ASUS 3.42 PUNTA TOSHIBA / CUADRADO COMPATIBLE",
+   "category": "Cargadores",
+   "desc": "CARGADOR ASUS 3.42 PUNTA TOSHIBA / CUADRADO COMPATIBLE",
+   "image": "img/prod_1797988793673.webp?v=1797988796059",
+   "createdAt": 1797988796060
   }
  ]
 }

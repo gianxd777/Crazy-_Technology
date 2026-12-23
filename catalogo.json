@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:28:11.369Z",
+ "updatedAt": "2026-12-23T22:28:58.346Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1243,6 +1243,16 @@
    "desc": "MOUSE GAMER + PAD HALION SHERMAN HA-923P USB",
    "image": "img/prod_1798064888681.webp?v=1798064890698",
    "createdAt": 1798064890699
+  },
+  {
+   "id": "prod_1798064935601",
+   "sku": "EFQWRFWEWEF",
+   "brand": "TEROS",
+   "name": "Mouse gamer TEROS TE-1233G, DPI hasta 7200",
+   "category": "Teclados de PC",
+   "desc": "Mouse gamer TEROS TE-1233G, DPI hasta 7200, RGB,7 botones, USB, negro",
+   "image": "img/prod_1798064935601.webp?v=1798064937700",
+   "createdAt": 1798064937700
   }
  ]
 }

@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:21:02.945Z",
+ "updatedAt": "2026-12-23T01:21:57.144Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -743,6 +743,16 @@
    "desc": "CARGADOR ASUS 19V 3.42A P BALA / CUADRADO COMPATIBLE",
    "image": "img/prod_1797988860416.webp?v=1797988862419",
    "createdAt": 1797988862419
+  },
+  {
+   "id": "prod_1797988914416",
+   "sku": "WAEDVSFVWE",
+   "brand": "ASUS",
+   "name": "Cargador asus 19v 3.42a 65w punta 4.5 x 3.0 mm - formato cuadrado",
+   "category": "Teclados de PC",
+   "desc": "Cargador asus 19v 3.42a 65w punta 4.5 x 3.0 mm - formato cuadrado",
+   "image": "img/prod_1797988914416.webp?v=1797988916605",
+   "createdAt": 1797988916605
   }
  ]
 }

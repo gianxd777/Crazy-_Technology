@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:55:26.559Z",
+ "updatedAt": "2026-12-23T01:55:36.619Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1019,7 +1019,7 @@
    "sku": "FWEFEW",
    "brand": "TEROS",
    "name": "Monitor plano gaming TEROS TE-3220G, 31.5\"",
-   "category": "Teclados de PC",
+   "category": "Monitores",
    "desc": "Monitor plano gaming TEROS TE-3220G, 31.5\" FHD VA, 240Hz, 1ms, HDMI, DP, Audio out",
    "image": "img/prod_1797990599315.webp?v=1797990601806",
    "createdAt": 1797990601806

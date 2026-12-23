@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:37:02.902Z",
+ "updatedAt": "2026-12-23T01:37:59.593Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -913,6 +913,16 @@
    "desc": "CARGADOR LE_20V 2.25A 45W - 4.0*1.7 (CUADRADO) - COMP",
    "image": "img/prod_1797989820368.webp?v=1797989822366",
    "createdAt": 1797989822366
+  },
+  {
+   "id": "prod_1797989877033",
+   "sku": "WEFWEFFWE",
+   "brand": "LENOVO",
+   "name": "CARGADOR LENOVO 6.75A USB COMPATIBLE",
+   "category": "Cargadores",
+   "desc": "CARGADOR LENOVO 6.75A USB COMPATIBLE",
+   "image": "img/prod_1797989877033.webp?v=1797989879075",
+   "createdAt": 1797989879075
   }
  ]
 }

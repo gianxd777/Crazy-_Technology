@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:31:55.506Z",
+ "updatedAt": "2026-12-23T01:32:38.295Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -853,6 +853,16 @@
    "desc": "CARGADOR HP 6.15A P AZUL / COMPATIBLE",
    "image": "img/prod_1797989512929.webp?v=1797989514987",
    "createdAt": 1797989514987
+  },
+  {
+   "id": "prod_1797989555472",
+   "sku": "WEFWEFDWEF",
+   "brand": "HP",
+   "name": "CARGADOR HP 10.3A PIN: AZUL - ORIGINAL",
+   "category": "Cargadores",
+   "desc": "CARGADOR HP 10.3A PIN: AZUL - ORIGINAL",
+   "image": "img/prod_1797989555472.webp?v=1797989557758",
+   "createdAt": 1797989557758
   }
  ]
 }

@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:25:49.263Z",
+ "updatedAt": "2026-12-23T01:26:33.772Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -793,6 +793,16 @@
    "desc": "CARGADOR ASUS 6.32A P TOSHIBA COMPATIBLE",
    "image": "img/prod_1797989146440.webp?v=1797989148689",
    "createdAt": 1797989148689
+  },
+  {
+   "id": "prod_1797989191152",
+   "sku": "WEDVWEFQWEF",
+   "brand": "ASUS",
+   "name": "CARGADOR ASUS AS-19V 6.32A (5.5*3.7MM) -PIN AGUJA / ORIGINAL",
+   "category": "Teclados de PC",
+   "desc": "CARGADOR ASUS AS-19V 6.32A (5.5*3.7MM) -PIN AGUJA / ORIGINAL",
+   "image": "img/prod_1797989191152.webp?v=1797989193234",
+   "createdAt": 1797989193234
   }
  ]
 }

@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:36:14.924Z",
+ "updatedAt": "2026-12-23T01:37:02.902Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -903,6 +903,16 @@
    "desc": "CARGADOR LENOVO 20V 3.25A P USB",
    "image": "img/prod_1797989772296.webp?v=1797989774410",
    "createdAt": 1797989774410
+  },
+  {
+   "id": "prod_1797989820368",
+   "sku": "GWERFFWERGWERFG",
+   "brand": "LENOVO",
+   "name": "CARGADOR LE_20V 2.25A 45W - 4.0*1.7 (CUADRADO) - COMP",
+   "category": "Teclados de PC",
+   "desc": "CARGADOR LE_20V 2.25A 45W - 4.0*1.7 (CUADRADO) - COMP",
+   "image": "img/prod_1797989820368.webp?v=1797989822366",
+   "createdAt": 1797989822366
   }
  ]
 }

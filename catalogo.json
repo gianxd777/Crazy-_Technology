@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:34:21.278Z",
+ "updatedAt": "2026-12-23T22:34:35.805Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1259,7 +1259,7 @@
    "sku": "WQEFWEFWEFFWE",
    "brand": "HALION",
    "name": "MOUSE GAMER USB HALION SMAUG M604",
-   "category": "Teclados de PC",
+   "category": "Mouse",
    "desc": "MOUSE GAMER USB HALION SMAUG M604 7200DPI 6B RGB NEGRO",
    "image": "img/prod_1798064998657.webp?v=1798065000500",
    "createdAt": 1798065000500

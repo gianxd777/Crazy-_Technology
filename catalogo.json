@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:23:52.722Z",
+ "updatedAt": "2026-12-23T22:24:02.148Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1169,7 +1169,7 @@
    "sku": "2EFWEFWEFFWE",
    "brand": "GENIUS",
    "name": "MOUSE GENIUS DX-110 USB OPTICO 1000 DPI NEGRO",
-   "category": "Teclados de PC",
+   "category": "Mouse",
    "desc": "MOUSE GENIUS DX-110 USB OPTICO 1000 DPI NEGRO",
    "image": "img/prod_1798064430944.webp?v=1798064432848",
    "createdAt": 1798064432848

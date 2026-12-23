@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:33:41.533Z",
+ "updatedAt": "2026-12-23T22:34:21.278Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1303,6 +1303,16 @@
    "desc": "STRIKER WHITE CBX M601W MOUSE GAMER USB RGB 7B 7200DPI CYBERTEL",
    "image": "img/prod_1798065219081.webp?v=1798065220947",
    "createdAt": 1798065220947
+  },
+  {
+   "id": "prod_1798065259241",
+   "sku": "RTNHTYUJ",
+   "brand": "HALION",
+   "name": "MOUSE GAMER USB HALION MIRAGE M603 7200DPI 7B RGB NEGRO",
+   "category": "Teclados de PC",
+   "desc": "MOUSE GAMER USB HALION MIRAGE M603 7200DPI 7B RGB NEGRO",
+   "image": "img/prod_1798065259241.webp?v=1798065260894",
+   "createdAt": 1798065260894
   }
  ]
 }

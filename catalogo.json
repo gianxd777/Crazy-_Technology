@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:17:01.501Z",
+ "updatedAt": "2026-12-23T22:17:44.239Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1133,6 +1133,16 @@
    "desc": "MOUSE OPTICO CYBERTEL HAMILTON CYB M209R RED",
    "image": "img/prod_1798064218713.webp?v=1798064220833",
    "createdAt": 1798064220833
+  },
+  {
+   "id": "prod_1798064261392",
+   "sku": "ERVGBWEFWFE",
+   "brand": "CYBERTEL",
+   "name": "MOUSE STORM PINK CYB M103 USB CIBERTEL",
+   "category": "Mouse",
+   "desc": "MOUSE STORM PINK CYB M103 USB CIBERTEL",
+   "image": "img/prod_1798064261392.webp?v=1798064263566",
+   "createdAt": 1798064263566
   }
  ]
 }

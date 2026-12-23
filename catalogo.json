@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:27:10.579Z",
+ "updatedAt": "2026-12-23T01:27:23.937Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -709,7 +709,7 @@
    "sku": "WERGDSF",
    "brand": "ASUS",
    "name": "CARGADOR ASUS 19V 3.42A P BALA",
-   "category": "Teclados de PC",
+   "category": "Cargadores",
    "desc": "CARGADOR ASUS 19V 3.42A P BALA",
    "image": "img/prod_1797988670264.webp?v=1797988672238",
    "createdAt": 1797988672238

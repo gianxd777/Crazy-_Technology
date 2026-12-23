@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:42:13.751Z",
+ "updatedAt": "2026-12-23T01:42:25.889Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -819,7 +819,7 @@
    "sku": "WEFWEFQDWEF",
    "brand": "ASUS",
    "name": "CARGADOR ASUS AS-9.23A 180W (6.0*3.7MM) -PIN AGUJA ORIGINAL",
-   "category": "Teclados de PC",
+   "category": "Cargadores",
    "desc": "CARGADOR ASUS AS-9.23A 180W (6.0*3.7MM) -PIN AGUJA ORIGINAL",
    "image": "img/prod_1797989338832.webp?v=1797989341011",
    "createdAt": 1797989341011

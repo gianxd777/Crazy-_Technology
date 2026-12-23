@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:22:58.907Z",
+ "updatedAt": "2026-12-23T22:23:43.493Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1199,7 +1199,7 @@
    "sku": "WEADRVWEFRWEF",
    "brand": "HALION",
    "name": "MOUSE COBRA HA-M1862 HALION C/RETRAC. BL/ROJO",
-   "category": "Teclados de PC",
+   "category": "Mouse",
    "desc": "MOUSE COBRA HA-M1862 HALION C/RETRAC. BL/ROJO",
    "image": "img/prod_1798064576424.webp?v=1798064578266",
    "createdAt": 1798064578266

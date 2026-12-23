@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:51:55.617Z",
+ "updatedAt": "2026-12-23T01:52:50.659Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1053,6 +1053,16 @@
    "desc": "Monitor curvo gaming TEROS TE-3412G 34\" UWQHD VA 180Hz 1ms HDMI DP AUDIO OUT negro",
    "image": "img/prod_1797990713433.webp?v=1797990715176",
    "createdAt": 1797990715176
+  },
+  {
+   "id": "prod_1797990767985",
+   "sku": "ERGBERGGER",
+   "brand": "MICRONICS",
+   "name": "MONITOR GAMER BRICKELL+ MIC DG24FC-100 24\"",
+   "category": "Monitores",
+   "desc": "MONITOR GAMER BRICKELL+ MIC DG24FC-100 24\" FHD 1920x1080 CURVO 100Hz MICRONICS",
+   "image": "img/prod_1797990767985.webp?v=1797990770069",
+   "createdAt": 1797990770069
   }
  ]
 }

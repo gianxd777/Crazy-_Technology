@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:56:22.482Z",
+ "updatedAt": "2026-12-23T01:56:32.143Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -989,7 +989,7 @@
    "sku": "EWGRGERREG",
    "brand": "TEROS",
    "name": "Monitor TEROS TE-2714S, 27\"",
-   "category": "Teclados de PC",
+   "category": "Monitores",
    "desc": "Monitor TEROS TE-2714S, 27\" FHD IPS, 144Hz, 1 ms, HDMI, DP, Speakers",
    "image": "img/prod_1797990480193.webp?v=1797990482287",
    "createdAt": 1797990482287

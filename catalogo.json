@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-21T00:53:49.175Z",
+ "updatedAt": "2026-12-23T01:11:32.093Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -653,6 +653,16 @@
    "desc": "Monitor plano TEROS TE-2415S, 23.8\" FHD IPS, 120Hz, 1ms, HDMI, DP, Parlantes",
    "image": "img/prod_1797462184771.webp",
    "createdAt": 1797462196362
+  },
+  {
+   "id": "prod_1797988289501",
+   "sku": "SDGESDG",
+   "brand": "ACER",
+   "name": "CARGADOR ACER 19V 3.42A P AMARILLA",
+   "category": "Cargadores",
+   "desc": "CARGADOR ACER 19V 3.42A P AMARILLA",
+   "image": "img/prod_1797988289501.webp?v=1797988291577",
+   "createdAt": 1797988291578
   }
  ]
 }

@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:11:32.093Z",
+ "updatedAt": "2026-12-23T01:12:39.161Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -663,6 +663,16 @@
    "desc": "CARGADOR ACER 19V 3.42A P AMARILLA",
    "image": "img/prod_1797988289501.webp?v=1797988291577",
    "createdAt": 1797988291578
+  },
+  {
+   "id": "prod_1797988356288",
+   "sku": "WQEDFASEF",
+   "brand": "ACER",
+   "name": "CARGADOR ACER P/FINA 2.37A - FINA",
+   "category": "Cargadores",
+   "desc": "CARGADOR ACER P/FINA 2.37A - FINA",
+   "image": "img/prod_1797988356288.webp?v=1797988358603",
+   "createdAt": 1797988358603
   }
  ]
 }

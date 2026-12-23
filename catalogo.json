@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:25:08.631Z",
+ "updatedAt": "2026-12-23T01:25:49.263Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -783,6 +783,16 @@
    "desc": "CARGADOR ASUS AGUJA 6.32A COMPATIBLE",
    "image": "img/prod_1797989105944.webp?v=1797989108147",
    "createdAt": 1797989108147
+  },
+  {
+   "id": "prod_1797989146440",
+   "sku": "WEDFVDFWEWEF",
+   "brand": "ASUS",
+   "name": "CARGADOR ASUS 6.32A P TOSHIBA COMPATIBLE",
+   "category": "Teclados de PC",
+   "desc": "CARGADOR ASUS 6.32A P TOSHIBA COMPATIBLE",
+   "image": "img/prod_1797989146440.webp?v=1797989148689",
+   "createdAt": 1797989148689
   }
  ]
 }

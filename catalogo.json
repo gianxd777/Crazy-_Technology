@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:24:02.148Z",
+ "updatedAt": "2026-12-23T22:24:11.078Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1149,7 +1149,7 @@
    "sku": "WEFWEFWEFWEF",
    "brand": "TEROS",
    "name": "Mouse óptico TEROS TE-1226S",
-   "category": "Teclados de PC",
+   "category": "Mouse",
    "desc": "Mouse óptico TEROS TE-1226S, 800-1200-1600 DPI, USB, 4 botones, color rosado",
    "image": "img/prod_1798064308040.webp?v=1798064309989",
    "createdAt": 1798064309989

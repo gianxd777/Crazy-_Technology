@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:42:41.409Z",
+ "updatedAt": "2026-12-23T01:42:55.839Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -899,7 +899,7 @@
    "sku": "WEFWEFWQEF",
    "brand": "LENOVO",
    "name": "CARGADOR LENOVO 20V 3.25A P USB",
-   "category": "Teclados de PC",
+   "category": "Cargadores",
    "desc": "CARGADOR LENOVO 20V 3.25A P USB",
    "image": "img/prod_1797989772296.webp?v=1797989774410",
    "createdAt": 1797989774410

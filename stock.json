@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T22:21:16.509Z",
+ "updatedAt": "2026-12-23T22:22:10.193Z",
  "items": {
   "prod_1797390704783": {
    "price": 16,
@@ -705,6 +705,12 @@
   },
   "prod_1798064472329": {
    "price": 38,
+   "offerPrice": null,
+   "stock": 11,
+   "status": "activo"
+  },
+  "prod_1798064525713": {
+   "price": 45,
    "offerPrice": null,
    "stock": 11,
    "status": "activo"

@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:43:18.827Z",
+ "updatedAt": "2026-12-23T01:43:28.504Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -949,7 +949,7 @@
    "sku": "SDFGSDF",
    "brand": "LENOVO",
    "name": "CARGADOR LENOVO 20V 11.5A USB ORIGINAL",
-   "category": "Teclados de PC",
+   "category": "Cargadores",
    "desc": "CARGADOR LENOVO 20V 11.5A USB ORIGINAL",
    "image": "img/prod_1797990032520.webp?v=1797990034762",
    "createdAt": 1797990034762

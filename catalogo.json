@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:56:32.143Z",
+ "updatedAt": "2026-12-23T22:09:20.764Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -599,10 +599,10 @@
    "sku": "WEDGDSF",
    "brand": "webcam",
    "name": "CAMARA WEB FULL HD 1920*1080PX - TCS",
-   "category": "Teclados de PC",
+   "category": "Cámaras web",
    "desc": "CAMARA WEB FULL HD 1920*1080PX - TCS",
-   "createdAt": 1797461718146,
-   "image": "img/prod_1797461718146.webp"
+   "image": "img/prod_1797461718146.webp",
+   "createdAt": 1797461718146
   },
   {
    "id": "prod_1797461766834",

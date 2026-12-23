@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:24:21.059Z",
+ "updatedAt": "2026-12-23T22:25:39.869Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1203,6 +1203,16 @@
    "desc": "MOUSE COBRA HA-M1862 HALION C/RETRAC. BL/ROJO",
    "image": "img/prod_1798064576424.webp?v=1798064578266",
    "createdAt": 1798064578266
+  },
+  {
+   "id": "prod_1798064737352",
+   "sku": "FWEDWEQFWEFWEF",
+   "brand": "HALION",
+   "name": "MOUSE GAMER HALION COMBAT HA-M260 6B LED",
+   "category": "Mouse",
+   "desc": "MOUSE GAMER HALION COMBAT HA-M260 6B LED",
+   "image": "img/prod_1798064737352.webp?v=1798064739216",
+   "createdAt": 1798064739216
   }
  ]
 }

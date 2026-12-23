@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:34:35.805Z",
+ "updatedAt": "2026-12-23T22:34:43.695Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1279,7 +1279,7 @@
    "sku": "EFEBHDFGDF",
    "brand": "CYBERTEL",
    "name": "PISTONE CBX M621 MOUSE GAMER",
-   "category": "Teclados de PC",
+   "category": "Mouse",
    "desc": "PISTONE CBX M621 MOUSE GAMER USB RGB 7B 3200DPI CYBERTEL",
    "image": "img/prod_1798065113857.webp?v=1798065115766",
    "createdAt": 1798065115766

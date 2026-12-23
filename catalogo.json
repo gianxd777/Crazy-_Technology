@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:21:57.144Z",
+ "updatedAt": "2026-12-23T01:22:40.536Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -753,6 +753,16 @@
    "desc": "Cargador asus 19v 3.42a 65w punta 4.5 x 3.0 mm - formato cuadrado",
    "image": "img/prod_1797988914416.webp?v=1797988916605",
    "createdAt": 1797988916605
+  },
+  {
+   "id": "prod_1797988958096",
+   "sku": "WERFVGFWE",
+   "brand": "ASUS",
+   "name": "CARGADOR ASUS 19V 4.74A P BALA / ORIGINAL",
+   "category": "Teclados de PC",
+   "desc": "CARGADOR ASUS 19V 4.74A P BALA / ORIGINAL",
+   "image": "img/prod_1797988958096.webp?v=1797988960041",
+   "createdAt": 1797988960041
   }
  ]
 }

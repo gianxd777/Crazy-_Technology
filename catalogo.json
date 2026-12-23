@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:19:56.601Z",
+ "updatedAt": "2026-12-23T01:21:02.945Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -733,6 +733,16 @@
    "desc": "CARGADOR ASUS 3.42 PUNTA TOSHIBA / CUADRADO COMPATIBLE",
    "image": "img/prod_1797988793673.webp?v=1797988796059",
    "createdAt": 1797988796060
+  },
+  {
+   "id": "prod_1797988860416",
+   "sku": "WSEDCFFQWED",
+   "brand": "ASUS",
+   "name": "CARGADOR ASUS 19V 3.42A P BALA / CUADRADO COMPATIBLE",
+   "category": "Teclados de PC",
+   "desc": "CARGADOR ASUS 19V 3.42A P BALA / CUADRADO COMPATIBLE",
+   "image": "img/prod_1797988860416.webp?v=1797988862419",
+   "createdAt": 1797988862419
   }
  ]
 }

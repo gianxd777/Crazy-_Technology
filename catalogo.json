@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:15:39.030Z",
+ "updatedAt": "2026-12-23T01:16:37.376Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -693,6 +693,16 @@
    "desc": "CARGADOR ACER 7.1A ORIGINAL / PUNTA MORADO",
    "image": "img/prod_1797988536448.webp?v=1797988538504",
    "createdAt": 1797988538504
+  },
+  {
+   "id": "prod_1797988594728",
+   "sku": "WEGSD",
+   "brand": "ACER",
+   "name": "CARGADOR ACER 9.23A PUNTA ROJA",
+   "category": "Cargadores",
+   "desc": "CARGADOR ACER 9.23A PUNTA ROJA",
+   "image": "img/prod_1797988594728.webp?v=1797988596730",
+   "createdAt": 1797988596731
   }
  ]
 }

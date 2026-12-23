@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:51:21.918Z",
+ "updatedAt": "2026-12-23T01:51:55.617Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1043,6 +1043,16 @@
    "desc": "Monitor plano TEROS TE-3413S, 34\" WQHD VA, 100Hz, 1ms, HDMI, DP, Audio out",
    "image": "img/prod_1797990678810.webp?v=1797990681252",
    "createdAt": 1797990681252
+  },
+  {
+   "id": "prod_1797990713433",
+   "sku": "VGCBMVFNVBC",
+   "brand": "TEROS",
+   "name": "Monitor curvo gaming TEROS TE-3412G 34\"",
+   "category": "Teclados de PC",
+   "desc": "Monitor curvo gaming TEROS TE-3412G 34\" UWQHD VA 180Hz 1ms HDMI DP AUDIO OUT negro",
+   "image": "img/prod_1797990713433.webp?v=1797990715176",
+   "createdAt": 1797990715176
   }
  ]
 }

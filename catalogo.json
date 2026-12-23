@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:20:33.516Z",
+ "updatedAt": "2026-12-23T22:21:14.869Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1173,6 +1173,16 @@
    "desc": "MOUSE GENIUS DX-110 USB OPTICO 1000 DPI NEGRO",
    "image": "img/prod_1798064430944.webp?v=1798064432848",
    "createdAt": 1798064432848
+  },
+  {
+   "id": "prod_1798064472329",
+   "sku": "WEFFWEWEFWFE",
+   "brand": "GENIUS",
+   "name": "MOUSE GENIUS DX-110 USB OPTICO 1000 DPI AZUL",
+   "category": "Mouse",
+   "desc": "MOUSE GENIUS DX-110 USB OPTICO 1000 DPI AZUL",
+   "image": "img/prod_1798064472329.webp?v=1798064474193",
+   "createdAt": 1798064474194
   }
  ]
 }

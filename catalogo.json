@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:32:38.295Z",
+ "updatedAt": "2026-12-23T01:34:08.739Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -863,6 +863,16 @@
    "desc": "CARGADOR HP 10.3A PIN: AZUL - ORIGINAL",
    "image": "img/prod_1797989555472.webp?v=1797989557758",
    "createdAt": 1797989557758
+  },
+  {
+   "id": "prod_1797989645944",
+   "sku": "WQERFGWEF",
+   "brand": "LENOVO",
+   "name": "CARGADOR LENOVO 20V 2.25A BALA",
+   "category": "Cargadores",
+   "desc": "CARGADOR LENOVO 20V 2.25A BALA",
+   "image": "img/prod_1797989645944.webp?v=1797989648157",
+   "createdAt": 1797989648157
   }
  ]
 }

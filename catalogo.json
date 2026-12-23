@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:26:21.759Z",
+ "updatedAt": "2026-12-23T22:27:27.199Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1223,6 +1223,16 @@
    "desc": "MOUSE GAMER HALION LION HA-M204 6B, RGB 6400DPI",
    "image": "img/prod_1798064779169.webp?v=1798064781092",
    "createdAt": 1798064781092
+  },
+  {
+   "id": "prod_1798064844657",
+   "sku": "WEFWEFDWEFDWECF",
+   "brand": "HALION",
+   "name": "MOUSE GAMER USB HALION ASSASIN M602 7200DPI",
+   "category": "Mouse",
+   "desc": "MOUSE GAMER USB HALION ASSASIN M602 7200DPI 7B RGB NEGRO",
+   "image": "img/prod_1798064844657.webp?v=1798064846544",
+   "createdAt": 1798064846545
   }
  ]
 }

@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:14:15.164Z",
+ "updatedAt": "2026-12-23T22:15:17.666Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1103,6 +1103,16 @@
    "desc": "MOUSE HUNTER HA-M809 HALION USB NEGRO",
    "image": "img/prod_1798064033561.webp?v=1798064035425",
    "createdAt": 1798064035425
+  },
+  {
+   "id": "prod_1798064115096",
+   "sku": "WEFVWEFWEF",
+   "brand": "CYBERTEL",
+   "name": "STORM WHITE CYB M103 MOUSE USB CYBERTEL",
+   "category": "Mouse",
+   "desc": "STORM WHITE CYB M103 MOUSE USB CYBERTEL",
+   "image": "img/prod_1798064115096.webp?v=1798064117009",
+   "createdAt": 1798064117010
   }
  ]
 }

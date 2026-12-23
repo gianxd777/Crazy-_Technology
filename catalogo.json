@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:14:18.183Z",
+ "updatedAt": "2026-12-23T01:15:39.030Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -683,6 +683,16 @@
    "desc": "CARGADOR ACER 19V 3.42A P FINA",
    "image": "img/prod_1797988455520.webp?v=1797988457597",
    "createdAt": 1797988457597
+  },
+  {
+   "id": "prod_1797988536448",
+   "sku": "EDRFSBBSDFGSDF",
+   "brand": "ACER",
+   "name": "CARGADOR ACER 7.1A ORIGINAL / PUNTA MORADO",
+   "category": "Cargadores",
+   "desc": "CARGADOR ACER 7.1A ORIGINAL / PUNTA MORADO",
+   "image": "img/prod_1797988536448.webp?v=1797988538504",
+   "createdAt": 1797988538504
   }
  ]
 }

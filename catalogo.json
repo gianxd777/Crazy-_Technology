@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:15:17.666Z",
+ "updatedAt": "2026-12-23T22:16:13.337Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1113,6 +1113,16 @@
    "desc": "STORM WHITE CYB M103 MOUSE USB CYBERTEL",
    "image": "img/prod_1798064115096.webp?v=1798064117009",
    "createdAt": 1798064117010
+  },
+  {
+   "id": "prod_1798064170440",
+   "sku": "WEDRVWEDFWEF",
+   "brand": "TEROS",
+   "name": "MOUSE ÓPTICO TEROS TE-1225S, 800-1200-1600 DPI",
+   "category": "Teclados de PC",
+   "desc": "MOUSE ÓPTICO TEROS TE-1225S, 800-1200-1600 DPI, USB, 4 BOTONES, COLOR BLANCO",
+   "image": "img/prod_1798064170440.webp?v=1798064172688",
+   "createdAt": 1798064172688
   }
  ]
 }

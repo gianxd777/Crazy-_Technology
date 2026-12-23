@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:55:48.308Z",
+ "updatedAt": "2026-12-23T01:55:58.487Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -999,7 +999,7 @@
    "sku": "VERGVERERV",
    "brand": "TEROS",
    "name": "Monitor plano gaming TEROS TE-2475G, 24.5\"",
-   "category": "Teclados de PC",
+   "category": "Monitores",
    "desc": "Monitor plano gaming TEROS TE-2475G, 24.5\" FHD VA, 180Hz, 1ms, HDMI, DP, Audio, USB",
    "image": "img/prod_1797990517833.webp?v=1797990519895",
    "createdAt": 1797990519895

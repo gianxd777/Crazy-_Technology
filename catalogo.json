@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:19:09.722Z",
+ "updatedAt": "2026-12-23T22:20:33.516Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1163,6 +1163,16 @@
    "desc": "THOR PINK CYB M101P MOUSE USB CYBERTEL",
    "image": "img/prod_1798064347128.webp?v=1798064349065",
    "createdAt": 1798064349065
+  },
+  {
+   "id": "prod_1798064430944",
+   "sku": "2EFWEFWEFFWE",
+   "brand": "GENIUS",
+   "name": "MOUSE GENIUS DX-110 USB OPTICO 1000 DPI NEGRO",
+   "category": "Teclados de PC",
+   "desc": "MOUSE GENIUS DX-110 USB OPTICO 1000 DPI NEGRO",
+   "image": "img/prod_1798064430944.webp?v=1798064432848",
+   "createdAt": 1798064432848
   }
  ]
 }

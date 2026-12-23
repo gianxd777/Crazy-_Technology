@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:50:02.656Z",
+ "updatedAt": "2026-12-23T01:50:43.946Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1023,6 +1023,16 @@
    "desc": "Monitor plano gaming TEROS TE-3220G, 31.5\" FHD VA, 240Hz, 1ms, HDMI, DP, Audio out",
    "image": "img/prod_1797990599315.webp?v=1797990601806",
    "createdAt": 1797990601806
+  },
+  {
+   "id": "prod_1797990640065",
+   "sku": "WECFWEFDWEF",
+   "brand": "TEROS",
+   "name": "Monitor curvo gaming TEROS TE-2767G 27\"",
+   "category": "Teclados de PC",
+   "desc": "Monitor curvo gaming TEROS TE-2767G 27\" QHD VA 180Hz 1ms HDMI DP AUDIO OUT negro",
+   "image": "img/prod_1797990640065.webp?v=1797990643324",
+   "createdAt": 1797990643324
   }
  ]
 }

@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:30:03.004Z",
+ "updatedAt": "2026-12-23T01:31:10.308Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -833,6 +833,16 @@
    "desc": "CARGADOR HP 19.5V 2.31A P AZUL",
    "image": "img/prod_1797989400232.webp?v=1797989402463",
    "createdAt": 1797989402463
+  },
+  {
+   "id": "prod_1797989469480",
+   "sku": "WEFVWEFQDWEF",
+   "brand": "HP",
+   "name": "CARGADOR HP 4.62A P AZUL COMP",
+   "category": "Cargadores",
+   "desc": "CARGADOR HP 4.62A P AZUL COMP",
+   "image": "",
+   "createdAt": 1797989469480
   }
  ]
 }

@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:27:27.199Z",
+ "updatedAt": "2026-12-23T22:28:11.369Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1233,6 +1233,16 @@
    "desc": "MOUSE GAMER USB HALION ASSASIN M602 7200DPI 7B RGB NEGRO",
    "image": "img/prod_1798064844657.webp?v=1798064846544",
    "createdAt": 1798064846545
+  },
+  {
+   "id": "prod_1798064888681",
+   "sku": "WEFFWEDWEF",
+   "brand": "HALION",
+   "name": "MOUSE GAMER + PAD HALION SHERMAN HA-923P USB",
+   "category": "Mouse",
+   "desc": "MOUSE GAMER + PAD HALION SHERMAN HA-923P USB",
+   "image": "img/prod_1798064888681.webp?v=1798064890698",
+   "createdAt": 1798064890699
   }
  ]
 }

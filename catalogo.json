@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:25:39.869Z",
+ "updatedAt": "2026-12-23T22:26:21.759Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1213,6 +1213,16 @@
    "desc": "MOUSE GAMER HALION COMBAT HA-M260 6B LED",
    "image": "img/prod_1798064737352.webp?v=1798064739216",
    "createdAt": 1798064739216
+  },
+  {
+   "id": "prod_1798064779169",
+   "sku": "WEFEWFWEF",
+   "brand": "HALION",
+   "name": "MOUSE GAMER HALION LION HA-M204 6B, RGB 6400DPI",
+   "category": "Mouse",
+   "desc": "MOUSE GAMER HALION LION HA-M204 6B, RGB 6400DPI",
+   "image": "img/prod_1798064779169.webp?v=1798064781092",
+   "createdAt": 1798064781092
   }
  ]
 }

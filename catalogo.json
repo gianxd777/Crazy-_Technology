@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:37:59.593Z",
+ "updatedAt": "2026-12-23T01:38:37.975Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -923,6 +923,16 @@
    "desc": "CARGADOR LENOVO 6.75A USB COMPATIBLE",
    "image": "img/prod_1797989877033.webp?v=1797989879075",
    "createdAt": 1797989879075
+  },
+  {
+   "id": "prod_1797989915368",
+   "sku": "WEFWEFWEF",
+   "brand": "LENOVO",
+   "name": "CARGADOR LENOVO 6.15A P MARRON",
+   "category": "Teclados de PC",
+   "desc": "CARGADOR LENOVO 6.15A P MARRON",
+   "image": "img/prod_1797989915368.webp?v=1797989917329",
+   "createdAt": 1797989917329
   }
  ]
 }

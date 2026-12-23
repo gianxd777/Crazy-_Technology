@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:22:40.536Z",
+ "updatedAt": "2026-12-23T01:23:56.909Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -763,6 +763,16 @@
    "desc": "CARGADOR ASUS 19V 4.74A P BALA / ORIGINAL",
    "image": "img/prod_1797988958096.webp?v=1797988960041",
    "createdAt": 1797988960041
+  },
+  {
+   "id": "prod_1797989034352",
+   "sku": "WECFDFQWEEWDRFV",
+   "brand": "ASUS",
+   "name": "CARGADOR ASUS 3.42A P. TOSHIBA/ CUADRADO ORIGINAL",
+   "category": "Cargadores",
+   "desc": "CARGADOR ASUS 3.42A P. TOSHIBA/ CUADRADO ORIGINAL",
+   "image": "img/prod_1797989034352.webp?v=1797989036415",
+   "createdAt": 1797989036415
   }
  ]
 }

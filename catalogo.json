@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:29:13.862Z",
+ "updatedAt": "2026-12-23T22:30:01.102Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1253,6 +1253,16 @@
    "desc": "Mouse gamer TEROS TE-1233G, DPI hasta 7200, RGB,7 botones, USB, negro",
    "image": "img/prod_1798064935601.webp?v=1798064937700",
    "createdAt": 1798064937700
+  },
+  {
+   "id": "prod_1798064998657",
+   "sku": "WQEFWEFWEFFWE",
+   "brand": "HALION",
+   "name": "MOUSE GAMER USB HALION SMAUG M604",
+   "category": "Teclados de PC",
+   "desc": "MOUSE GAMER USB HALION SMAUG M604 7200DPI 6B RGB NEGRO",
+   "image": "img/prod_1798064998657.webp?v=1798065000500",
+   "createdAt": 1798065000500
   }
  ]
 }

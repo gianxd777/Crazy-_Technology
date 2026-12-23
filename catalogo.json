@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:23:56.909Z",
+ "updatedAt": "2026-12-23T01:25:08.631Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -773,6 +773,16 @@
    "desc": "CARGADOR ASUS 3.42A P. TOSHIBA/ CUADRADO ORIGINAL",
    "image": "img/prod_1797989034352.webp?v=1797989036415",
    "createdAt": 1797989036415
+  },
+  {
+   "id": "prod_1797989105944",
+   "sku": "WERFVWEFWEF",
+   "brand": "ASUS",
+   "name": "CARGADOR ASUS AGUJA 6.32A COMPATIBLE",
+   "category": "Cargadores",
+   "desc": "CARGADOR ASUS AGUJA 6.32A COMPATIBLE",
+   "image": "img/prod_1797989105944.webp?v=1797989108147",
+   "createdAt": 1797989108147
   }
  ]
 }

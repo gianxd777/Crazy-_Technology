@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:16:37.376Z",
+ "updatedAt": "2026-12-23T01:17:52.778Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -703,6 +703,16 @@
    "desc": "CARGADOR ACER 9.23A PUNTA ROJA",
    "image": "img/prod_1797988594728.webp?v=1797988596730",
    "createdAt": 1797988596731
+  },
+  {
+   "id": "prod_1797988670264",
+   "sku": "WERGDSF",
+   "brand": "ASUS",
+   "name": "CARGADOR ASUS 19V 3.42A P BALA",
+   "category": "Teclados de PC",
+   "desc": "CARGADOR ASUS 19V 3.42A P BALA",
+   "image": "img/prod_1797988670264.webp?v=1797988672238",
+   "createdAt": 1797988672238
   }
  ]
 }

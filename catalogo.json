@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:21:14.869Z",
+ "updatedAt": "2026-12-23T22:22:08.292Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1183,6 +1183,16 @@
    "desc": "MOUSE GENIUS DX-110 USB OPTICO 1000 DPI AZUL",
    "image": "img/prod_1798064472329.webp?v=1798064474193",
    "createdAt": 1798064474194
+  },
+  {
+   "id": "prod_1798064525713",
+   "sku": "WEDCVWEFSDWEF",
+   "brand": "LOGITECH",
+   "name": "MOUSE LOGITECH M90 DARK MIDNIGHT USB BLACK (NEGRO)",
+   "category": "Teclados de PC",
+   "desc": "MOUSE LOGITECH M90 DARK MIDNIGHT USB BLACK (NEGRO)",
+   "image": "img/prod_1798064525713.webp?v=1798064527672",
+   "createdAt": 1798064527673
   }
  ]
 }

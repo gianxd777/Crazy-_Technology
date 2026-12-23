@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:12:39.161Z",
+ "updatedAt": "2026-12-23T01:12:52.513Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -671,7 +671,7 @@
    "name": "CARGADOR ACER P/FINA 2.37A - FINA",
    "category": "Cargadores",
    "desc": "CARGADOR ACER P/FINA 2.37A - FINA",
-   "image": "img/prod_1797988356288.webp?v=1797988358603",
+   "image": "img/prod_1797988356288.webp?v=1797988372121",
    "createdAt": 1797988358603
   }
  ]

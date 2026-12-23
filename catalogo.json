@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:09:54.349Z",
+ "updatedAt": "2026-12-23T22:10:14.734Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -369,10 +369,10 @@
    "sku": "WQEFFSQA",
    "brand": "TEROS",
    "name": "Auriculares Gaming TEROS TE-8170N estéreo 7.1",
-   "category": "Teclados de PC",
+   "category": "Audífonos y parlantes",
    "desc": "Auriculares Gaming TEROS TE-8170N estéreo 7.1, micrófono, conector USB, Negro, Luces RGB",
-   "createdAt": 1797460320658,
-   "image": "img/prod_1797460320658.webp"
+   "image": "img/prod_1797460320658.webp",
+   "createdAt": 1797460320658
   },
   {
    "id": "prod_1797460374346",

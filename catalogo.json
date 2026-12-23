@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:55:02.886Z",
+ "updatedAt": "2026-12-23T01:55:14.889Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1039,7 +1039,7 @@
    "sku": "EWRVGERGRE",
    "brand": "TEROS",
    "name": "Monitor plano TEROS TE-3413S, 34\"",
-   "category": "Teclados de PC",
+   "category": "Monitores",
    "desc": "Monitor plano TEROS TE-3413S, 34\" WQHD VA, 100Hz, 1ms, HDMI, DP, Audio out",
    "image": "img/prod_1797990678810.webp?v=1797990681252",
    "createdAt": 1797990681252

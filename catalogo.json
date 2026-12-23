@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:30:01.102Z",
+ "updatedAt": "2026-12-23T22:30:50.832Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1263,6 +1263,16 @@
    "desc": "MOUSE GAMER USB HALION SMAUG M604 7200DPI 6B RGB NEGRO",
    "image": "img/prod_1798064998657.webp?v=1798065000500",
    "createdAt": 1798065000500
+  },
+  {
+   "id": "prod_1798065048081",
+   "sku": "WEFFWEWEFDWEF",
+   "brand": "CYBERTEL",
+   "name": "EXXPERT WHITE CYB M502W MOUSE GAMER",
+   "category": "Mouse",
+   "desc": "EXXPERT WHITE CYB M502W MOUSE GAMER USB 7LEDS 6B 3200DPI CYBERTEL",
+   "image": "img/prod_1798065048081.webp?v=1798065050157",
+   "createdAt": 1798065050157
   }
  ]
 }

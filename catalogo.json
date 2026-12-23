@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:18:30.573Z",
+ "updatedAt": "2026-12-23T22:19:09.722Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1153,6 +1153,16 @@
    "desc": "Mouse óptico TEROS TE-1226S, 800-1200-1600 DPI, USB, 4 botones, color rosado",
    "image": "img/prod_1798064308040.webp?v=1798064309989",
    "createdAt": 1798064309989
+  },
+  {
+   "id": "prod_1798064347128",
+   "sku": "WEFVFWEWEF",
+   "brand": "CYBERTEL",
+   "name": "THOR PINK CYB M101P MOUSE USB CYBERTEL",
+   "category": "Mouse",
+   "desc": "THOR PINK CYB M101P MOUSE USB CYBERTEL",
+   "image": "img/prod_1798064347128.webp?v=1798064349065",
+   "createdAt": 1798064349065
   }
  ]
 }

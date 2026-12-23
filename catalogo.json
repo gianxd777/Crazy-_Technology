@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:13:10.040Z",
+ "updatedAt": "2026-12-23T22:13:56.054Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1093,6 +1093,16 @@
    "desc": "MOUSE ÓPTICO TEROS TE-1221S, 1000 DPI, USB, 3 BOTONES",
    "image": "img/prod_1798063987384.webp?v=1798063989345",
    "createdAt": 1798063989345
+  },
+  {
+   "id": "prod_1798064033561",
+   "sku": "SADVWEFSFWE",
+   "brand": "HALION",
+   "name": "MOUSE HUNTER HA-M809 HALION USB NEGRO",
+   "category": "Teclados de PC",
+   "desc": "MOUSE HUNTER HA-M809 HALION USB NEGRO",
+   "image": "img/prod_1798064033561.webp?v=1798064035425",
+   "createdAt": 1798064035425
   }
  ]
 }

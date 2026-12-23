@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:10:33.719Z",
+ "updatedAt": "2026-12-23T22:13:10.040Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1083,6 +1083,16 @@
    "desc": "MONITOR MICRONICS 27PULGADAS PLANO Fenix - MICMF27FF-144H",
    "image": "img/prod_1797990845801.webp?v=1797990847742",
    "createdAt": 1797990847742
+  },
+  {
+   "id": "prod_1798063987384",
+   "sku": "DFGSDFVDFVBS",
+   "brand": "TEROS",
+   "name": "MOUSE ÓPTICO TEROS TE-1221S",
+   "category": "Mouse",
+   "desc": "MOUSE ÓPTICO TEROS TE-1221S, 1000 DPI, USB, 3 BOTONES",
+   "image": "img/prod_1798063987384.webp?v=1798063989345",
+   "createdAt": 1798063989345
   }
  ]
 }

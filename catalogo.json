@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:34:08.739Z",
+ "updatedAt": "2026-12-23T01:35:00.738Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -873,6 +873,16 @@
    "desc": "CARGADOR LENOVO 20V 2.25A BALA",
    "image": "img/prod_1797989645944.webp?v=1797989648157",
    "createdAt": 1797989648157
+  },
+  {
+   "id": "prod_1797989697592",
+   "sku": "GERBERTGERG",
+   "brand": "LENOVO",
+   "name": "CARGADOR LENOVO 20V 3.25A P BALA",
+   "category": "Cargadores",
+   "desc": "CARGADOR LENOVO 20V 3.25A P BALA",
+   "image": "img/prod_1797989697592.webp?v=1797989700204",
+   "createdAt": 1797989700204
   }
  ]
 }

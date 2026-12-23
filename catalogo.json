@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:31:56.428Z",
+ "updatedAt": "2026-12-23T22:32:49.294Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1283,6 +1283,16 @@
    "desc": "PISTONE CBX M621 MOUSE GAMER USB RGB 7B 3200DPI CYBERTEL",
    "image": "img/prod_1798065113857.webp?v=1798065115766",
    "createdAt": 1798065115766
+  },
+  {
+   "id": "prod_1798065166745",
+   "sku": "EWRVGFDREGBFD",
+   "brand": "CYBERTEL",
+   "name": "MOUSE GAMER CYBERTEL COMMANDER CBX M602",
+   "category": "Mouse",
+   "desc": "MOUSE GAMER CYBERTEL COMMANDER CBX M602 USB RGB 7B 7200 DPI",
+   "image": "img/prod_1798065166745.webp?v=1798065168672",
+   "createdAt": 1798065168672
   }
  ]
 }

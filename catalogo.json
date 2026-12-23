@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:23:43.493Z",
+ "updatedAt": "2026-12-23T22:23:52.722Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1189,7 +1189,7 @@
    "sku": "WEDCVWEFSDWEF",
    "brand": "LOGITECH",
    "name": "MOUSE LOGITECH M90 DARK MIDNIGHT USB BLACK (NEGRO)",
-   "category": "Teclados de PC",
+   "category": "Mouse",
    "desc": "MOUSE LOGITECH M90 DARK MIDNIGHT USB BLACK (NEGRO)",
    "image": "img/prod_1798064525713.webp?v=1798064527672",
    "createdAt": 1798064527673

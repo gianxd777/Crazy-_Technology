@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T01:54:08.346Z",
+ "updatedAt": "2026-12-23T01:54:48.121Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1079,7 +1079,7 @@
    "sku": "FWEFWEEWF",
    "brand": "MICRONICS",
    "name": "MONITOR MICRONICS 27PULGADAS PLANO Fenix",
-   "category": "Teclados de PC",
+   "category": "Monitores",
    "desc": "MONITOR MICRONICS 27PULGADAS PLANO Fenix - MICMF27FF-144H",
    "image": "img/prod_1797990845801.webp?v=1797990847742",
    "createdAt": 1797990847742

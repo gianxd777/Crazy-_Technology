@@ -140,7 +140,7 @@
       const active = productsCache.filter(p => p.status === "activo").length;
       const out = productsCache.filter(p => p.status === "agotado" || Number(p.stock) <= 0).length;
       const low = productsCache.filter(p => p.status === "activo" && Number(p.stock) > 0 && Number(p.stock) <= 3).length;
-      const offers = productsCache.filter(p => p.offerPrice && Number(p.offerPrice) > 0 && Number(p.offerPrice) < Number(p.price)).length;
+      const offers = productsCache.filter(p => offerActive(p)).length;
 
       let totalCost = 0;
       let totalSaleValue = 0;
@@ -148,9 +148,7 @@
       productsCache.forEach(p => {
         const qty = Number(p.stock) || 0;
         const cost = Number(p.costPrice) || 0;
-        const effSale = (p.offerPrice && Number(p.offerPrice) > 0 && Number(p.offerPrice) < Number(p.price))
-          ? Number(p.offerPrice)
-          : (Number(p.price) || 0);
+        const effSale = priceOf(p);
         totalCost += cost * qty;
         totalSaleValue += effSale * qty;
       });
@@ -198,7 +196,7 @@
       tbody.innerHTML = filtered.map(p => {
         const isLow = Number(p.stock) > 0 && Number(p.stock) <= 3;
         const cost = Number(p.costPrice) || 0;
-        const hasOffer = p.offerPrice && Number(p.offerPrice) > 0 && Number(p.offerPrice) < Number(p.price);
+        const hasOffer = offerActive(p);
         const activePrice = hasOffer ? Number(p.offerPrice) : Number(p.price);
         const unitProfit = activePrice - cost;
         const marginPct = activePrice > 0 ? ((unitProfit / activePrice) * 100).toFixed(1) : "0.0";
@@ -355,6 +353,7 @@
       const price = parseFloat(document.getElementById("prod-price").value) || 0;
       const offerPrice = offerRaw ? parseFloat(offerRaw) : null;
       const costPrice = parseFloat(document.getElementById("prod-cost-price").value) || 0;
+      const offerEnds = offerPrice ? (document.getElementById("prod-offer-ends").value || null) : null;
       let image = document.getElementById("prod-image-data").value || "";
 
       const submitBtn = document.querySelector("#admin-product-form button[type=submit]");
@@ -393,7 +392,7 @@
           const stock = (stockChanged || !prev) ? stockVal : Number(prev.stock) || 0;
           let status = (statusChanged || !prev) ? statusVal : prev.status;
           if (stock === 0 && status === "activo") status = "agotado";
-          st.items[id] = { price, offerPrice, stock, status };
+          st.items[id] = { price, offerPrice, offerEnds, stock, status };
           st.updatedAt = new Date().toISOString();
         }, { createWith: CTGH.emptyStock, message: `Precio/stock ${sku}` });
 
@@ -424,6 +423,7 @@
       document.getElementById("prod-cost-price").value = p.costPrice || 0;
       document.getElementById("prod-price").value = p.price;
       document.getElementById("prod-offer-price").value = p.offerPrice || "";
+      document.getElementById("prod-offer-ends").value = p.offerEnds || "";
       document.getElementById("prod-stock").value = p.stock;
       document.getElementById("prod-desc").value = p.desc || "";
       document.getElementById("prod-image-data").value = "";   // vacío = se conserva la foto actual
@@ -510,9 +510,7 @@
       const id = document.getElementById("sale-product-select").value;
       const prod = productsCache.find(p => p.id === id);
       if (!prod) return;
-      const effPrice = (prod.offerPrice && Number(prod.offerPrice) > 0 && Number(prod.offerPrice) < Number(prod.price))
-        ? Number(prod.offerPrice)
-        : Number(prod.price);
+      const effPrice = priceOf(prod);
       document.getElementById("sale-unit-price").value = effPrice.toFixed(2);
     }
 
@@ -526,7 +524,7 @@
       const qty = parseInt(document.getElementById("sale-qty").value, 10) || 1;
       const saleUnit = parseFloat(document.getElementById("sale-unit-price").value) || 0;
       const deduct = document.getElementById("sale-deduct-stock").checked;
-      const listPrice = (prod.offerPrice && Number(prod.offerPrice) > 0 && Number(prod.offerPrice) < Number(prod.price)) ? Number(prod.offerPrice) : Number(prod.price);
+      const listPrice = priceOf(prod);
       const selectedDate = document.getElementById("daily-report-date").value || CTGH.localDate();
 
       try {
@@ -792,7 +790,7 @@
 
       await CTGH.updateJson(repo, "stock.json", (st) => {
         st.items = replace ? {} : (st.items || {});
-        prepared.forEach(it => { st.items[it.id] = { price: it.price, offerPrice: it.offerPrice, stock: it.stock, status: it.status }; });
+        prepared.forEach(it => { st.items[it.id] = { price: it.price, offerPrice: it.offerPrice, offerEnds: it.offerEnds || null, stock: it.stock, status: it.status }; });
         st.updatedAt = new Date().toISOString();
       }, { createWith: CTGH.emptyStock, message: replace ? "Restaura stock" : "Importa stock" });
 
@@ -820,6 +818,7 @@
             costPrice: Number(item.costPrice) || 0,
             price: Number(item.price) || 0,
             offerPrice: item.offerPrice ? Number(item.offerPrice) : null,
+            offerEnds: item.offerEnds || null,
             stock: Number(item.stock) || 0,
             status: item.status || "activo",
             image: item.image || "",
@@ -858,7 +857,7 @@
       const headers = ["SKU", "Marca", "Nombre", "Categoria", "Costo_Compra_Soles", "Precio_Venta_Soles", "Precio_Oferta_Soles", "Ganancia_Unit_Soles", "Stock", "Estado"];
       const rows = productsCache.map(p => {
         const cost = Number(p.costPrice) || 0;
-        const eff = (p.offerPrice && Number(p.offerPrice) > 0) ? Number(p.offerPrice) : Number(p.price);
+        const eff = priceOf(p);
         return [
           `"${p.sku}"`,
           `"${p.brand}"`,

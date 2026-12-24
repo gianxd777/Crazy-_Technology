@@ -41,6 +41,9 @@
 
   
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="img/logo/favicon-48.png" />
+  <link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png" />
 </head>
 <body class="min-h-screen flex flex-col selection:bg-ct-lime selection:text-black">
   <!-- =====================================================================
@@ -449,6 +452,8 @@
           <div>
             <label class="block text-zinc-400 mb-1">Precio Oferta (S/ Opcional)</label>
             <input type="number" id="prod-offer-price" oninput="updateLiveProfitPreview()" step="0.01" min="0" placeholder="Opcional" class="w-full bg-ct-card border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-white font-mono outline-none" />
+            <label class="block text-zinc-400 mt-2 mb-1">Oferta válida hasta (opcional)</label>
+            <input type="date" id="prod-offer-ends" class="w-full bg-ct-card border border-ct-border focus:border-ct-lime rounded-xl px-3 py-2 text-white outline-none" />
           </div>
           <div class="sm:col-span-3 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-ct-border text-[11px]">
             <span class="text-zinc-400">Cálculo privado en tiempo real:</span>

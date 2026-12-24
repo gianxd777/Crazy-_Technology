@@ -20,6 +20,9 @@
     }
   </script>
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="img/logo/favicon-48.png" />
+  <link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png" />
 </head>
 <body class="min-h-screen flex flex-col selection:bg-ct-lime selection:text-black">
 
@@ -165,7 +168,7 @@
     let refreshTimer = null;
 
     const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    const effPrice = (p) => (p.offerPrice && +p.offerPrice > 0 && +p.offerPrice < +p.price) ? +p.offerPrice : +p.price;
+    const effPrice = (p) => (+p.offerPrice > 0 && +p.offerPrice < +p.price && (!p.offerEnds || Date.now() <= new Date(p.offerEnds + "T23:59:59-05:00").getTime())) ? +p.offerPrice : +p.price;
     const byId = (id) => products.find((p) => p.id === id);
 
     function toast(msg, type) {

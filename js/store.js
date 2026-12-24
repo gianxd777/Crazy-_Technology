@@ -191,7 +191,7 @@
       // Caso B: Producto real cargado por el propietario en el Panel Administrativo
       const isOutOfStock = item.status === "agotado" || Number(item.stock) <= 0;
       const isLowStock = !isOutOfStock && Number(item.stock) <= 3;
-      const hasOffer = item.offerPrice && Number(item.offerPrice) > 0 && Number(item.offerPrice) < Number(item.price);
+      const hasOffer = offerActive(item);
       const effectivePrice = hasOffer ? Number(item.offerPrice) : Number(item.price);
 
       return `
@@ -268,7 +268,7 @@
       homeGrid.innerHTML = displayMain.map(createProductCardHTML).join("");
 
       // Sección de ofertas
-      const offerProducts = publicList.filter(p => p.offerPrice && Number(p.offerPrice) > 0 && Number(p.offerPrice) < Number(p.price));
+      const offerProducts = publicList.filter(p => offerActive(p));
       if (offerProducts.length > 0) {
         offersGrid.innerHTML = offerProducts.slice(0, 4).map(createProductCardHTML).join("");
       } else {
@@ -286,7 +286,7 @@
       if (!item) return;
 
       const isOutOfStock = item.status === "agotado" || Number(item.stock) <= 0;
-      const hasOffer = item.offerPrice && Number(item.offerPrice) > 0 && Number(item.offerPrice) < Number(item.price);
+      const hasOffer = offerActive(item);
       const effectivePrice = hasOffer ? Number(item.offerPrice) : Number(item.price);
       const waInquiry = encodeURIComponent(`Hola Crazy Technology, consulto disponibilidad del producto:\n• SKU: ${item.sku}\n• Producto: ${item.name}\n• Precio web: S/ ${effectivePrice.toFixed(2)}`);
 
@@ -359,7 +359,7 @@
       }
 
       resultsBox.innerHTML = matches.slice(0, 6).map(item => {
-        const price = (item.offerPrice && Number(item.offerPrice) > 0) ? Number(item.offerPrice) : Number(item.price);
+        const price = priceOf(item);
         return `
           <button onclick="openProductDetail('${item.id}'); document.getElementById('live-search-dropdown').classList.add('hidden');" class="w-full p-2.5 flex items-center gap-3 hover:bg-ct-black text-left transition">
             <div class="w-11 h-11 rounded-lg bg-ct-black border border-ct-border flex items-center justify-center shrink-0 overflow-hidden">
@@ -426,7 +426,7 @@
       const sort = document.getElementById("filter-sort").value;
 
       let filtered = publicItems.filter(p => {
-        const effPrice = (p.offerPrice && Number(p.offerPrice) > 0) ? Number(p.offerPrice) : Number(p.price);
+        const effPrice = priceOf(p);
         if (search && !(p.name.toLowerCase().includes(search) || p.brand.toLowerCase().includes(search) || p.sku.toLowerCase().includes(search))) return false;
         if (cat !== "Todas" && p.category !== cat) return false;
         if (brand !== "Todas" && p.brand !== brand) return false;
@@ -434,14 +434,14 @@
         if (!isNaN(maxP) && effPrice > maxP) return false;
         if (avail === "in_stock" && (p.status === "agotado" || Number(p.stock) <= 0)) return false;
         if (avail === "low_stock" && (Number(p.stock) <= 0 || Number(p.stock) > 3)) return false;
-        if (avail === "offer" && !(p.offerPrice && Number(p.offerPrice) > 0 && Number(p.offerPrice) < Number(p.price))) return false;
+        if (avail === "offer" && !(offerActive(p))) return false;
         return true;
       });
 
       if (sort === "price_asc") {
-        filtered.sort((a, b) => ((a.offerPrice || a.price) - (b.offerPrice || b.price)));
+        filtered.sort((a, b) => (priceOf(a) - priceOf(b)));
       } else if (sort === "price_desc") {
-        filtered.sort((a, b) => ((b.offerPrice || b.price) - (a.offerPrice || a.price)));
+        filtered.sort((a, b) => (priceOf(b) - priceOf(a)));
       } else {
         filtered.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       }
@@ -586,7 +586,7 @@
       container.innerHTML = cart.map(cItem => {
         const prod = productsCache.find(p => p.id === cItem.id);
         if (!prod) return "";
-        const unitPrice = (prod.offerPrice && Number(prod.offerPrice) > 0) ? Number(prod.offerPrice) : Number(prod.price);
+        const unitPrice = priceOf(prod);
         const itemSub = unitPrice * cItem.qty;
         subtotal += itemSub;
 
@@ -620,46 +620,6 @@
 
       subEl.textContent = `S/ ${subtotal.toFixed(2)}`;
       totEl.textContent = `S/ ${subtotal.toFixed(2)}`;
-    }
-
-
-    function checkoutWhatsApp() {
-      validateCartAgainstInventory();
-      if (cart.length === 0) {
-        showToast("Agrega al menos un producto disponible antes de finalizar.", "error");
-        return;
-      }
-
-      const payment = document.getElementById("cart-payment-method").value;
-      const delivery = document.getElementById("cart-delivery-method").value;
-      const orderCode = `CT-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-
-      let total = 0;
-      let lines = [
-        `*PEDIDO WEB — CRAZY TECHNOLOGY*`,
-        `Código Ref: ${orderCode}`,
-        `--------------------------------`,
-      ];
-
-      cart.forEach((cItem, idx) => {
-        const prod = productsCache.find(p => p.id === cItem.id);
-        if (!prod) return;
-        const unitPrice = (prod.offerPrice && Number(prod.offerPrice) > 0) ? Number(prod.offerPrice) : Number(prod.price);
-        const sub = unitPrice * cItem.qty;
-        total += sub;
-
-        lines.push(`${idx + 1}. *${prod.name}* (SKU: ${prod.sku})`);
-        lines.push(`   Cantidad: ${cItem.qty} x S/ ${unitPrice.toFixed(2)} = *S/ ${sub.toFixed(2)}*`);
-      });
-
-      lines.push(`--------------------------------`);
-      lines.push(`*TOTAL ESTIMADO: S/ ${total.toFixed(2)}*`);
-      lines.push(`Método de pago: ${payment}`);
-      lines.push(`Modalidad: ${delivery}`);
-      lines.push(`\n_Nota: Solicito confirmación de disponibilidad y coordinación de pago._`);
-
-      const encodedMsg = encodeURIComponent(lines.join("\n"));
-      window.open(`https://wa.me/51933088912?text=${encodedMsg}`, "_blank", "noopener");
     }
 
 

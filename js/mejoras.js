@@ -383,7 +383,7 @@ applyCatalogFilters = function (fromRoute) {
   const sort = $id("filter-sort").value;
   const groupCats = _activeGroup ? (CATALOG_GROUPS.find((g) => g.group === _activeGroup) || { categories: [] }).categories : null;
 
-  const effective = (p) => (p.offerPrice && Number(p.offerPrice) > 0) ? Number(p.offerPrice) : Number(p.price);
+  const effective = (p) => priceOf(p);
   const filtered = publicItems.filter((p) => {
     const price = effective(p);
     if (search && !(p.name.toLowerCase().includes(search) || p.brand.toLowerCase().includes(search) || p.sku.toLowerCase().includes(search))) return false;
@@ -394,7 +394,7 @@ applyCatalogFilters = function (fromRoute) {
     if (!isNaN(maxP) && price > maxP) return false;
     if (avail === "in_stock" && (p.status === "agotado" || Number(p.stock) <= 0)) return false;
     if (avail === "low_stock" && (Number(p.stock) <= 0 || Number(p.stock) > 3)) return false;
-    if (avail === "offer" && !(p.offerPrice && Number(p.offerPrice) > 0 && Number(p.offerPrice) < Number(p.price))) return false;
+    if (avail === "offer" && !(offerActive(p))) return false;
     return true;
   });
 
@@ -558,6 +558,7 @@ function renderAbout() {
 
   renderAbout();
   renderRoute();
+  updateOrderForm();
   await initStore();            // carga catalogo.json y dibuja la tienda
   _urlSync = true;
   renderRoute({ keepScroll: true });

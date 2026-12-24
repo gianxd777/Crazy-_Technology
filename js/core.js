@@ -202,6 +202,16 @@
     ];
 
 
+    // Una oferta vale si el precio es menor al normal y no pasó su fecha límite (hora de Perú)
+    function offerEndTime(p) {
+      return p && p.offerEnds ? new Date(p.offerEnds + "T23:59:59-05:00").getTime() : null;
+    }
+    function offerActive(p) {
+      const offer = Number(p && p.offerPrice), end = offerEndTime(p);
+      return offer > 0 && offer < Number(p.price) && (!end || Date.now() <= end);
+    }
+    function priceOf(p) { return offerActive(p) ? Number(p.offerPrice) : Number(p.price) || 0; }
+
     let productsCache = [];
 
     let dailySalesCache = [];

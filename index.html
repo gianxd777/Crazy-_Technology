@@ -63,6 +63,9 @@
 
   
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="img/logo/favicon-48.png" />
+  <link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png" />
 </head>
 <body class="store-page min-h-screen flex flex-col selection:bg-ct-lime selection:text-black">
 
@@ -79,12 +82,7 @@
         </button>
 
         <a href="#inicio" onclick="navigateTo('inicio'); return false;" title="Crazy Technology" class="flex items-center gap-2.5 group select-none">
-          <!-- Logo SVG personalizado con ortografía corregida: CRAZY TECHNOLOGY -->
-          <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-br from-ct-lime to-ct-limeDark flex items-center justify-center text-black font-black text-xl shadow-md shadow-ct-lime/20 group-hover:scale-105 transition">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
+          <img src="img/logo/logo.png" alt="Logo Crazy Technology" class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl bg-black object-contain group-hover:scale-105 transition" />
           <div class="leading-tight">
             <span class="block text-[13px] leading-[1.05] sm:text-lg sm:leading-tight font-extrabold tracking-tight text-white">CRAZY <span class="text-ct-lime">TECHNOLOGY</span></span>
             <span class="hidden sm:block text-[10px] uppercase tracking-widest text-zinc-400">Hardware & Periféricos</span>
@@ -101,9 +99,9 @@
             oninput="handleLiveSearch(this.value)"
             onkeydown="if(event.key==='Enter'){event.preventDefault();executeSearchPage();}"
             placeholder="Buscar productos, marcas, componentes o SKU..."
-            class="w-full bg-ct-card border border-ct-border focus:border-ct-lime rounded-xl py-2 pl-3.5 pr-10 text-sm text-white placeholder-zinc-500 outline-none"
+            class="ct-search w-full bg-ct-card rounded-xl py-2.5 pl-3.5 pr-12 text-sm text-white placeholder-zinc-500 outline-none"
           />
-          <button onclick="executeSearchPage()" aria-label="Buscar" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-ct-lime p-1">
+          <button onclick="executeSearchPage()" aria-label="Buscar" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-ct-lime hover:bg-ct-limeBright text-black">
             <i class="fa-solid fa-magnifying-glass text-xs"></i>
           </button>
         </div>
@@ -137,9 +135,9 @@
           type="text"
           oninput="handleLiveSearch(this.value, true)"
           placeholder="Buscar por nombre, marca o SKU..."
-          class="w-full bg-ct-card border border-ct-border focus:border-ct-lime rounded-xl py-2 pl-3.5 pr-10 text-sm text-white placeholder-zinc-500 outline-none"
+          class="ct-search w-full bg-ct-card rounded-xl py-2.5 pl-3.5 pr-12 text-sm text-white placeholder-zinc-500 outline-none"
         />
-        <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs"></i>
+        <span class="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-ct-lime text-black flex items-center justify-center pointer-events-none"><i class="fa-solid fa-magnifying-glass text-xs"></i></span>
       </div>
       <div id="mobile-search-dropdown" class="hidden mt-1.5 bg-ct-card border border-ct-border rounded-xl shadow-xl overflow-hidden">
         <div id="mobile-search-results" class="max-h-60 overflow-y-auto divide-y divide-ct-border"></div>
@@ -211,7 +209,7 @@
     <div onclick="toggleMobileMenu()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
     <div class="relative w-80 max-w-[85vw] h-full bg-ct-dark border-r border-ct-border flex flex-col overflow-y-auto p-4">
       <div class="flex items-center justify-between pb-4 border-b border-ct-border">
-        <span class="font-extrabold text-white">CRAZY <span class="text-ct-lime">TECHNOLOGY</span></span>
+        <span class="flex items-center gap-2 font-extrabold text-white"><img src="img/logo/logo.png" alt="" class="w-9 h-9 rounded-lg bg-black" /><span>CRAZY <span class="text-ct-lime">TECHNOLOGY</span></span></span>
         <button onclick="toggleMobileMenu()" class="p-2 rounded-lg bg-ct-card text-zinc-400 hover:text-white">
           <i class="fa-solid fa-xmark"></i>
         </button>
@@ -304,20 +302,22 @@
         <div id="home-products-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"></div>
       </div>
 
-      <!-- Sección de Ofertas -->
+      <!-- Ofertas por tiempo limitado -->
       <div class="bg-ct-dark border-y border-ct-border py-12">
         <div class="max-w-7xl mx-auto px-4">
-          <div class="flex items-center justify-between mb-6">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-ct-lime">Promociones activas</span>
-              <h2 class="text-2xl font-bold text-white mt-1">Sección de Ofertas</h2>
-            </div>
-            <button onclick="navigateTo('ofertas')" class="text-xs sm:text-sm text-ct-lime hover:underline font-medium">
-              Ver todas las ofertas →
-            </button>
+          <div class="text-center mb-7">
+            <span class="text-xs font-bold uppercase tracking-wider text-ct-lime">Promociones activas</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Ofertas por Tiempo Limitado</h2>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Aprovecha estas ofertas antes de que terminen</p>
           </div>
-          <div id="home-offers-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+          <div id="home-offers-grid" class="space-y-4"></div>
         </div>
+      </div>
+
+      <!-- Carrusel de marcas -->
+      <div id="brands-section" class="hidden py-10">
+        <h2 class="text-center text-xl sm:text-2xl font-bold text-white mb-5">Marcas que tenemos</h2>
+        <div class="brand-marquee"><div id="brands-track" class="brand-track"></div></div>
       </div>
 
       <!-- Ventajas de comprar en Crazy Technology y Acceso a Servicio Técnico -->
@@ -339,7 +339,7 @@
             <div class="p-5 rounded-2xl bg-ct-card border border-ct-border space-y-2">
               <i class="fa-solid fa-wallet text-ct-lime text-xl"></i>
               <h3 class="font-bold text-white text-sm">Múltiples Pagos</h3>
-              <p class="text-zinc-400 leading-relaxed">Aceptamos Yape, Efectivo, Visa y Mastercard según coordinación del pedido.</p>
+              <p class="text-zinc-400 leading-relaxed">Aceptamos Yape, transferencia, Visa, Mastercard y efectivo según coordinación del pedido.</p>
             </div>
             <div class="p-5 rounded-2xl bg-ct-card border border-ct-border space-y-2">
               <i class="fa-solid fa-tools text-ct-lime text-xl"></i>
@@ -349,9 +349,9 @@
           </div>
         </div>
 
-        <div class="p-6 sm:p-8 rounded-2xl bg-ct-card border border-ct-lime/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="support-blink p-6 sm:p-8 rounded-2xl bg-ct-card border-2 border-ct-lime flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div class="space-y-1.5">
-            <span class="text-xs font-bold uppercase tracking-wider text-ct-lime">Soporte especializado</span>
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ct-lime"><span class="support-dot"></span>Soporte especializado</span>
             <h3 class="text-xl font-bold text-white">¿Tu laptop o PC necesita mantenimiento o diagnóstico?</h3>
             <p class="text-xs sm:text-sm text-zinc-400">Conoce nuestros 7 servicios técnicos y solicita cotización directa por WhatsApp.</p>
           </div>
@@ -479,9 +479,9 @@
       </div>
 
       <div class="grid lg:grid-cols-12 gap-6 items-start">
-        <div id="cart-items-container" class="lg:col-span-8 space-y-3"></div>
+        <div id="cart-items-container" class="lg:col-span-7 space-y-3"></div>
 
-        <div class="lg:col-span-4 bg-ct-card border border-ct-border rounded-2xl p-6 space-y-4">
+        <form id="order-form" novalidate onsubmit="event.preventDefault(); checkoutWhatsApp();" class="lg:col-span-5 bg-ct-card border border-ct-border rounded-2xl p-4 sm:p-6 space-y-5">
           <h2 class="font-bold text-white text-base border-b border-ct-border pb-3">Resumen del Pedido</h2>
 
           <div class="space-y-2 text-xs">
@@ -495,38 +495,53 @@
             </div>
           </div>
 
-          <div class="space-y-3 text-xs pt-2">
-            <div>
-              <label class="block text-zinc-400 mb-1">Método de pago preferido</label>
-              <select id="cart-payment-method" class="w-full bg-ct-black border border-ct-border rounded-xl px-3 py-2 text-white outline-none">
-                <option value="Yape">Yape</option>
-                <option value="Efectivo">Efectivo</option>
-                <option value="Visa">Visa</option>
-                <option value="Mastercard">Mastercard</option>
-              </select>
+          <fieldset class="space-y-2 text-xs">
+            <legend class="order-legend">1. Entrega</legend>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="order-option"><input type="radio" name="delivery" value="envio" checked onchange="updateOrderForm()" /><i class="fa-solid fa-truck-fast"></i><span><b>Envío a domicilio</b><small>Costo a coordinar</small></span></label>
+              <label class="order-option"><input type="radio" name="delivery" value="tienda"  onchange="updateOrderForm()" /><i class="fa-solid fa-store"></i><span><b>Recojo en tienda</b><small>Sin costo de envío</small></span></label>
             </div>
-            <div>
-              <label class="block text-zinc-400 mb-1">Modalidad de entrega</label>
-              <select id="cart-delivery-method" class="w-full bg-ct-black border border-ct-border rounded-xl px-3 py-2 text-white outline-none">
-                <option value="Coordinar envío / delivery">Coordinar envío / delivery</option>
-                <option value="Recojo coordinado">Recojo coordinado</option>
-              </select>
-            </div>
-          </div>
+          </fieldset>
 
-          <button onclick="checkoutWhatsApp()" class="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:brightness-105 text-black font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2">
-            <i class="fa-brands fa-whatsapp text-lg"></i>
-            <span>Finalizar compra por WhatsApp</span>
+          <fieldset class="space-y-3 text-xs">
+            <legend class="order-legend">2. Tus datos</legend>
+            <div class=""><label for="order-name" class="block text-zinc-400 mb-1">Nombre completo</label><input id="order-name" class="order-input" type='text' autocomplete='name' placeholder='Nombres y apellidos' /></div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class=""><label for="order-dni" class="block text-zinc-400 mb-1">DNI</label><input id="order-dni" class="order-input" type='text' inputmode='numeric' maxlength='8' placeholder='8 dígitos' /></div>
+              <div class=""><label for="order-phone" class="block text-zinc-400 mb-1">Teléfono</label><input id="order-phone" class="order-input" type='tel' inputmode='numeric' maxlength='9' autocomplete='tel-national' placeholder='9XXXXXXXX' /></div>
+            </div>
+            <div id="order-address-fields" class="space-y-3">
+              <div class=""><label for="order-address" class="block text-zinc-400 mb-1">Dirección de envío</label><input id="order-address" class="order-input" type='text' autocomplete='street-address' placeholder='Calle, número, urbanización' /></div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class=""><label for="order-city" class="block text-zinc-400 mb-1">Distrito / ciudad</label><input id="order-city" class="order-input" type='text' placeholder='Ej. El Tambo' /></div>
+                <div class=""><label for="order-reference" class="block text-zinc-400 mb-1">Referencia (opcional)</label><input id="order-reference" class="order-input" type='text' placeholder='Frente a...' /></div>
+              </div>
+            </div>
+            <div id="order-store-field" class="hidden"><label for="order-store" class="block text-zinc-400 mb-1">Tienda donde recoges</label><select id="order-store" class="order-input"></select></div>
+          </fieldset>
+
+          <fieldset class="space-y-2 text-xs">
+            <legend class="order-legend">3. Método de pago</legend>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="order-option"><input type="radio" name="payment" value="Yape" checked onchange="updateOrderForm()" /><i class="fa-solid fa-mobile-screen"></i><span><b>Yape</b><small>Te damos el número</small></span></label>
+              <label class="order-option"><input type="radio" name="payment" value="Tarjeta"  onchange="updateOrderForm()" /><i class="fa-regular fa-credit-card"></i><span><b>Tarjeta</b><small>Visa / Mastercard</small></span></label>
+              <label class="order-option"><input type="radio" name="payment" value="Transferencia bancaria"  onchange="updateOrderForm()" /><i class="fa-solid fa-building-columns"></i><span><b>Transferencia</b><small>Te damos la cuenta</small></span></label>
+              <div id="pay-cash"><label class="order-option"><input type="radio" name="payment" value="Efectivo"  onchange="updateOrderForm()" /><i class="fa-solid fa-money-bill-wave"></i><span><b>Efectivo</b><small>Al recoger</small></span></label></div>
+            </div>
+          </fieldset>
+
+          <div class="text-xs"><label for="order-notes" class="block text-zinc-400 mb-1">Comentarios (opcional)</label><textarea id="order-notes" rows="2" class="order-input" placeholder="Horario preferido, factura con RUC, etc."></textarea></div>
+
+          <p id="order-error" role="alert" class="hidden text-xs font-semibold text-red-400"></p>
+
+          <button type="submit" class="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:brightness-105 text-black font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-lg"></i><span>Enviar pedido por WhatsApp</span>
           </button>
-
-          <button onclick="seguirComprando()" class="w-full py-3 px-4 rounded-xl bg-ct-black border border-ct-border hover:border-ct-lime text-zinc-200 hover:text-ct-lime font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+          <button type="button" onclick="seguirComprando()" class="w-full py-3 px-4 rounded-xl bg-ct-black border border-ct-border hover:border-ct-lime text-zinc-200 hover:text-ct-lime font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
             <i class="fa-solid fa-arrow-left"></i><span>Seguir comprando</span>
           </button>
-
-          <p class="text-[11px] text-zinc-500 leading-relaxed">
-            Al enviar el mensaje a WhatsApp (933 088 912) se generará el detalle de tu pedido. El envío no confirma automáticamente el pago ni descuenta definitivamente el inventario hasta ser confirmado.
-          </p>
-        </div>
+          <p class="text-[11px] text-zinc-500 leading-relaxed">Tus datos solo se usan para atender el pedido. No pidas ni envíes datos de tu tarjeta por chat. El pedido y el pago se confirman con un asesor.</p>
+        </form>
       </div>
     </section>
 
@@ -611,7 +626,7 @@
         </div>
         <div class="p-5 rounded-2xl bg-ct-card border border-ct-border space-y-1.5">
           <h3 class="font-bold text-white text-sm">5. Métodos de pago</h3>
-          <p class="text-zinc-400 leading-relaxed">Se aceptan Yape, Efectivo, Visa y Mastercard conforme a las indicaciones brindadas durante la confirmación.</p>
+          <p class="text-zinc-400 leading-relaxed">Se aceptan Yape, transferencia bancaria, Visa, Mastercard y efectivo (en tienda) conforme a las indicaciones brindadas durante la confirmación.</p>
         </div>
         <div class="p-5 rounded-2xl bg-ct-card border border-ct-border space-y-1.5">
           <h3 class="font-bold text-white text-sm">6. Garantías</h3>
@@ -731,6 +746,7 @@
           <span class="px-3.5 py-1.5 rounded-lg bg-ct-lime/15 border border-ct-lime/50 text-ct-lime">EFECTIVO</span>
           <span class="px-3.5 py-1.5 rounded-lg bg-blue-500/15 border border-blue-500/40 text-blue-300">VISA</span>
           <span class="px-3.5 py-1.5 rounded-lg bg-orange-500/15 border border-orange-500/40 text-orange-300">MASTERCARD</span>
+          <span class="px-3.5 py-1.5 rounded-lg bg-cyan-500/15 border border-cyan-500/40 text-cyan-300">TRANSFERENCIA</span>
         </div>
       </div>
     </div>
@@ -740,9 +756,7 @@
       <!-- Columna 1: Crazy Technology -->
       <div class="space-y-4">
         <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg bg-ct-lime text-black flex items-center justify-center font-black">
-            <i class="fa-solid fa-bolt"></i>
-          </div>
+          <img src="img/logo/logo.png" alt="" class="w-10 h-10 rounded-lg bg-black" />
           <span class="text-base font-extrabold text-white">CRAZY <span class="text-ct-lime">TECHNOLOGY</span></span>
         </div>
         <p class="text-zinc-400 leading-relaxed">
@@ -879,6 +893,7 @@
   <script src="js/core.js"></script>
   <script src="js/store.js"></script>
   <script src="js/ilustraciones.js"></script>
+  <script src="js/extras.js"></script>
   <script src="js/mejoras.js"></script>
 </body>
 </html>

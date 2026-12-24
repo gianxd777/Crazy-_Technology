@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-24T01:14:41.111Z",
+ "updatedAt": "2026-12-24T01:15:24.259Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1363,6 +1363,16 @@
    "desc": "MOUSE GAMING ANTRYX M760 WHITE DPI 12800 (AGM-M760WE)",
    "image": "img/prod_1798074878506.webp?v=1798074880481",
    "createdAt": 1798074880481
+  },
+  {
+   "id": "prod_1798074921472",
+   "sku": "HBEREHDFGHBF",
+   "brand": "ANTRYX",
+   "name": "MOUSE GAMING ANTRYX M760 PINK DPI 12800",
+   "category": "Mouse",
+   "desc": "MOUSE GAMING ANTRYX M760 PINK DPI 12800 (AGM-M760PK)",
+   "image": "img/prod_1798074921472.webp?v=1798074923603",
+   "createdAt": 1798074923603
   }
  ]
 }

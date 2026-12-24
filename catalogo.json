@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-24T01:19:20.190Z",
+ "updatedAt": "2026-12-24T01:21:04.322Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1421,7 +1421,7 @@
    "name": "ANONIMUS MIC GM859 MOUSE GAMER USB RGB 7B 7200DPI MICRONICS",
    "category": "Mouse",
    "desc": "ANONIMUS MIC GM859 MOUSE GAMER USB RGB 7B 7200DPI MICRONICS",
-   "image": "img/prod_1798075105130.webp?v=1798075131852",
+   "image": "img/prod_1798075105130.webp?v=1798075263911",
    "createdAt": 1798075105130
   }
  ]

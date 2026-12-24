@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-24T01:18:52.264Z",
+ "updatedAt": "2026-12-24T01:18:59.558Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1379,7 +1379,7 @@
    "sku": "EGRBGVBDF",
    "brand": "ANTRYX",
    "name": "MOUSE GAMING ANTRYX M760 BLACK DPI 12800",
-   "category": "Teclados de PC",
+   "category": "Mouse",
    "desc": "MOUSE GAMING ANTRYX M760 BLACK DPI 12800 (AGM-M760BK)",
    "image": "img/prod_1798074953688.webp?v=1798074955253",
    "createdAt": 1798074955253

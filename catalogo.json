@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-24T01:12:22.316Z",
+ "updatedAt": "2026-12-24T01:13:19.406Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1333,6 +1333,16 @@
    "desc": "INFERNO MIC M816 MOUSE GAMER USB RGB RUNNING 7B 12800DPI MICRONICS",
    "image": "img/prod_1798074740040.webp?v=1798074741838",
    "createdAt": 1798074741838
+  },
+  {
+   "id": "prod_1798074796609",
+   "sku": "RTBEGRRETG",
+   "brand": "VIFROZT",
+   "name": "MOUSE VIFROZT VALKYR DPI 12800, BLACK C/SOFWARE",
+   "category": "Teclados de PC",
+   "desc": "MOUSE VIFROZT VALKYR DPI 12800, BLACK C/SOFWARE",
+   "image": "img/prod_1798074796609.webp?v=1798074798788",
+   "createdAt": 1798074798788
   }
  ]
 }

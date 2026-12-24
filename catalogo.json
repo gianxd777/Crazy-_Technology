@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-24T01:13:19.406Z",
+ "updatedAt": "2026-12-24T01:13:59.920Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1343,6 +1343,16 @@
    "desc": "MOUSE VIFROZT VALKYR DPI 12800, BLACK C/SOFWARE",
    "image": "img/prod_1798074796609.webp?v=1798074798788",
    "createdAt": 1798074798788
+  },
+  {
+   "id": "prod_1798074837329",
+   "sku": "HTHRTHRT",
+   "brand": "HAVIT",
+   "name": "MOUSE GAMER USB HAVIT MS1033 BLANCO PROGRAMABLE 8000 DPI RGB",
+   "category": "Mouse",
+   "desc": "MOUSE GAMER USB HAVIT MS1033 BLANCO PROGRAMABLE 8000 DPI RGB",
+   "image": "img/prod_1798074837329.webp?v=1798074839302",
+   "createdAt": 1798074839303
   }
  ]
 }

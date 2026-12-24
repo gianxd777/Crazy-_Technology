@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-24T01:18:59.558Z",
+ "updatedAt": "2026-12-24T01:19:09.850Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1339,7 +1339,7 @@
    "sku": "RTBEGRRETG",
    "brand": "VIFROZT",
    "name": "MOUSE VIFROZT VALKYR DPI 12800, BLACK C/SOFWARE",
-   "category": "Teclados de PC",
+   "category": "Mouse",
    "desc": "MOUSE VIFROZT VALKYR DPI 12800, BLACK C/SOFWARE",
    "image": "img/prod_1798074796609.webp?v=1798074798788",
    "createdAt": 1798074798788

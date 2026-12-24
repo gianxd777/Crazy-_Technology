@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-23T22:34:53.390Z",
+ "updatedAt": "2026-12-24T01:11:47.785Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1313,6 +1313,16 @@
    "desc": "MOUSE GAMER USB HALION MIRAGE M603 7200DPI 7B RGB NEGRO",
    "image": "img/prod_1798065259241.webp?v=1798065260894",
    "createdAt": 1798065260894
+  },
+  {
+   "id": "prod_1798074705032",
+   "sku": "EDFBRTFGJGHDT",
+   "brand": "MICRONICS",
+   "name": "X-BYTE MIC GM889 MOUSE GAMER USB RGB 7B 12800DPI MICRONICS",
+   "category": "Mouse",
+   "desc": "X-BYTE MIC GM889 MOUSE GAMER USB RGB 7B 12800DPI MICRONICS",
+   "image": "img/prod_1798074705032.webp?v=1798074707171",
+   "createdAt": 1798074707171
   }
  ]
 }

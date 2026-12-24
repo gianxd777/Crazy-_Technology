@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-24T01:17:13.811Z",
+ "updatedAt": "2026-12-24T01:17:52.941Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1403,6 +1403,16 @@
    "desc": "MOUSE GAMER USB HAVIT MS967 BLANCO RGB 20000DPI",
    "image": "img/prod_1798075031768.webp?v=1798075033429",
    "createdAt": 1798075033429
+  },
+  {
+   "id": "prod_1798075070023",
+   "sku": "ERVBDFHGV",
+   "brand": "MICRONICS",
+   "name": "SPECTRE MIC GM812 MOUSE GAMER USB RGB 7B 12800DPI MICRONICS",
+   "category": "Mouse",
+   "desc": "SPECTRE MIC GM812 MOUSE GAMER USB RGB 7B 12800DPI MICRONICS",
+   "image": "img/prod_1798075070023.webp?v=1798075072262",
+   "createdAt": 1798075072262
   }
  ]
 }

@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-24T01:11:47.785Z",
+ "updatedAt": "2026-12-24T01:12:22.316Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1323,6 +1323,16 @@
    "desc": "X-BYTE MIC GM889 MOUSE GAMER USB RGB 7B 12800DPI MICRONICS",
    "image": "img/prod_1798074705032.webp?v=1798074707171",
    "createdAt": 1798074707171
+  },
+  {
+   "id": "prod_1798074740040",
+   "sku": "ERGBRETGRET",
+   "brand": "MICRONICS",
+   "name": "INFERNO MIC M816 MOUSE GAMER USB RGB RUNNING 7B 12800DPI MICRONICS",
+   "category": "Teclados de PC",
+   "desc": "INFERNO MIC M816 MOUSE GAMER USB RGB RUNNING 7B 12800DPI MICRONICS",
+   "image": "img/prod_1798074740040.webp?v=1798074741838",
+   "createdAt": 1798074741838
   }
  ]
 }

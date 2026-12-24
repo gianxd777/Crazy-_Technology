@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-24T01:18:25.697Z",
+ "updatedAt": "2026-12-24T01:18:41.848Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1359,7 +1359,7 @@
    "sku": "WERWFWEGFSE",
    "brand": "ANTRYX",
    "name": "MOUSE GAMING ANTRYX M760 WHITE DPI 12800",
-   "category": "Teclados de PC",
+   "category": "Mouse",
    "desc": "MOUSE GAMING ANTRYX M760 WHITE DPI 12800 (AGM-M760WE)",
    "image": "img/prod_1798074878506.webp?v=1798074880481",
    "createdAt": 1798074880481

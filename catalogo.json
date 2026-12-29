@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-29T02:51:50.404Z",
+ "updatedAt": "2026-12-29T03:08:38.678Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -321,8 +321,8 @@
    "name": "AURICULAR GAMER USB RAINBOW",
    "category": "Audífonos y parlantes",
    "desc": "WINNER EKH G1001U AURICULAR GAMER USB RAINBOW C/MICRO ENKORE",
-   "createdAt": 1797460037890,
-   "image": "img/prod_1797460037889.webp"
+   "image": "img/prod_1797460037889.webp",
+   "createdAt": 1797460037890
   },
   {
    "id": "prod_1797460094778",

@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-29T23:15:01.288Z",
+ "updatedAt": "2026-12-29T23:17:14.151Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1513,6 +1513,16 @@
    "desc": "Chip M1 Pro de Apple \n(8 Núcleos) GPU de 14 núcleos\nRAM\n16 GB \nALMACENAMIENTO\n512 GB SSD NVMe\nPantalla 14\" Pantalla Liquid XDR\nIntegrada\nIdeal para estudiar, trabajar y crear\nMagic Keyboard\n(retroiluminado)\nPuerto USB‑C, HDMI, Ranura para\ntarjetas SDXC\nWi-Fi \nBluetooth\nMacOS",
    "image": "img/prod_1798586098402.webp?v=1798586100605",
    "createdAt": 1798586100605
+  },
+  {
+   "id": "prod_1798586231298",
+   "sku": "WEFWEFWEFTJHNTYH",
+   "brand": "APPLE",
+   "name": "MACBOOK NEO A3404 _  16 GB | 256 GB | COLOR SILVER",
+   "category": "Laptops",
+   "desc": "Chip A18 Pro de Apple\nCPU de 6 núcleos (2\nrendimiento 4 eficiencia)\nGPU DE 5 NÚCLEOS\nRAM\n8 GB \nALMACENAMIENTO\n256 GB SSD NVMe\nPantalla 13\" Pantalla Liquid Retina LED\nIdeal para estudiar, trabajar y crear\nMagic Keyboard\n(retroiluminado)\nPuertos USB 2 (USB‑C) compatible\ncon: Carga / USB 2 (hasta 480 Mb/s) \nPuerto USB 3 (USB‑C) compatible con:\nCarga / DisplayPort/ USB 3 (hasta 10\nGb/s)\nWi-Fi \nBluetooth \nMacOS",
+   "image": "img/prod_1798586231298.webp?v=1798586233430",
+   "createdAt": 1798586233431
   }
  ]
 }

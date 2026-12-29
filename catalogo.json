@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-29T23:17:28.165Z",
+ "updatedAt": "2026-12-29T23:17:38.909Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1479,7 +1479,7 @@
    "sku": "WDSGWERGHDFGEFDG",
    "brand": "LENOVO",
    "name": "LENOVO THINKPAD P15S GEN2 _  Intel  Core i7-1165G7 | 16 GB | 256 GB | NVIDIA T500 4 GB",
-   "category": "Teclados de PC",
+   "category": "Laptops",
    "desc": "PROCESADOR\nIntel Core i7-1165G7  \nGRÁFICOS\nDedicados NVIDIA \nT500 4 GB \nRAM\n16 GB \n(Expandible)\nALMACENAMIENTO\n256 GB SSD NVMe\n(Expandible)\nPantalla 15.6\" FHD\nConfiabilidad y productividad\nTeclado retroiluminado\n(Blanco estándar)\nPuertos USB-C / USB / HDMI /\nLector de huella /Lector SD\nWi-Fi \nBluetooth \nWindows 11 Pro",
    "image": "img/prod_1798585646532.webp?v=1798585648625",
    "createdAt": 1798585648626

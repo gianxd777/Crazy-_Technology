@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-29T02:41:20.652Z",
+ "updatedAt": "2026-12-29T02:45:32.812Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1443,6 +1443,16 @@
    "desc": "PROCESADOR\nIntel Core i7-1185G7\n(4 núcleos - 8 hilos)\n-- RAM\n16 GB\n-- GRÁFICOS\nIntegrados Intel Iris\nXe Graphics\n--RAM\n16 GB\n-- ALMACENAMIENTO\n256 GB SSD NVMe\n(Expandible)\n-Pantalla 14\" FHD WUXGA IPS\n(1920 × 1200)\nTeclado retroiluminado\n(Blanco estándar)\nPuertos USB-C / USB / HDMI /\nLector de huella\nWi-Fi\nBluetooth\nWindows 11 Pro",
    "image": "img/prod_1798512078082.webp?v=1798512079994",
    "createdAt": 1798512079994
+  },
+  {
+   "id": "prod_1798512330010",
+   "sku": "RETWSJYHTYJHJTY",
+   "brand": "LENOVO",
+   "name": "LENOVO THINKPAD L15 GEN3 _ Intel Core i5-1235U | 16 GB | 256 GB",
+   "category": "Laptops",
+   "desc": "PROCESADOR\nIntel Core i5 -1235U\n(10 núcleos - 12 hilos)\n--RAM\n16 GB\n(Expandible)\n--GRÁFICOS\nIntel Iris Xe\nGraphics\n--ALMACENAMIENTO\n256 GB\nSSD NVMe\n.Wi-Fi\nBluetooth\nWindows 11 Pro\nPantalla 15.6\" FHD\nPuertos USB-C / USB / HDMI\nEthernet",
+   "image": "img/prod_1798512330010.webp?v=1798512332134",
+   "createdAt": 1798512332134
   }
  ]
 }

@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-29T02:45:32.812Z",
+ "updatedAt": "2026-12-29T02:48:39.078Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1453,6 +1453,16 @@
    "desc": "PROCESADOR\nIntel Core i5 -1235U\n(10 núcleos - 12 hilos)\n--RAM\n16 GB\n(Expandible)\n--GRÁFICOS\nIntel Iris Xe\nGraphics\n--ALMACENAMIENTO\n256 GB\nSSD NVMe\n.Wi-Fi\nBluetooth\nWindows 11 Pro\nPantalla 15.6\" FHD\nPuertos USB-C / USB / HDMI\nEthernet",
    "image": "img/prod_1798512330010.webp?v=1798512332134",
    "createdAt": 1798512332134
+  },
+  {
+   "id": "prod_1798512514883",
+   "sku": "REHGYRETHRTGERG",
+   "brand": "LENOVO",
+   "name": "LENOVO THINKPAD L14 GEN 3 _ Intel Core i7-1265U | 16 GB | 256 GB",
+   "category": "Laptops",
+   "desc": "PROCESADOR\nIntel Core i7-1265U\n(10 núcleos - 12 hilos)\n--GRÁFICOS\nIntegrados Intel Iris\nXe Graphics\n--RAM\n16 GB\n(Expandible)\n--ALMACENAMIENTO\n256 GB SSD NVMe\n(Expandible)\nPantalla 14\" FHD WUXGA IPS\n(1920 × 1200)\nReconocimiento Facial\nPuertos USB-C / USB / HDMI /\nEthernet/ Lector\nWi-Fi\nBluetooth\nWindows 11 Pro",
+   "image": "img/prod_1798512514883.webp?v=1798512517347",
+   "createdAt": 1798512517348
   }
  ]
 }

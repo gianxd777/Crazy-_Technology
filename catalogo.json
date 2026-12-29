@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-29T02:48:39.078Z",
+ "updatedAt": "2026-12-29T02:51:50.404Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1463,6 +1463,16 @@
    "desc": "PROCESADOR\nIntel Core i7-1265U\n(10 núcleos - 12 hilos)\n--GRÁFICOS\nIntegrados Intel Iris\nXe Graphics\n--RAM\n16 GB\n(Expandible)\n--ALMACENAMIENTO\n256 GB SSD NVMe\n(Expandible)\nPantalla 14\" FHD WUXGA IPS\n(1920 × 1200)\nReconocimiento Facial\nPuertos USB-C / USB / HDMI /\nEthernet/ Lector\nWi-Fi\nBluetooth\nWindows 11 Pro",
    "image": "img/prod_1798512514883.webp?v=1798512517347",
    "createdAt": 1798512517348
+  },
+  {
+   "id": "prod_1798512707642",
+   "sku": "ERGHRTJHTRYJ",
+   "brand": "IPHONE",
+   "name": "IPHONE 14 PRO _ A2650 | 256 GB | CAJA SELLADA",
+   "category": "Otros",
+   "desc": "A2650 | 256 GB | CAJA SELLADA\nESPECIFICACIONES\nACABADO: MORADO OSCURO\nCAPACIDAD: 256 GB\nPANTALLA: PANTALLA OLED DE 6,1\"\nCHIP: CHIP A16 BIONIC\nCÁMARA: PRINCIPAL DE 48 MPX\nFACE ID: RECONOCIMIENTO FACIAL\nMEDIANTE LA CÁMARA TRUEDEPTH",
+   "image": "img/prod_1798512707642.webp?v=1798512709712",
+   "createdAt": 1798512709712
   }
  ]
 }

@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-29T23:12:15.774Z",
+ "updatedAt": "2026-12-29T23:15:01.288Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1503,6 +1503,16 @@
    "desc": "PROCESADOR\nIntel Core i7-1265U\n(10 núcleos - 12 hilos)\nGRÁFICOS\nIntegrados Intel Iris\nXe Graphics\nRAM\n16 GB \n(Expandible)\nALMACENAMIENTO\n512 GB SSD NVMe\n(Expandible)\nPantalla 14\" FHD WUXGA IPS \n(1920 × 1200)\nIdeal para estudiar, trabajar y crear\nReconocimiento Facial\nPuertos USB-C / USB / HDMI /\nEthernet/ Lector \nWi-Fi \nBluetooth \nWindows 11 Pro",
    "image": "img/prod_1798585932874.webp?v=1798585935039",
    "createdAt": 1798585935039
+  },
+  {
+   "id": "prod_1798586098402",
+   "sku": "EWRGTERGEWR",
+   "brand": "APPLE",
+   "name": "MACBOOK PRO 14 A2442 (2021) _ Chip M1 PRO | 16 GB | 512 GB",
+   "category": "Teclados de PC",
+   "desc": "Chip M1 Pro de Apple \n(8 Núcleos) GPU de 14 núcleos\nRAM\n16 GB \nALMACENAMIENTO\n512 GB SSD NVMe\nPantalla 14\" Pantalla Liquid XDR\nIntegrada\nIdeal para estudiar, trabajar y crear\nMagic Keyboard\n(retroiluminado)\nPuerto USB‑C, HDMI, Ranura para\ntarjetas SDXC\nWi-Fi \nBluetooth\nMacOS",
+   "image": "img/prod_1798586098402.webp?v=1798586100605",
+   "createdAt": 1798586100605
   }
  ]
 }

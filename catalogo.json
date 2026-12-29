@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-29T23:07:29.265Z",
+ "updatedAt": "2026-12-29T23:09:22.851Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1483,6 +1483,16 @@
    "desc": "PROCESADOR\nIntel Core i7-1165G7  \nGRÁFICOS\nDedicados NVIDIA \nT500 4 GB \nRAM\n16 GB \n(Expandible)\nALMACENAMIENTO\n256 GB SSD NVMe\n(Expandible)\nPantalla 15.6\" FHD\nConfiabilidad y productividad\nTeclado retroiluminado\n(Blanco estándar)\nPuertos USB-C / USB / HDMI /\nLector de huella /Lector SD\nWi-Fi \nBluetooth \nWindows 11 Pro",
    "image": "img/prod_1798585646532.webp?v=1798585648625",
    "createdAt": 1798585648626
+  },
+  {
+   "id": "prod_1798585760107",
+   "sku": "ERGRTGRTGRT",
+   "brand": "LENOVO",
+   "name": "LENOVO THINKPAD L15 GEN3 _  PROCESADOR CORE I7-1255U  | 16 GB | 512 GB",
+   "category": "Laptops",
+   "desc": "PROCESADOR\nIntel Core i7 -1255U\n(10 núcleos - 12 hilos)\nGRÁFICOS\nIntel Iris Xe\nGraphics\nALMACENAMIENTO\n512 GB\nSSD NVMe\nRAM\n16 GB \n(Expandible)\nPantalla 15.6\" FHD\nPuertos USB-C / USB / HDMI\nEthernet\nWi-Fi \nBluetooth \nWindows 11 Pro",
+   "image": "img/prod_1798585760107.webp?v=1798585762178",
+   "createdAt": 1798585762179
   }
  ]
 }

@@ -2,7 +2,7 @@
  "store": "Crazy Technology",
  "type": "PUBLIC_CATALOG",
  "version": "2.0",
- "updatedAt": "2026-12-29T02:37:34.155Z",
+ "updatedAt": "2026-12-29T02:41:20.652Z",
  "products": [
   {
    "id": "prod_1797390704783",
@@ -1433,6 +1433,16 @@
    "desc": "ALMACENAMIENTO\n256 GB\nSSD NVMe \n--GRÁFICOS\nIntel Iris Xe\nGraphics\n--RAM\n8 GB\n--PROCESADOR\nIntel Core i5 -1135G7\n(4 núcleos - 8 hilos) \nPantalla 13.3\"- FHD Wi-Fi -  Bluetooth\nTeclado retroiluminado\nPuertos USB-C / USB / HDMI Windows 11 Pro",
    "image": "img/prod_1798511851253.webp?v=1798511853514",
    "createdAt": 1798511853515
+  },
+  {
+   "id": "prod_1798512078082",
+   "sku": "ERTHERGHDRHGERGHDREGD",
+   "brand": "HP",
+   "name": "HP ELITEBOOK 840 G8 Intel Core i7-1185G7 | 16 GB | 256 GB",
+   "category": "Laptops",
+   "desc": "PROCESADOR\nIntel Core i7-1185G7\n(4 núcleos - 8 hilos)\n-- RAM\n16 GB\n-- GRÁFICOS\nIntegrados Intel Iris\nXe Graphics\n--RAM\n16 GB\n-- ALMACENAMIENTO\n256 GB SSD NVMe\n(Expandible)\n-Pantalla 14\" FHD WUXGA IPS\n(1920 × 1200)\nTeclado retroiluminado\n(Blanco estándar)\nPuertos USB-C / USB / HDMI /\nLector de huella\nWi-Fi\nBluetooth\nWindows 11 Pro",
+   "image": "img/prod_1798512078082.webp?v=1798512079994",
+   "createdAt": 1798512079994
   }
  ]
 }
